@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCT · Intelligence. Beyond limits.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="QISCT is uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+/* qisct.com, chapter one (Ammar, 3 Dec 2026). Duet's preview is the base (its story, the week board, the worlds morph,
+   the QISC tabs); QISCP CEO's work is built into it (APR-000200: "Watch his and impliment your work with it too"):
+   white, because QISCT is white and QISCP is black; the launch-kit mark; Blender renders in a white studio (the mark
+   forming, the three technologies converging, the REF20 reference design); drawn stencil arrows. Only what we work on, in
+   plain terms; research and proof only for achievements validated in an industry (Ammar, 4 Dec 2026, APR-000330, 333, 334).
+   The mark's red dot is the only red, and on this page red means a person is needed or the objective. */
+:root { --bg: #ffffff; --ink: #0b0b0c; --silver: #55585e; --mute: #6b6e74; --line: #e3e4e6; --panel: #f4f4f5; --red: #d51e29; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.6 Archivo, system-ui, sans-serif; overflow-x: clip; margin: 0; -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 11; }
+h1, h2, h3 { font-family: "Chakra Petch", Archivo, sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.4vw, 76px); }
+h3 { font-size: 24px; line-height: 1.1; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+img { max-width: 100%; }
+.g { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.lede { font-size: 19px; color: var(--silver); max-width: 32em; margin-top: 22px; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-block: 10px; }
+.top .wrap { display: flex; align-items: center; gap: 28px; }
+.mark { display: flex; align-items: center; text-decoration: none; }
+.top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--mute); padding-block: 10px; transition: color 0.15s ease; }
+.top nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; font: 600 16px Archivo, sans-serif; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease-out; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn:active { transform: scale(0.97); }
+.btn.w { background: var(--ink); color: var(--bg); }
+.btn.w:hover { background: transparent; color: var(--ink); }
+/* The call-to-action arrow: drawn square strokes in the button's own colour (iPhone turns a text arrow into an emoji). */
+.arr { display: inline-block; flex: none; width: 0.72em; height: 0.72em; margin-left: 0.55em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 L18 6 M8 5 H19 V16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 L18 6 M8 5 H19 V16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.top .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.note { font-size: 13px; color: var(--mute); margin-top: 14px; }
+.note span { color: var(--ink); user-select: all; }
+
+/* Opening: the Blender mark forms in a white studio, full bleed; the promise on the left. */
+.open { position: relative; min-height: calc(100svh - 62px); display: flex; align-items: flex-end; padding-bottom: clamp(48px, 9vh, 110px); overflow: hidden; }
+.open video, .open .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.open video { opacity: 0; transition: opacity 0.6s ease; }
+.open video.playing { opacity: 1; }
+.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.82) 36%, rgba(255, 255, 255, 0) 66%); }
+.open .wrap { position: relative; z-index: 1; width: 100%; }
+.kick { font: 600 15px "Chakra Petch", sans-serif; color: var(--silver); }
+.open h1 { font-size: clamp(50px, 8.4vw, 128px); line-height: 0.94; margin-top: 20px; max-width: 9ch; }
+.cue { margin-top: 44px; font-size: 14px; color: var(--mute); display: flex; gap: 10px; align-items: center; }
+.cue i { width: 1px; height: 28px; background: linear-gradient(var(--ink), transparent); display: block; }
+
+/* Mission. */
+.mission { text-align: center; }
+.mission h2 { font-size: clamp(40px, 6vw, 92px); max-width: 18ch; margin-inline: auto; }
+.mission .lede { margin-inline: auto; }
+.sign { font: 700 clamp(24px, 2.4vw, 34px)/1.15 "Chakra Petch", sans-serif; margin-top: 36px; }
+
+/* The convergence (Duet's story layout, the white-studio Blender sequence pinned beside it). */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
+.pin { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; place-items: center; }
+.pin canvas { width: 100%; aspect-ratio: 16 / 10; max-height: calc(100svh - 120px); }
+.beat { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 12vh; }
+.trio { display: grid; margin-top: 34px; border-top: 1.5px solid var(--ink); }
+.trio div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.trio b { font-weight: 600; }
+.trio span { color: var(--mute); }
+.whatif { font-size: clamp(44px, 6.4vw, 96px); }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
+.tab { font: 600 15px Archivo, sans-serif; text-align: left; min-height: 52px; padding: 12px 16px; background: var(--bg); border: 1.5px solid var(--line); color: var(--silver); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }
+.tab i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); flex: none; margin-left: auto; }
+.tab[data-k=q] i { background: transparent; border: 2px solid var(--ink); }
+.tab[data-k=c] i { border-radius: 0; }
+.tab[data-k=x] i { background: var(--red); }
+.tab[aria-selected=true] { border-color: var(--ink); color: var(--bg); background: var(--ink); }
+.tab[aria-selected=true] i { background: var(--bg); border-color: var(--bg); }
+.tab[data-k=x][aria-selected=true] i { background: var(--red); }
+.panel { margin-top: 16px; min-height: 9.5em; }
+.panel p { font-size: 22px; font-weight: 500; line-height: 1.35; }
+details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--mute); font-size: 15px; }
+summary { cursor: pointer; color: var(--ink); padding-block: 6px; font-weight: 600; }
+details p { margin-top: 6px; font-size: 15px !important; font-weight: 400 !important; }
+
+/* The week: Duet's bakery board. */
+.sec { padding-block: clamp(72px, 11vw, 160px); }
+.week { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-top: 48px; align-items: start; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day { font: 600 14px Archivo, sans-serif; min-height: 44px; border: 1.5px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.day[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dtext { margin-top: 24px; min-height: 8.5em; }
+.dtext h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.dtext p { color: var(--silver); margin-top: 12px; font-size: 18px; }
+.nav2 { display: flex; gap: 10px; margin-top: 20px; }
+.board { background: var(--panel); border: 1px solid var(--line); padding: clamp(16px, 2.4vw, 28px); }
+.bhead { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--mute); flex-wrap: wrap; }
+.bhead b { color: var(--ink); font-weight: 600; }
+.lanes { position: relative; margin-top: 18px; height: 228px; }
+.lane { position: absolute; left: 0; right: 0; height: 56px; display: flex; align-items: center; border-top: 1px solid #d6d7da; font-size: 13px; color: var(--mute); transition: opacity 0.4s ease; }
+.lane span { width: 62px; flex: none; }
+.lane.off { opacity: 0.35; }
+.lane.off span::after { content: " off sick"; color: var(--red); }
+.stop { position: absolute; top: 0; left: 0; width: 26px; height: 26px; margin: 15px 0 0 -13px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); transition: transform 0.6s cubic-bezier(.645, .045, .355, 1), background-color 0.3s ease, opacity 0.4s ease; will-change: transform; }
+.stop.new { border-color: var(--red); }
+.stop.done { background: var(--ink); }
+.stop.dim { opacity: 0.3; }
+.flag { margin-top: 14px; min-height: 48px; display: flex; align-items: center; gap: 12px; font-size: 15px; border-top: 1px solid #d6d7da; padding-top: 12px; color: var(--silver); }
+.flag b { color: var(--red); font-weight: 600; }
+
+/* Worlds: Duet's city-to-market morph. */
+.worlds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: 52px; align-items: center; }
+.wcard { padding: 22px 0; border: 0; border-top: 2px solid var(--line); transition: border-color 0.3s ease, opacity 0.3s ease; opacity: 0.5; cursor: pointer; background: none; color: inherit; text-align: left; font: inherit; }
+.wcard[aria-pressed=true] { border-color: var(--ink); opacity: 1; }
+.wcard h3 { font-size: 30px; }
+.wcard em { display: block; font-style: normal; font-weight: 600; color: var(--ink); margin: 8px 0; }
+.wcard span { color: var(--mute); display: block; }
+#morph { position: relative; aspect-ratio: 1; }
+#morph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.same { margin-top: 48px; font: 600 clamp(24px, 2.8vw, 36px)/1.15 "Chakra Petch", sans-serif; max-width: 24ch; }
+
+/* The REF20 3D design, beside its Blender render. */
+.front { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.items { margin-top: 34px; border-top: 1.5px solid var(--ink); }
+.items div { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 16px; }
+.items span { color: var(--mute); }
+.front figure { margin: 0; }
+.front video, .front .ref-poster { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.front .ref { position: relative; }
+.front .ref video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+.front .ref video.playing { opacity: 1; }
+.front figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
+
+/* Hand-over: chapter two begins in black. */
+.close { background: #000; color: #f5f5f5; --ink: #f5f5f5; --bg: #000; --silver: #b9bcc2; --mute: #9c9fa5; }
+.close h2 { font-size: clamp(42px, 6.6vw, 104px); max-width: 14ch; }
+.close img { display: block; margin-bottom: 36px; }
+footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 14px; color: var(--mute); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+footer span span { color: var(--ink); user-select: all; }
+
+@media (max-width: 900px) { .worlds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #morph { grid-column: 1 / -1; grid-row: 1; max-width: 480px; width: 100%; justify-self: center; } }
+@media (max-width: 800px) {
+  .top nav { display: none; } .top .btn { margin-left: auto; }
+  .open::after { background: linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, 0.84) 46%, rgba(255, 255, 255, 0.1) 100%); }
+  .open video, .open .poster { object-position: 80% 28%; }
+  .open h1 { font-size: clamp(44px, 13vw, 72px); }
+  .cue { display: none; }
+  .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pin { top: 56px; height: 40svh; z-index: 1; background: var(--bg); }
+  .pin canvas { max-height: 38svh; }
+  .beat { min-height: auto; padding-block: 48px 64px; }
+  .week, .front { grid-template-columns: minmax(0, 1fr); }
+  .trio div, .items div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (max-width: 560px) { .tabs { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: minmax(0, 1fr); } .days { gap: 4px; } .day { font-size: 13px; } .acts .btn { flex: 1 1 100%; justify-content: center; } .lane span { width: 52px; } .top .btn { padding: 0 12px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .tab, .day, .stop, .lane, .wcard, .open video { transition: none; } .btn:active { transform: none; } .cue i { display: none; } }
+</style>
+</head>
+<body>
+<header class="top g"><div class="wrap">
+  <a class="mark" href="#top" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
+  <nav aria-label="Sections"><a href="#qisc">QISC</a><a href="#week">Never stops</a><a href="#worlds">Worlds</a><a href="/research">What we work on</a><a href="https://qiscp.com/pricing">Products</a></nav>
+  <a class="btn w" href="https://qiscp.com">Enter QISCP<i class="arr" aria-hidden="true"></i></a>
+</div></header>
+
+<main id="top">
+  <section class="open g">
+    <img class="poster" src="/media/hero-poster.jpg" alt="" aria-hidden="true">
+    <video id="hero" muted playsinline preload="metadata" poster="/media/hero-poster.jpg" aria-hidden="true">
+      <source src="/media/hero.webm" type="video/webm">
+      <source src="/media/hero.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <p class="kick">QISCT · Technology · Research · Company</p>
+      <h1>Intelligence. Beyond limits.</h1>
+      <p class="lede">Uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.</p>
+      <div class="acts"><a class="btn w" href="#mission">Discover the future<i class="arr" aria-hidden="true"></i></a><a class="btn" href="#qisc">Meet QISC</a></div>
+      <p class="cue"><i></i>Scroll to explore</p>
+    </div>
+  </section>
+
+  <section class="g sec mission" id="mission"><div class="wrap">
+    <h2>The world's most powerful computing technologies. Now within everyone's reach.</h2>
+    <p class="lede">We are unifying classical computing, quantum technology and autonomous intelligence into one computational infrastructure, designed to continuously solve, optimize and advance the way the world works.</p>
+    <p class="sign">Intelligence without boundaries.</p>
+  </div></section>
+
+  <section class="g" id="problem"><div class="wrap story" id="storyC">
+    <div class="pin"><canvas id="merge" width="1280" height="800" role="img" aria-label="Classical computing, a quantum chip and a ring of autonomous agents drift together and become the QISC mark"></canvas></div>
+    <div>
+      <div class="beat">
+        <h2>The world's most powerful technology remains out of reach.</h2>
+        <p class="lede">The tools that run the biggest companies and research labs are hard to get, hard to connect and hard to run. Each one needs its own experts, so most people never use any of them.</p>
+        <div class="trio">
+          <div><b>Computational power</b><span>Solves enormous problems, if you can write the maths.</span></div>
+          <div><b>Quantum technology</b><span>A new frontier, still hard to reach and easy to oversell.</span></div>
+          <div><b>Autonomous intelligence</b><span>AI that can act, but rarely checks its own work.</span></div>
+        </div>
+      </div>
+      <div class="beat"><h2 class="whatif">What if they worked together?</h2></div>
+      <div class="beat" id="qisc">
+        <h2>Three technologies. One intelligence.</h2>
+        <p class="lede">QISC is our engine: different forms of computing working together toward one goal you set.</p>
+        <div class="tabs" role="tablist" aria-label="The parts of QISC">
+          <button class="tab" role="tab" data-k="c" aria-selected="true" aria-controls="tp">Classical computing<i></i></button>
+          <button class="tab" role="tab" data-k="q" aria-selected="false" aria-controls="tp">Quantum computing<i></i></button>
+          <button class="tab" role="tab" data-k="a" aria-selected="false" aria-controls="tp">Autonomous intelligence<i></i></button>
+          <button class="tab" role="tab" data-k="x" aria-selected="false" aria-controls="tp">QISC<i></i></button>
+        </div>
+        <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every answer is checked against your rules.</p></details></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="g sec" id="week" style="background: linear-gradient(var(--bg), var(--panel) 30%, var(--bg))"><div class="wrap">
+    <h2 style="max-width: 16ch">The world never stops changing. Neither should intelligence.</h2>
+    <p class="lede">A chatbot answers and waits. QISC keeps your objective and works toward it every day. Follow one small business through a week.</p>
+    <div class="week">
+      <div>
+        <div class="days" role="tablist" aria-label="Day of the week" id="days"></div>
+        <div class="dtext" aria-live="polite"><h3 id="dh">A new week begins.</h3><p id="dp">QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.</p></div>
+        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn w" id="next" type="button">Next day</button></div>
+      </div>
+      <div>
+        <div class="board">
+          <div class="bhead"><span><b>Sample bakery</b>, three vans, nine deliveries</span><span id="dlabel">Monday</span></div>
+          <div class="lanes" id="lanes" aria-hidden="true"></div>
+          <div class="flag" id="flag">Plan set for the week.</div>
+        </div>
+        <p class="note">Interactive story with a sample business. A proposed QISC capability, not a live product.</p>
+      </div>
+    </div>
+    <div class="acts"><a class="btn w" href="https://qiscp.com">Experience continuous intelligence at QISCP<i class="arr" aria-hidden="true"></i></a></div>
+  </div></section>
+
+  <section class="g sec" id="worlds"><div class="wrap">
+    <h2 style="max-width: 18ch">One intelligence. Different worlds.</h2>
+    <p class="lede">Two companies of our own are where we test QISC on real problems first.</p>
+    <div class="worlds">
+      <button class="wcard" id="wN" aria-pressed="true" type="button"><h3>LetsNavi</h3><em>Intelligence for the physical world.</em><span>Turns places, transport, time and what you like into a day that works.</span></button>
+      <div id="morph" role="img" aria-label="Sixteen blocks: a city with a red route between two red points, then the same blocks rearranged into a market chart with a red trend line"><canvas width="1200" height="1200" aria-hidden="true"></canvas></div>
+      <button class="wcard" id="wF" aria-pressed="false" type="button"><h3>NAVAURIC</h3><em>Intelligence for financial markets.</em><span>Applies quantitative analysis, mathematical models and optimisation to complex financial decisions, tested on paper first.</span></button>
+    </div>
+    <p class="same">Different industries. Different problems. The same computational foundation.</p>
+  </div></section>
+
+  <section class="g sec" id="design" style="border-top: 1px solid var(--line)"><div class="wrap front">
+    <div>
+      <h2 style="max-width: 15ch">Understanding the technology. Advancing its possibilities.</h2>
+      <div class="items">
+        <div><b>QISCT-REF20</b><span>Our reference design for a superconducting quantum processor, modelled to learn what quantum hardware really asks of engineering.</span></div>
+        <div><b>The computing behind QISCP</b><span>QISCT researches the methods QISCP is built on, and puts them in the product only once they work.</span></div>
+      </div>
+      <div class="acts"><a class="btn w" href="/research">What we're working on<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com/pricing">See what QISCP does today</a></div>
+    </div>
+    <figure><div class="ref"><img class="ref-poster" src="/media/ref20-poster.jpg" alt="The QISCT-REF20 reference design: a chip with twenty qubit sites on a grid, joined to their neighbours" width="1200" height="900" loading="lazy">
+      <video id="ref20" muted playsinline loop preload="none" poster="/media/ref20-poster.jpg" aria-hidden="true"><source src="/media/ref20.webm" type="video/webm"><source src="/media/ref20.mp4" type="video/mp4"></video></div>
+      <figcaption>QISCT-REF20, a reference design. Rendered in Blender.</figcaption></figure>
+  </div></section>
+
+  <section class="g sec close" id="qiscp"><div class="wrap">
+    <img src="/brand/qiscp-white.svg" alt="QISCP" width="240" height="72">
+    <h2>The future of intelligence shouldn't belong to a select few.</h2>
+    <p class="lede">We're building the platform that puts it within everyone's reach. QISCT builds the future of intelligence. QISCP puts it in your hands.</p>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/pricing">Start QISCP Founding Edition<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
+    <p class="note">Early access and every question go to <span>team@qiscp.com</span>.</p>
+  </div></section>
+</main>
+
+<footer class="g" id="company"><div class="wrap">
+  <img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
+  <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT.</span>
+  <span>Connect your organization: <a href="mailto:team@qiscp.com?subject=Connect%20my%20organization">email us</a>, <span>team@qiscp.com</span></span>
+</div></footer>
+
+<script type="module">
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Opening: the mark forms once (3 s), then its sway and the red pulse loop. Still poster under reduced motion.
+const hero = document.getElementById("hero");
+if (reduce) hero.remove();
+else {
+  hero.addEventListener("playing", () => hero.classList.add("playing"), { once: true });
+  hero.addEventListener("ended", () => { hero.currentTime = 3; hero.play().catch(() => {}); });
+  hero.play().catch(() => {});
+}
+
+// The convergence: 72 Blender frames scrubbed as the three beats scroll past.
+const story = document.getElementById("storyC"), canvas = document.getElementById("merge"), ctx = canvas.getContext("2d");
+const beats = [...story.querySelectorAll(".beat")];
+const frames = [];
+let loaded = false;
+const url = (i) => `/media/converge/converge_${String(i + 1).padStart(2, "0")}.webp`;
+function paint() {
+  let f;
+  if (reduce) { let k = 0; beats.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * 0.6) k = i; }); f = [10, 34, 71][k]; }
+  else { const r = story.getBoundingClientRect(); f = Math.round(Math.max(0, Math.min(1, (innerHeight * 0.5 - r.top) / (r.height - innerHeight * 0.3))) * 71); }
+  const im = frames[f];
+  if (im && im.complete && im.naturalWidth) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 1280, 800); ctx.drawImage(im, 0, 0, 1280, 800); }
+}
+function load() {
+  if (loaded) return; loaded = true;
+  for (let i = 0; i < 72; i++) { const im = new Image(); im.decoding = "async"; im.onload = paint; im.src = url(i); frames[i] = im; }
+}
+new IntersectionObserver((e) => { if (e[0].isIntersecting) { load(); paint(); } }, { rootMargin: "120% 0px" }).observe(story);
+addEventListener("scroll", paint, { passive: true });
+
+// The four parts of QISC (Duet's tabs).
+const T = {
+  c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every answer is checked against your rules."],
+  q: ["A new frontier of computational possibilities.", "Quantum computing is still early. Today QISC does its work with proven classical methods, and quantum methods will be used only where they genuinely help."],
+  a: ["Intelligent workforces that can act, collaborate and adapt.", "Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve."],
+  x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
+};
+const tabs = [...document.querySelectorAll(".tab")], tp = document.getElementById("tp");
+function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; }
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t));
+  t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n); } });
+});
+
+// The week (Duet's bakery board): a sample business, a proposed capability.
+const D = [
+  ["Mon", "Monday", "A new week begins.", "QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.", [[0, 1, 2], [3, 4, 5], [6, 7, 8]], "Plan set for the week.", ""],
+  ["Tue", "Tuesday", "A driver calls in sick.", "Before the first van leaves, QISC moves the second route onto the other two vans. Every delivery still lands on time.", [[0, 3, 1, 2], [], [6, 4, 7, 5, 8]], "Routes rebuilt in time for the 7am departure.", "off1"],
+  ["Wed", "Wednesday", "A large order arrives for Friday.", "QISC moves baking earlier in the week and saves room on a van, without breaking a single promise.", [[0, 1, 2], [3, 4, 5, 9], [6, 7, 8]], "New Friday order fitted into the plan.", "new"],
+  ["Thu", "Thursday", "Flour prices rise.", "QISC finds a cheaper supplier that still delivers on time, and stops to ask before it changes anything.", [[0, 1, 2], [3, 4, 5, 9], [6, 7, 8]], "<b>Needs your OK:</b> switch flour supplier.", "new"],
+  ["Fri", "Friday", "The big order goes out.", "Every delivery is checked against the plan as it lands.", [[0, 1, 2], [3, 4, 5, 9], [6, 7, 8]], "All ten deliveries made and checked.", "done"],
+  ["Sat", "Saturday", "A quiet day.", "QISC reviews the week: what worked, what slipped and which plans to trust next time.", [[0, 1, 2], [3, 4, 5, 9], [6, 7, 8]], "Week reviewed. Three lessons kept.", "dim"],
+  ["Sun", "Sunday", "Next week is ready.", "A better plan, built from everything this week taught it. The objective never stopped being worked on.", [[0, 3, 1], [2, 4, 6], [5, 7, 8]], "Next week planned with shorter routes.", ""],
+];
+const days = document.getElementById("days"), lanes = document.getElementById("lanes");
+days.innerHTML = D.map((d, i) => `<button class="day" role="tab" type="button" aria-label="${d[1]}" aria-selected="${i === 0}">${d[0]}</button>`).join("");
+lanes.innerHTML = ["Van 1", "Van 2", "Van 3"].map((v, i) => `<div class="lane" style="top:${i * 76}px"><span>${v}</span></div>`).join("") + Array.from({ length: 10 }, (_, i) => `<i class="stop${i === 9 ? " new" : ""}" data-i="${i}"></i>`).join("");
+const stops = [...lanes.querySelectorAll(".stop")], laneEls = [...lanes.querySelectorAll(".lane")], dbtn = [...days.children];
+let day = 0;
+function show(k) {
+  day = (k + 7) % 7; const d = D[day];
+  dbtn.forEach((b, i) => b.setAttribute("aria-selected", String(i === day)));
+  document.getElementById("dh").textContent = d[2]; document.getElementById("dp").textContent = d[3]; document.getElementById("dlabel").textContent = d[1]; document.getElementById("flag").innerHTML = d[5];
+  laneEls.forEach((l, i) => l.classList.toggle("off", d[6] === "off1" && i === 1));
+  const W = lanes.clientWidth, x0 = W < 420 ? 64 : 80, dx = (W - x0 - 20) / 4.4;
+  stops.forEach((s) => { s.style.opacity = 0; });
+  d[4].forEach((lane, li) => lane.forEach((id, si) => { const s = stops[id]; s.style.opacity = ""; s.style.transform = `translate(${x0 + si * dx}px,${li * 76}px)`; s.classList.toggle("done", d[6] === "done" || d[6] === "dim"); s.classList.toggle("dim", d[6] === "dim"); }));
+  stops[9].style.opacity = d[4].flat().includes(9) ? "" : 0;
+}
+dbtn.forEach((b, i) => b.addEventListener("click", () => show(i)));
+document.getElementById("next").addEventListener("click", () => show(day + 1));
+document.getElementById("prev").addEventListener("click", () => show(day - 1));
+days.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { show(day + 1); dbtn[day].focus(); } if (e.key === "ArrowLeft") { show(day - 1); dbtn[day].focus(); } });
+new ResizeObserver(() => show(day)).observe(lanes);
+
+// Worlds, rendered in Blender: sixteen blocks are a city with a red route (LetsNavi, frame 0), and the same sixteen
+// blocks rearrange into a market chart with a red trend line (NAVAURIC, frame 47). The buttons play it either way.
+const mf = document.getElementById("morph"), mcv = mf.querySelector("canvas"), mctx = mcv.getContext("2d");
+const wframes = [];
+let wLoaded = false, wf = 0, wTarget = 0, mAuto = !reduce, mLast = 0;
+const wurl = (i) => `/media/worlds/worlds_${String(i + 1).padStart(2, "0")}.webp`;
+function wdraw() {
+  const im = wframes[Math.round(wf)];
+  if (im && im.complete && im.naturalWidth) { mctx.fillStyle = "#fff"; mctx.fillRect(0, 0, 1200, 1200); mctx.drawImage(im, 0, 0, 1200, 1200); }
+}
+function wload() {
+  if (wLoaded) return; wLoaded = true;
+  for (let i = 0; i < 48; i++) { const im = new Image(); im.decoding = "async"; im.onload = wdraw; im.src = wurl(i); wframes[i] = im; }
+}
+const wN = document.getElementById("wN"), wF = document.getElementById("wF");
+function setWorld(v) { wTarget = v ? 47 : 0; wN.setAttribute("aria-pressed", String(v === 0)); wF.setAttribute("aria-pressed", String(v === 1)); if (reduce) { wf = wTarget; wdraw(); } }
+wN.addEventListener("click", () => { mAuto = false; setWorld(0); });
+wF.addEventListener("click", () => { mAuto = false; setWorld(1); });
+let wvis = false;
+new IntersectionObserver((e) => { wvis = e[0].isIntersecting; if (wvis) { wload(); wdraw(); } }, { rootMargin: "120% 0px" }).observe(mf);
+if (!reduce) {
+  let last = performance.now();
+  const loop = (t) => {
+    const dt = Math.min(64, t - last); last = t;
+    if (wvis) {
+      if (mAuto && t - mLast > 5200) { mLast = t; setWorld(wTarget ? 0 : 1); }
+      if (Math.round(wf) !== wTarget) { wf += Math.sign(wTarget - wf) * Math.min(Math.abs(wTarget - wf), dt * 0.06); wdraw(); }
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+// REF20, turning slowly: the poster shows until the video plays; under reduced motion only the still remains.
+const ref = document.getElementById("ref20");
+if (reduce) ref.remove();
+else {
+  ref.addEventListener("playing", () => ref.classList.add("playing"), { once: true });
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) ref.play().catch(() => {}); else ref.pause(); }, { rootMargin: "20% 0px" }).observe(ref);
+}
+</script>
+</body>
+</html>

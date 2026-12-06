@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCT · What we're working on</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What QISCT is working on, in plain terms. Research and proof are published only for achievements validated in a specific industry.">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/site.css">
+<style>
+/* What QISCT works on (Ammar, 4 Dec 2026, APR-000334: "We can just say what we're working on but only provide research
+   and proof for our achievements in Specific niches and industries"). Areas in plain terms only: no methods, plans,
+   test lists, experiment designs or results. Proof appears here only for an achievement Ammar chooses to publish. */
+:root { --bg: #ffffff; --ink: #0b0b0c; --mute: #5f6268; --silver: #8d9096; --line: #e3e4e6; --panel: #f4f4f5; --red: #d51e29; color-scheme: light; }
+section { min-height: 0; padding-top: 72px; padding-bottom: 72px; align-items: flex-start; }
+section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); width: 100%; max-width: 1100px; }
+.areas div { background: var(--bg); padding: 28px 26px 32px; display: grid; gap: 10px; align-content: start; }
+.areas b { font: 700 22px/1.2 "Chakra Petch", sans-serif; }
+.areas span { color: var(--mute); font-size: 16px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; width: 100%; max-width: 1100px; align-items: center; }
+.split figure { margin: 0; }
+.split figcaption { font-size: 13px; color: var(--mute); margin-top: 10px; }
+.ach { width: 100%; max-width: 1100px; border-top: 1.5px solid var(--ink); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 40px; }
+.ach h2 { font-size: clamp(30px, 3vw, 44px); }
+.ach p { color: var(--mute); }
+.ach .none { color: var(--ink); font: 600 18px Archivo, sans-serif; margin-bottom: 10px; }
+@media (max-width: 860px) { .areas, .split, .ach { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
+  <nav aria-label="Sections"><a href="/#qisc">Technology</a><a href="/research">What we work on</a><a href="https://qiscp.com/pricing">Products</a></nav>
+  <a class="btn small" href="https://qiscp.com">Enter QISCP<i class="arr" aria-hidden="true"></i></a>
+</header>
+
+<main>
+  <section class="first">
+    <div class="col wide">
+      <p class="eyebrow">QISCT</p>
+      <h1 style="font-size: clamp(48px, 7.4vw, 116px)">What we're working on.</h1>
+      <p class="lede">QISCT researches the computing behind QISCP. Here is what we work on, in plain terms. We publish research
+        and proof only for achievements we have validated in a specific industry.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="areas">
+      <div><b>Better everyday decisions</b><span>Planning, scheduling, routing and allocation: the decisions businesses and people make every day.</span></div>
+      <div><b>The right method for each problem</b><span>Matching each problem to the way of solving it that suits it best, and checking every answer.</span></div>
+      <div><b>Intelligence on your own computer</b><span>AI models and computation that run locally, privately and at no cost per question.</span></div>
+      <div><b>Workforces that check their work</b><span>Autonomous agents that plan and act, ask before anything that matters, and keep a record.</span></div>
+      <div><b>Quantum computing</b><span>Still early. We study where it could genuinely help, and use it only there.</span></div>
+      <div><b>Hardware</b><span>Understanding what quantum hardware asks of engineering, through our own reference design.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <p class="eyebrow">Reference design</p>
+        <h2 style="font-size: clamp(34px, 4vw, 60px)">QISCT-REF20</h2>
+        <p class="lede">Our reference design for a superconducting quantum processor: twenty qubit sites on a grid, modelled in 3D to
+          learn what the hardware asks of engineering. A design study, not a physical chip.</p>
+      </div>
+      <figure><img src="/media/ref20-poster.jpg" alt="The QISCT-REF20 reference design: a chip with twenty qubit sites on a grid, joined to their neighbours" width="1200" height="900" loading="lazy">
+        <figcaption>QISCT-REF20, a reference design. Rendered in Blender.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="ach">
+      <div><h2>Achievements</h2></div>
+      <div>
+        <p class="none">None published yet.</p>
+        <p>When something we build is validated in a specific industry, it appears here with its evidence. Until then we say what
+          we are working on, and nothing more. Our own companies, LetsNavi for city planning and NAVAURIC for financial research,
+          are where we apply it first.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><img src="/brand/qisct.svg" alt="QISCT" width="200" height="60"><p class="fine">© 2026 QISCT. Parent of QISCP, LetsNavi and NAVAURIC.</p></div>
+  <div><a class="btn ghost" href="/">Back to QISCT</a></div>
+</footer>
+</body>
+</html>

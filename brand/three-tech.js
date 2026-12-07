@@ -31,7 +31,7 @@ const CAPS = [
   "Alone, each one hits a wall and stalls.",
   "Red pathways connect them.",
   "They merge into one QISC core.",
-  "Verified: every answer is checked.",
+  "Verified: every supported answer is checked.",
   // The tabs (APR-000594): 5 classical, 6 and 7 quantum, 8 agents.
   "Classical: cubes compute in parallel as data flows.",
   "Quantum: linked qubits hold two states at once.",
@@ -312,6 +312,22 @@ function start(fig) {
     const v = new T.Vector3();
     let lastCap = -1, playing = false;
     // The tabs: which part is in focus (null: scroll drives), how open each part is, and their own clocks.
+    // A tab press wins until the person scrolls 60 px themselves after it. The count starts at their own first scroll
+    // input (wheel, touch, a scroll key, a scrollbar drag) or scroll once 700 ms have passed, so a glide or momentum scroll that
+    // was still running when they clicked, or the page shifting under the tab, never cancels it (Duet, after 916fe6b).
+    let focusAt = 0, focusArmed = false;
+    const armFocus = (e) => {
+      if (!focusK || focusArmed || performance.now() - focusAt < 700) return;
+      if (e.type === "keydown" && (e.target.closest?.(".tab") || !["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key))) return;
+      if (e.type === "pointerdown" && e.target.closest?.(".tab")) return;
+      focusArmed = true; focusY = scrollY;
+    };
+    for (const ev of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(ev, armFocus, { passive: true, capture: true });
+    // Until armed, the baseline follows the page; after the grace any scrolling counts (a scrollbar drag sends no input).
+    const focusLost = () => {
+      if (!focusArmed) { if (performance.now() - focusAt < 700) { focusY = scrollY; return false; } focusArmed = true; }
+      return Math.abs(scrollY - focusY) > 60;
+    };
     let focusK = null, focusY = 0, xPhase = 0, xHold = 0, qClock = 0, cFlow = 0, aTask = 0;
     const exO = { c: 0, q: 0, a: 0 };
     const toward = (cur, want, rate, dt) => (dt > 0 ? cur + (want - cur) * (1 - Math.exp(-dt * rate)) : want);
@@ -508,7 +524,7 @@ function start(fig) {
     // which opens up. QISC: rewinds to the wall, then the original merge plays to Verified, on a loop. Scrolling 60 px hands back.
     onTab = (k) => {
       tick();
-      focusK = k; focusY = scrollY; xPhase = still ? 1 : 0; playing = false;
+      focusK = k; focusY = scrollY; focusAt = performance.now(); focusArmed = false; xPhase = still ? 1 : 0; playing = false;
       if (k === "q") qClock = 0;
       if (still) {   // reduced motion: each tab's state as a still
         qClock = 1.2; cFlow = 0.35; aTask = 0.3; qPhase = 0.6;
@@ -517,7 +533,7 @@ function start(fig) {
     };
     if (still) {
       setCaption(4); draw(1, 0, 2.2); renderer.render(scene, camera); fig.classList.add("tt-ready");
-      addEventListener("scroll", () => { if (focusK && Math.abs(scrollY - focusY) > 60) { focusK = null; rtShown = 1; draw(1, 0, 2.2); renderer.render(scene, camera); } }, { passive: true });
+      addEventListener("scroll", () => { if (focusK && focusLost()) { focusK = null; rtShown = 1; draw(1, 0, 2.2); renderer.render(scene, camera); } }, { passive: true });
       return;
     }
 
@@ -552,7 +568,7 @@ function start(fig) {
       running = true;
       acc += dt0; if (acc < 0.0105) return;   // 60 Hz: every frame; 120 Hz: every other (60); 144 Hz: every other (72)
       const dt = Math.min(0.05, acc); acc = 0;
-      if (focusK && Math.abs(scrollY - focusY) > 60) { focusK = null; playing = false; }   // scrolling takes over again
+      if (focusK && focusLost()) { focusK = null; playing = false; }   // scrolling takes over again
       if (focusK === "x") {
         // Back to the wall, the merge plays forward (with its haptics), Verified shows for 2.5 s, and it loops: it never
         // stops or pauses (APR-000599) until another tab is chosen or scrolling takes over.

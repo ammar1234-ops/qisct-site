@@ -7,10 +7,10 @@
 // and can not be paused"; it used to be scrubbed by scroll): progress p runs 0..1 over 32 s, the verified end holds for
 // 4 s, then the day starts again.
 //   1. 1,000 stops appear.
-//   2. The zone-based dispatcher's day plays in grey, 08:00 to 19:19; miles tick up to 1,148.
+//   2. The dispatcher baseline's day plays in grey, 08:00 to 19:19; miles tick up to 1,148.
 //   3. QISC's day plays in white, red at each van's head; then the counter falls to 851, "25.9% fewer".
 //   4. 12:00 again: Westheimer Rd closes (red, flashing); the afternoon plan dims and the replanned afternoons draw in.
-//   5. Verified by an independent checker.
+//   5. Verified by a separate checker.
 // Canvas 2D in grid units (one transform), finished layers cached off screen, redraw only when something moved, and
 // only while on screen. Under reduced motion: one still final frame and every number as text.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js";
@@ -189,7 +189,7 @@ function start(fig) {
 
     // Clock and plan name, top left; legend, bottom left.
     let who = "", T = 0;
-    if (inR) { who = "QISC · AFTER THE CLOSURE"; T = TR; } else if (aq > 0) { who = "QISC"; T = TQ; } else if (ab > 0) { who = "ZONE-BASED DISPATCHER"; T = TB; }
+    if (inR) { who = "QISC · AFTER THE CLOSURE"; T = TR; } else if (aq > 0) { who = "QISC"; T = TQ; } else if (ab > 0) { who = "DISPATCHER BASELINE"; T = TB; }
     if (who) {
       x.font = `600 ${narrow ? 18 : 22}px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle"; x.fillStyle = C.white;
       x.fillText(clock(T), 12, narrow ? 17 : 22);
@@ -231,10 +231,10 @@ function start(fig) {
       // While the day plays, miles and late stops build up with it; van-hours are shown once the day is over.
       const doneB = p >= PH.base[1], TB = at("base", p) * D.endB;
       const mi = doneB ? B.miles : B.miles * (drawnB / D.lenB), late = doneB ? B.late : D.lateB.filter((t) => t <= TB).length;
-      setT(out.who, "Zone-based dispatcher"); setT(out.mi, fmt(mi)); setT(out.miSub, "Miles driven, dispatcher");
+      setT(out.who, "Dispatcher baseline"); setT(out.mi, fmt(mi)); setT(out.miSub, "Miles driven, dispatcher");
       setT(out.pct, ""); setT(out.vh, doneB ? fmt(B.van_hours, 1) : "–"); setT(out.late, String(late)); setT(out.vans, String(B.vans));
     } else {
-      setT(out.who, f >= 1 ? "QISC vs the dispatcher" : "Zone-based dispatcher");
+      setT(out.who, f >= 1 ? "QISC vs the dispatcher" : "Dispatcher baseline");
       setT(out.mi, fmt(lerp(B.miles, Q.miles, f))); setT(out.miSub, f >= 1 ? `Miles driven, QISC (dispatcher ${fmt(B.miles, 1)})` : "Miles driven");
       setT(out.pct, f >= 1 ? `${fmt(D.r.miles_fewer_pct, 1)}% fewer` : "");
       setHTML(out.vh, f >= 1 ? `${fmt(Q.van_hours, 1)} <small>vs ${fmt(B.van_hours, 1)}</small>` : fmt(B.van_hours, 1));
@@ -255,15 +255,15 @@ function start(fig) {
 
   // ---- time -> progress: the day plays by itself (RUN seconds), holds the verified end (HOLD), then starts again ------
   const RUN = 32, HOLD = 4;
-  let clock = 0;
-  const target = () => Math.min(1, (clock % (RUN + HOLD)) / RUN);
+  let playT = 0;
+  const target = () => Math.min(1, (playT % (RUN + HOLD)) / RUN);
 
   function paintStill() { if (!G) return; draw(1, 0); numbers(1, D.lenB); }
   function load(r) {
     D = decode(r); D.grid.mPerU = ((r.grid.lat[1] - r.grid.lat[0]) * 111320) / r.grid.h;
     layout(view.size.w, view.size.h);
     if (still) { paintStill(); caps.forEach((li) => li.classList.add("on")); ty.set(SAY[4]); fig.classList.add("hx-still"); return; }
-    clock = 0; pShown = target();
+    playT = 0; pShown = target();
   }
   window.qiscHouston = { get data() { return D && D.r; } };
 
@@ -272,7 +272,7 @@ function start(fig) {
 
   if (!still) onScreenLoop(fig, (dt, now) => {
     if (!D || !G) return;
-    clock += dt; pShown = target();
+    playT += dt; pShown = target();
     const flashing = pShown >= PH.close[0] && pShown < PH.replan[0] + 0.02;
     const k = `${pShown.toFixed(5)}|${G.W}x${G.H}`;
     if (k !== lastKey || flashing) { lastKey = k; const drawnB = draw(pShown, now); numbers(pShown, drawnB); }

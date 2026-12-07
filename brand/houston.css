@@ -1,0 +1,64 @@
+/* One day of deliveries in Houston (preview, 7 Dec 2026, APR-000576): a real measured run, drawn from its own log
+   (brand/houston.js). Same stage as "How QISC thinks": white page, a dark map, captions and numbers as real text. */
+.hx-scroll { position: relative; height: 560svh; margin-top: 40px; }
+.hx { margin: 0; height: 100%; }
+.hx-stick { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.hx-side { display: grid; align-content: center; gap: 18px; }
+.hx-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 120px), 760px); min-height: 360px; }
+.hx-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hx-caps { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: hx; }
+.hx-caps li { counter-increment: hx; display: grid; grid-template-columns: 2em minmax(0, 1fr); padding: 10px 0 10px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); color: #b9bbc0; transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease; }
+.hx-caps li::before { content: counter(hx); font: 700 17px "Chakra Petch", sans-serif; }
+.hx-caps b { font: 700 clamp(17px, 1.55vw, 22px)/1.2 "Chakra Petch", sans-serif; }
+.hx-caps li.on { color: var(--ink); border-left-color: var(--ink); background: var(--panel); }
+/* Typed caption (brand/typer.js); scoped here so it does not depend on the shared caption styles. */
+.hx .ty { position: relative; margin: 0; min-height: 2.9em; font: 500 17px/1.45 Archivo, sans-serif; color: var(--ink); }
+.hx .ty-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.17em; background: var(--red); animation: hx-blink 1.05s steps(1) infinite; }
+.hx .ty-busy .ty-caret { animation: none; }
+.hx .ty-still .ty-caret { display: none; }
+.hx .ty-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes hx-blink { 50% { opacity: 0; } }
+/* The numbers, each with its label. */
+.hx-who { font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); margin: 0; }
+.hx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; margin: 0; border-top: 1.5px solid var(--ink); }
+.hx-stats > div { padding-top: 10px; }
+.hx-stats .hx-mi-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.hx-stats dt { font-size: 13px; color: var(--mute); order: 3; flex-basis: 100%; }
+.hx-stats dd { margin: 0; font: 700 22px/1.1 "Chakra Petch", sans-serif; font-variant-numeric: tabular-nums; }
+.hx-stats dd small { font: 500 13px Archivo, sans-serif; color: var(--mute); }
+.hx-big { font: 700 clamp(44px, 5vw, 72px)/1 "Chakra Petch", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.hx-big + span { font: 600 18px "Chakra Petch", sans-serif; }
+.hx-pct { font: 600 15px Archivo, sans-serif; color: var(--bg); background: var(--ink); padding: 3px 8px; }
+.hx-pct:empty { display: none; }
+.hx-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 600 15px Archivo, sans-serif; color: var(--ink); opacity: 0.25; transition: opacity 0.4s ease; }
+.hx-badge::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.hx-badge.on { opacity: 1; }
+/* The honest note: visible, never folded away. */
+.hx-about { margin-top: 40px; border-top: 1.5px solid var(--ink); padding-top: 18px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 12px 40px; }
+.hx-about h3 { font-size: 22px; }
+.hx-about ul { margin: 0; padding: 0 0 0 18px; color: var(--silver); font-size: 15px; display: grid; gap: 6px; max-width: 52em; }
+.hx-about b { color: var(--ink); font-weight: 600; }
+@media (max-width: 860px) {
+  .hx-scroll { height: 480svh; margin-top: 28px; }
+  .hx-stick { top: 56px; height: calc(100svh - 56px); grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding-top: 8px; }
+  .hx-stage { order: -1; height: min(calc(100vw - 32px), 52svh); min-height: 280px; }
+  .hx-side { gap: 8px; align-content: start; }
+  .hx .ty { font-size: 15.5px; min-height: 2.9em; }
+  .hx-big { font-size: 40px; }
+  .hx-stats dd { font-size: 19px; }
+  .hx-stats dt { font-size: 12px; }
+  .hx-badge { font-size: 14px; }
+  .hx-about { grid-template-columns: minmax(0, 1fr); }
+}
+/* On a phone and with motion on, the typed line says each step; the numbered list stays for screen readers. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .hx-caps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hx-who { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-scroll { height: auto; }
+  .hx-stick { position: static; height: auto; }
+  .hx-caps li { color: var(--ink); transition: none; }
+  .hx-badge { opacity: 1; transition: none; }
+  .hx .ty-caret { display: none; animation: none; }
+}

@@ -3,7 +3,9 @@
 // run log's own path over real OpenStreetMap roads, and every number on the page comes from that log or RESULTS.md.
 // The data file /brand/houston/houston-day.json is a compact copy (delta-encoded grid points, no street addresses).
 //
-// Story, driven by scroll (the section maps its own scroll onto progress p in 0..1):
+// Story, played by itself on a loop while on screen (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running
+// and can not be paused"; it used to be scrubbed by scroll): progress p runs 0..1 over 32 s, the verified end holds for
+// 4 s, then the day starts again.
 //   1. 1,000 stops appear.
 //   2. The zone-based dispatcher's day plays in grey, 08:00 to 19:19; miles tick up to 1,148.
 //   3. QISC's day plays in white, red at each van's head; then the counter falls to 851, "25.9% fewer".
@@ -13,13 +15,11 @@
 // only while on screen. Under reduced motion: one still final frame and every number as text.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js";
 import { typer } from "./typer.js";
-import { tick } from "./haptics.js";
 
 const fig = document.getElementById("hx");
 if (fig) start(fig);
 
 function start(fig) {
-  const scroller = fig.closest(".hx-scroll") || fig;
   const cv = fig.querySelector("canvas");
   const caps = [...fig.querySelectorAll(".hx-caps li")];
   const $ = (id) => document.getElementById(id);
@@ -250,23 +250,20 @@ function start(fig) {
     "Every plan checked, road by road, by a separate checker."];
   function setCaption(k) {
     if (k === capOn) return;
-    if (k === 4 && capOn === 3) tick();           // a single tick at "Verified" (only after the reader has interacted)
     capOn = k; caps.forEach((li, i) => li.classList.toggle("on", i === k)); ty.set(SAY[k]);
   }
 
-  // ---- scroll -> progress; positions cached on resize, per frame only scrollY is read -----------------------------------
-  let top = 0, span = 1;
-  const measure = () => { const r = scroller.getBoundingClientRect(); top = r.top + scrollY; span = Math.max(1, r.height - innerHeight); };
-  // The page above changes height as fonts, images and other scenes load, so watch the body as well as the section.
-  const ro = new ResizeObserver(measure); ro.observe(scroller); ro.observe(document.body); addEventListener("resize", measure, { passive: true });
-  const target = () => clamp((scrollY - top + innerHeight * 0.1) / (span * 0.96));
+  // ---- time -> progress: the day plays by itself (RUN seconds), holds the verified end (HOLD), then starts again ------
+  const RUN = 32, HOLD = 4;
+  let clock = 0;
+  const target = () => Math.min(1, (clock % (RUN + HOLD)) / RUN);
 
   function paintStill() { if (!G) return; draw(1, 0); numbers(1, D.lenB); }
   function load(r) {
     D = decode(r); D.grid.mPerU = ((r.grid.lat[1] - r.grid.lat[0]) * 111320) / r.grid.h;
     layout(view.size.w, view.size.h);
     if (still) { paintStill(); caps.forEach((li) => li.classList.add("on")); ty.set(SAY[4]); fig.classList.add("hx-still"); return; }
-    measure(); pShown = target();
+    clock = 0; pShown = target();
   }
   window.qiscHouston = { get data() { return D && D.r; } };
 
@@ -275,8 +272,7 @@ function start(fig) {
 
   if (!still) onScreenLoop(fig, (dt, now) => {
     if (!D || !G) return;
-    pShown += (target() - pShown) * (1 - Math.exp(-dt * 7));     // eased, so a flick of the wheel never jumps
-    if (Math.abs(target() - pShown) < 1e-5) pShown = target();
+    clock += dt; pShown = target();
     const flashing = pShown >= PH.close[0] && pShown < PH.replan[0] + 0.02;
     const k = `${pShown.toFixed(5)}|${G.W}x${G.H}`;
     if (k !== lastKey || flashing) { lastKey = k; const drawnB = draw(pShown, now); numbers(pShown, drawnB); }

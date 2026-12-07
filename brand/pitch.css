@@ -73,9 +73,9 @@
   .tk-caps li { grid-area: auto; }
 }
 
-/* 3. The rendered core: a white-studio Blender sequence scrubbed by scroll. */
-.cored { position: relative; min-height: 230svh; }
-.cored .stick { position: sticky; top: 64px; min-height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+/* 3. The rendered core: a white-studio Blender sequence that loops by itself (APR-000599), so no tall scroll track. */
+.cored { position: relative; min-height: 0; }
+.cored .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .cored figure { margin: 0; position: relative; }
 .cored .frame { position: relative; aspect-ratio: 16 / 10; }
 .cored .frame img, .cored .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
@@ -90,7 +90,7 @@
 @media (max-width: 800px) {
   .cored { min-height: 0; }
   .cored .stick { position: static; min-height: 0; grid-template-columns: minmax(0, 1fr); }
-  .cored figure { position: sticky; top: 56px; z-index: 1; background: var(--bg); order: -1; }
+  .cored figure { position: relative; background: var(--bg); order: -1; }
   .cored .beats li { grid-template-columns: minmax(0, 1fr); gap: 2px; opacity: 1; }
 }
 

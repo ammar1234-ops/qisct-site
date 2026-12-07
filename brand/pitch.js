@@ -31,18 +31,21 @@ if (race) {
 
 // 2. How QISC thinks: now a live canvas scene of its own, /brand/thinks.js (preview).
 
-// 3. The rendered core: Blender frames scrubbed by scroll. Until the full render lands, frames.json lists the preview
-//    frames; if it is missing, the poster stays, a clean still.
+// 3. The rendered core: Blender frames that play by themselves on a loop while on screen (APR-000599; it used to be
+//    scrubbed by scroll): the three technologies drift in and settle (5 s), hold (2.5 s), drift back out (3 s), pause
+//    (1 s). Until the full render lands, frames.json lists the preview frames; if it is missing, the poster stays.
 const cored = document.getElementById("cored");
 if (cored) {
   const frame = cored.querySelector(".frame"), cv = frame.querySelector("canvas"), cx = cv.getContext("2d");
   const beats = [...cored.querySelectorAll(".beats li")];
   const base = frame.dataset.frames, imgs = [];
-  let count = 0, started = false;
+  let count = 0, started = false, ct = 0, cOn = false, cLast = 0;
+  const LOOP = [[5, 0, 1], [2.5, 1, 1], [3, 1, 0], [1, 0, 0]], LOOP_T = LOOP.reduce((a, [d]) => a + d, 0);
+  const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const progress = () => {
-    const r = cored.getBoundingClientRect();
-    if (innerWidth <= 800) return Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.2)));
-    return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+    let t = ct % LOOP_T;
+    for (const [d, a, b] of LOOP) { if (t < d) return a + (b - a) * easeIO(t / d); t -= d; }
+    return 0;
   };
   const paint = () => {
     const p = reduce ? 1 : progress();
@@ -63,7 +66,12 @@ if (cored) {
     }).catch(() => {});
   };
   whenSeen(cored, (seen) => { if (seen) { start(); paint(); } }, { rootMargin: "80% 0px" });
-  addEventListener("scroll", paint, { passive: true });
+  const loop = (now) => {
+    if (!cOn) { cLast = 0; return; }
+    ct += cLast ? Math.min(0.05, (now - cLast) / 1000) : 0; cLast = now;
+    paint(); requestAnimationFrame(loop);
+  };
+  if (!reduce) whenSeen(cored, (seen) => { const was = cOn; cOn = seen; if (cOn && !was) requestAnimationFrame(loop); }, { threshold: 0 });
   paint();
 }
 

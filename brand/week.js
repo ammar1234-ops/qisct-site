@@ -2,7 +2,9 @@
 // at a time. Each day shows: an icon for the kind of change, a labelled BEFORE, the change happening, QISC responding
 // (replan, re-check, verified) and a labelled AFTER. Drawn live in Canvas 2D in the same language as "How QISC thinks":
 // dark stage, white and metal things, red only for an active pathway and the verified moment.
-// Autoplay pauses on hover, keyboard focus, a tap on the scene or the Pause button, and resumes afterwards.
+// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): no Pause
+// button, and hover, focus or a tap never holds it. The day tabs and Previous / Next day jump to a day, which plays on
+// from there. Under reduced motion (the visitor's own OS setting) each day shows finished, as before.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
 import { tick, doubleTick, mountToggles } from "./haptics.js";
 import { typer } from "./typer.js";
@@ -44,7 +46,7 @@ if (wk) start(wk);
 
 function start(wk) {
   const still = reducedMotion();
-  const cv = wk.querySelector("canvas"), days = wk.querySelector("#days"), pauseBtn = wk.querySelector("#wk-pause"), live = wk.querySelector(".dtext");
+  const cv = wk.querySelector("canvas"), days = wk.querySelector("#days"), live = wk.querySelector(".dtext");
   const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   days.innerHTML = DAYS.map((d, i) => `<button class="day" role="tab" type="button" id="wk-tab-${i}" aria-controls="wk-panel" aria-label="${d.day}: ${d.kind}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${svg(d.icon)}<span>${d.d}</span><i class="pg" aria-hidden="true"><i></i></i></button>`).join("");
   const ty = typer(wk.querySelector(".ty"));
@@ -54,7 +56,7 @@ function start(wk) {
   if (list) list.innerHTML = DAYS.map((d) => `<li>${svg(d.icon, 20)}<div><b>${d.day}: ${d.title}</b><span>${d.text}</span><span><b>Before:</b> ${d.before} <b>After:</b> ${d.after}</span></div></li>`).join("");
   const paths = Object.fromEntries(Object.entries(ICON).map(([k, d]) => [k, new Path2D(d)]));
 
-  let cur = 0, t = 0, userPaused = false, hover = false, focus = false, tapUntil = 0;
+  let cur = 0, t = 0;
   const $ = (id) => wk.querySelector(id);
   let picked = false, buzzed = false;   // haptics: a double tick at the verified moment only for a day the person picked
   function show(i, manual = false) {
@@ -76,15 +78,7 @@ function start(wk) {
   });
   $("#next").addEventListener("click", () => show(cur + 1, true));
   $("#prev").addEventListener("click", () => show(cur - 1, true));
-  pauseBtn?.addEventListener("click", () => { userPaused = !userPaused; pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; tick(); });
   mountToggles(wk);
-  wk.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-  wk.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
-  wk.addEventListener("focusin", () => { focus = true; });
-  wk.addEventListener("focusout", (e) => { if (!wk.contains(e.relatedTarget)) focus = false; });
-  // A tap on the scene holds it for a few seconds (a second tap lets it go on at once).
-  cv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") tapUntil = tapUntil > performance.now() ? 0 : performance.now() + 6000; });
-  const paused = () => userPaused || hover || focus || tapUntil > performance.now();
 
   // ---- scene ------------------------------------------------------------------------------------------------------------
   let G = null;
@@ -245,11 +239,9 @@ function start(wk) {
 
   show(0);
   if (still) return;
-  let held = false;
   onScreenLoop(wk, (dt, now) => {
-    if (!paused()) { t += dt; if (t >= DUR) { bars[cur].style.transform = "scaleX(1)"; show(cur + 1); } }
+    t += dt; if (t >= DUR) { bars[cur].style.transform = "scaleX(1)"; show(cur + 1); }
     bars[cur].style.transform = `scaleX(${(t / DUR).toFixed(4)})`;
-    const h = paused(); if (h !== held) { held = h; wk.classList.toggle("held", h); }
     draw(now);
     ty.set(DAYS[cur].say[sayAt(t)]); ty.step(dt);
     if (picked && !buzzed && t >= T_RESP + T_STEP * 2) { buzzed = true; if (DAYS[cur].ask) tick(); else doubleTick(); }

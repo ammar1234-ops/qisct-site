@@ -1,5 +1,6 @@
-// Pitch visuals on qisct.com (APR-000444, APR-000446). Each plays once as it comes into view, with eased timing; under
-// reduced motion each shows its finished, static frame. Nothing here loads before it is near the screen.
+// Pitch visuals on qisct.com (APR-000444, APR-000446), with eased timing. The race loops for as long as it is on
+// screen (Ammar, 7 Dec 2026, APR-000599: always running, never paused, no Replay button); under reduced motion (the
+// visitor's own OS setting) each shows its finished, static frame. Nothing here loads before it is near the screen.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const whenSeen = (el, fn, opts = { threshold: 0.35 }) => {
   if (!el) return;
@@ -8,23 +9,24 @@ const whenSeen = (el, fn, opts = { threshold: 0.35 }) => {
   io.observe(el);
 };
 
-// 1. One problem, many methods: four lanes race, each answer is checked, the best checked answer wins.
+// 1. One problem, many methods: four lanes race, each answer is checked, the best checked answer wins; the results
+//    stay up for a few seconds, then the race runs again, on a loop while it is on screen.
 const race = document.getElementById("race");
 if (race) {
-  const finish = () => race.classList.add("won");
+  const HOLD = 4;   // seconds the checked results stay up before the next race
+  const longest = Math.max(...[...race.querySelectorAll("li")].map((li) => parseFloat(li.style.getPropertyValue("--t")) || 0));
+  let timers = [], seen = false;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const run = () => {
-    race.classList.remove("go", "won");
-    void race.offsetWidth;
+    clear();
+    race.classList.add("rs"); race.classList.remove("go", "won");   // snap back to the start without animating
+    void race.offsetWidth; race.classList.remove("rs"); void race.offsetWidth;
     race.classList.add("go");
-    const longest = Math.max(...[...race.querySelectorAll("li")].map((li) => parseFloat(li.style.getPropertyValue("--t")) || 0));
-    setTimeout(finish, (longest + 0.6) * 1000);
+    timers.push(setTimeout(() => race.classList.add("won"), (longest + 0.6) * 1000));
+    timers.push(setTimeout(() => { if (seen) run(); }, (longest + 0.6 + HOLD) * 1000));
   };
   if (reduce) { race.classList.add("go", "won"); }
-  else {
-    let played = false;
-    whenSeen(race, (seen) => { if (seen && !played) { played = true; run(); } });
-  }
-  document.getElementById("race-again")?.addEventListener("click", () => (reduce ? null : run()));
+  else whenSeen(race, (s) => { const was = seen; seen = s; if (s && !was) run(); else if (!s) clear(); });
 }
 
 // 2. How QISC thinks: now a live canvas scene of its own, /brand/thinks.js (preview).

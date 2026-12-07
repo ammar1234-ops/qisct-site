@@ -7,16 +7,17 @@
 // be written in the same shape and pointed at with data-run on the figure, or handed over with
 //   window.qiscThinks.load(runObject)
 // Step kinds: ask, plan, dispatch {from, to: id | [ids]}, return {from, to}, verify {of, ok}, answer. "t" is seconds from
-// the start of the run; the scene maps the whole run onto the scroll, so real runs of any length fit.
+// the start of the run. The scene plays the run by itself, in real time, and loops it while it is on screen (Ammar,
+// 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"); it is no longer scrubbed by
+// scroll, so it never stops when the reader stops scrolling. Under reduced motion (the visitor's own OS setting) it
+// shows the finished run, still, as before.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
-import { doubleTick } from "./haptics.js";
 import { typer } from "./typer.js";
 
 const fig = document.getElementById("think");
 if (fig) start(fig);
 
 function start(fig) {
-  const scroller = fig.closest(".tk-scroll") || fig;
   const cv = fig.querySelector("canvas");
   const caps = [...fig.querySelectorAll(".tk-caps li")];
   const still = reducedMotion();
@@ -260,14 +261,12 @@ function start(fig) {
     "Each result is checked at the ring before it counts.", "Only the checked answer reaches you."];
   const sayAt = (rt) => (L.tAnswer != null && rt >= L.tAnswer ? 4 : phase(rt));
   function phase(rt) { return rt >= L.tCheck - 0.2 ? 3 : rt >= L.tWork ? 2 : rt >= L.tPlan ? 1 : 0; }
-  // Haptics: a double tick when the reader's own scrolling brings the answer to "verified" (once per pass).
-  function setCaption(k) { if (k === capOn) return; if (k === 3 && capOn === 2) doubleTick(); capOn = k; caps.forEach((li, i) => li.classList.toggle("on", i === k)); }
+  function setCaption(k) { if (k === capOn) return; capOn = k; caps.forEach((li, i) => li.classList.toggle("on", i === k)); }
 
-  // ---- scroll -> run time. The section's position is cached on resize; per frame we only read scrollY. ---------------
-  let top = 0, span = 1;
-  const measure = () => { const r = scroller.getBoundingClientRect(); top = r.top + scrollY; span = Math.max(1, r.height - innerHeight); };
-  new ResizeObserver(measure).observe(scroller); addEventListener("resize", measure, { passive: true });
-  const target = () => { const p = clamp((scrollY - top + innerHeight * 0.15) / (span * 0.92)); return lerp(-0.4, L.tEnd, p); };
+  // ---- run time: the run plays by itself, then holds the verified answer for a beat, then starts again. -----------
+  const START = -0.4, DWELL = 3.2;
+  let clock = 0;
+  const runTime = () => { const loop = L.tEnd - START + DWELL; return Math.min(L.tEnd, START + (clock % loop)); };
 
   const view = fitCanvas(cv, (s) => { layout(s.w, s.h); if (still && L) paintStill(); });
   function paintStill() { if (!G) return; draw(L.tEnd, 2.3); }
@@ -276,7 +275,7 @@ function start(fig) {
     run = r; L = compile(r); layout(view.size.w, view.size.h);
     fig.dataset.runLabel = r.label || "";
     if (still) { paintStill(); caps.forEach((li) => li.classList.add("on")); ty.set(SAY(r.question || "your question")[4]); return; }
-    measure(); rtShown = target();
+    clock = 0; rtShown = runTime();
   }
   window.qiscThinks = { load, get run() { return run; } };
 
@@ -286,7 +285,7 @@ function start(fig) {
 
   if (!still) onScreenLoop(fig, (dt, now) => {
     if (!L || !G) return;
-    rtShown += (target() - rtShown) * (1 - Math.exp(-dt * 6));   // eased: a flick of the wheel never jumps
+    clock += dt; rtShown = runTime();
     draw(rtShown, now);
     setCaption(phase(rtShown));
     ty.set(SAY(run.question || "your question")[sayAt(rtShown)]); ty.step(dt);

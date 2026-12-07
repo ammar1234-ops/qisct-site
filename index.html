@@ -346,7 +346,6 @@ footer span span { color: var(--ink); user-select: all; }
         <li style="--t: 3.4s"><div><b>Simulated quantum method</b><small>A quantum algorithm, run in simulation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="ok">Checked: meets every rule</span></p></li>
       </ol>
     </figure>
-    <button class="btn race-again" id="race-again" type="button">Race it again</button>
     <p class="pv-note">Illustration with a sample problem and invented figures, to show the process. It is not a measurement, and on another problem a different method can win.</p>
   </div></section>
 
@@ -390,7 +389,7 @@ footer span span { color: var(--ink); user-select: all; }
           <h3 id="dh">A new week begins.</h3><p id="dp">QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.</p>
           <dl class="wk-ba"><div><dt>Before</dt><dd id="wk-before"></dd></div><div><dt>After</dt><dd id="wk-after"></dd></div></dl>
         </div>
-        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn wk-pause" id="wk-pause" type="button" aria-pressed="false">Pause</button><button class="btn w" id="next" type="button">Next day</button><button class="btn" type="button" data-haptics-toggle hidden>Haptics on</button></div>
+        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn w" id="next" type="button">Next day</button><button class="btn" type="button" data-haptics-toggle hidden>Haptics on</button></div>
       </div>
       <div>
         <div class="wk-stage">
@@ -532,8 +531,9 @@ function wload() {
 }
 const wN = document.getElementById("wN"), wF = document.getElementById("wF");
 function setWorld(v) { wTarget = v ? 47 : 0; wN.setAttribute("aria-pressed", String(v === 0)); wF.setAttribute("aria-pressed", String(v === 1)); if (reduce) { wf = wTarget; wdraw(); } }
-wN.addEventListener("click", () => { mAuto = false; setWorld(0); });
-wF.addEventListener("click", () => { mAuto = false; setWorld(1); });
+// A choice plays that way at once; the alternation carries on from there (APR-000599: it never stops).
+wN.addEventListener("click", () => { mLast = performance.now(); setWorld(0); });
+wF.addEventListener("click", () => { mLast = performance.now(); setWorld(1); });
 let wvis = false;
 new IntersectionObserver((e) => { wvis = e[0].isIntersecting; if (wvis) { wload(); wdraw(); } }, { rootMargin: "120% 0px" }).observe(mf);
 if (!reduce) {

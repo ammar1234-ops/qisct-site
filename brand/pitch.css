@@ -34,17 +34,18 @@
 .race-win { display: none; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 4px 8px; }
 .race.won li.best .race-win { display: inline-block; }
 .race.won li.best { background: var(--panel); }
-.race-again { margin-top: 18px; }
+.race.rs, .race.rs * { transition: none !important; }   /* the loop's reset between races (pitch.js) */
 @media (max-width: 860px) {
   .race { grid-template-columns: minmax(0, 1fr); }
   .race-lanes li { grid-template-columns: minmax(0, 1fr); }
   .race-out { grid-column: 1; }
 }
 
-/* 2. How QISC thinks (preview): a live canvas scene on a dark stage, scrubbed by scroll; four plain captions beside it. */
-.tk-scroll { position: relative; height: 330svh; margin-top: 40px; }
-.tk { margin: 0; height: 100%; }
-.tk-stick { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+/* 2. How QISC thinks (preview): a live canvas scene on a dark stage that plays and loops by itself (APR-000599, no longer
+   scrubbed by scroll, so no tall scroll track); four plain captions beside it. */
+.tk-scroll { position: relative; margin-top: 40px; }
+.tk { margin: 0; }
+.tk-stick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
 .tk-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 120px), 720px); min-height: 360px; }
 .tk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tk-tag { position: absolute; right: 10px; bottom: 8px; margin: 0; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a5aa; border: 1px solid #3a3c42; padding: 4px 8px; pointer-events: none; }
@@ -55,8 +56,8 @@
 .tk-caps li.on { color: var(--ink); border-left-color: var(--ink); background: var(--panel); }
 .tk-caps li:last-child.on::before { content: ""; width: 18px; height: 18px; margin-top: 4px; background: var(--red); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 860px) {
-  .tk-scroll { height: 300svh; margin-top: 28px; }
-  .tk-stick { top: 56px; height: calc(100svh - 56px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; gap: 14px; padding-top: 10px; }
+  .tk-scroll { margin-top: 28px; }
+  .tk-stick { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; gap: 14px; padding-top: 10px; }
   .tk-stage { order: -1; height: min(68svh, 128vw); min-height: 300px; }
   /* On a phone one caption shows at a time, in the same spot; all four stay in the page for screen readers. */
   .tk-caps { display: grid; border-top: 0; }
@@ -132,7 +133,6 @@
 #wk .day .pg i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
 #wk .day[aria-selected=true] .pg { background: #3a3c42; }
 #wk .day[aria-selected=true] .pg i { background: #fff; }
-.wk-pause { min-width: 5.5em; justify-content: center; }
 .wk-kind { display: inline-flex; align-items: center; gap: 8px; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 5px 10px; margin: 0 0 14px; }
 .wk-kind svg { display: block; }
 #wk .dtext { min-height: 19em; }
@@ -155,7 +155,6 @@
 }
 @media (max-width: 420px) { .wk-ba { grid-template-columns: minmax(0, 1fr); } #wk .days { gap: 3px; } }
 @media (prefers-reduced-motion: reduce) {
-  #wk .wk-pause { display: none; }
   .wk-list { display: grid; gap: 0; list-style: none; margin: 8px 0 0; padding: 0; grid-column: 1 / -1; order: 9; border-top: 1.5px solid var(--ink); }
   .wk-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .wk-list li svg { margin-top: 3px; }

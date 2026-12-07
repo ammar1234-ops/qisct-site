@@ -245,9 +245,9 @@ function start(fig) {
   }
 
   // ---- captions: numbered list (real text) and the typed line ----------------------------------------------------------
-  const SAY = ["1,000 delivery stops across Houston, on real roads.", "A zone-based dispatcher sends 12 vans: 1,148 miles, 16 stops late.",
+  const SAY = ["1,000 delivery stops across Houston, on real roads.", "Our simple dispatcher baseline sends 12 vans: 1,148 miles, 16 stops late.",
     "QISC plans the whole fleet at once: 851 miles, 11 vans, none late.", "12:00. Westheimer Rd closes. QISC replans the 11 vans still out in 44.6 s.",
-    "Every plan checked, road by road, by an independent checker."];
+    "Every plan checked, road by road, by a separate checker."];
   function setCaption(k) {
     if (k === capOn) return;
     if (k === 4 && capOn === 3) tick();           // a single tick at "Verified" (only after the reader has interacted)

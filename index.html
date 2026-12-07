@@ -281,17 +281,17 @@ footer span span { color: var(--ink); user-select: all; }
   <section class="g sec" id="houston" style="border-top: 1px solid var(--line)"><div class="wrap">
     <p class="pv-labels"><span class="pv-label">A real run, measured</span><span class="pv-label">Post-hoc</span></p>
     <h2 style="max-width: 15ch">One day of deliveries in Houston.</h2>
-    <p class="lede">1,000 stops on real Houston roads, 12 vans and one working day. A zone-based dispatcher against QISC, in a run measured on 7 December 2026 and checked by an independent checker.</p>
+    <p class="lede">1,000 stops on real Houston roads, 12 vans and one working day. A simple dispatcher-style baseline we built (12 sectors around the depot, nearest-neighbour stops) against QISC, in a run measured on 7 December 2026 and checked by a separate checker we wrote.</p>
     <div class="hx-scroll">
       <figure class="hx" id="hx" data-run="/brand/houston/houston-day.json">
         <div class="hx-stick">
           <div class="hx-side">
             <ol class="hx-caps">
               <li class="on"><b>1,000 stops across Houston.</b></li>
-              <li><b>A zone-based dispatcher drives 1,148 miles.</b></li>
+              <li><b>Our simple dispatcher baseline drives 1,148 miles.</b></li>
               <li><b>QISC drives 851 miles: 25.9% fewer.</b></li>
               <li><b>12:00: Westheimer Rd closes. Replanned in 44.6 s.</b></li>
-              <li><b>Verified by an independent checker.</b></li>
+              <li><b>Verified by a separate checker we wrote.</b></li>
             </ol>
             <p class="ty hx-ty"></p>
             <p class="hx-who" id="hx-who">1,000 stops · 12 vans · one day</p>
@@ -301,10 +301,10 @@ footer span span { color: var(--ink); user-select: all; }
               <div><dt>Late stops</dt><dd id="hx-late">–</dd></div>
               <div><dt>Vans used</dt><dd id="hx-vans">–</dd></div>
             </dl>
-            <p class="hx-badge" id="hx-ver">Verified by an independent checker</p>
+            <p class="hx-badge" id="hx-ver">Verified by a separate checker</p>
           </div>
           <div class="hx-stage">
-            <canvas role="img" aria-label="Illustration of a real run: a dark map of a 25 km square of Houston drawn from the run's own routes, with 1,000 delivery stops as small dots and the depot north of downtown. First a zone-based dispatcher's 12 vans drive their day in grey: 1,148.3 miles, 114.5 van-hours, 16 late stops. Then QISC's plan drives in white: 850.6 miles, 25.9% fewer, 101.5 van-hours, no late stops, 11 vans. At 12:00 a stretch of Westheimer Road closes and flashes red; QISC replans the 11 vans still out, in 44.6 seconds on the test PC, and their new afternoon routes draw in. Every plan was verified by an independent checker."></canvas>
+            <canvas role="img" aria-label="Illustration of a real run: a dark map of a 25 km square of Houston drawn from the run's own routes, with 1,000 delivery stops as small dots and the depot north of downtown. First our simple dispatcher baseline's 12 vans drive their day in grey: 1,148.3 miles, 114.5 van-hours, 16 late stops. Then QISC's plan drives in white: 850.6 miles, 25.9% fewer, 101.5 van-hours, no late stops, 11 vans. At 12:00 a stretch of Westheimer Road closes and flashes red; QISC replans the 11 vans still out, in 44.6 seconds on the test PC, and their new afternoon routes draw in. Every plan was verified by a separate checker."></canvas>
             <p class="tk-tag">Illustration of a real run</p>
           </div>
         </div>
@@ -314,11 +314,11 @@ footer span span { color: var(--ink); user-select: all; }
       <h3>About this test</h3>
       <ul>
         <li><b>Post-hoc.</b> The pre-registered setup failed: it left 352 of the 1,000 stops unserved. One fallback setting (how the first solution is built) was then changed, and everything else stayed the same. These figures are from that second run.</li>
-        <li><b>Most of the gain is stop ordering.</b> A diagnostic that kept the dispatcher's 12 zones and only let OR-Tools order the stops in each zone drove 717.2 miles, with 4 stops unserved.</li>
+        <li><b>Most of the gain is stop ordering.</b> A diagnostic that kept the dispatcher's 12 zones and only let OR-Tools order the stops in each zone drove 717.2 miles, with 4 stops unserved: a plain OR-Tools run per zone did better on miles than this QISC run.</li>
         <li><b>Real roads, simulated day.</b> Roads and addresses are real OpenStreetMap data. The orders, time windows and the 12:00 closure are simulated, at free-flow speeds with no live traffic. No street addresses are shown.</li>
         <li><b>The replan</b> after the closure took 44.6 s on the test PC. It is not a claim that the closure saved miles.</li>
         <li><b>Quantum: not run.</b> The routes come from OR-Tools, an open-source solver, run by QISC. No claim that 850.6 miles is the best possible.</li>
-        <li><b>Checked.</b> An independent checker walked every route road by road on the same network and confirmed each plan's figures. Run HOU-DELIVERY-001, 7 December 2026.</li>
+        <li><b>Checked.</b> A separate checker we wrote walked every route road by road on the same network and confirmed each plan's figures. Run HOU-DELIVERY-001, 7 December 2026.</li>
       </ul>
     </div>
   </div></section>

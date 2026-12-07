@@ -103,15 +103,15 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
     <div style="width: 100%; max-width: 1100px">
     <div class="ladder" id="proof" style="margin-top: 0" role="img" aria-label="What earns a place here, six steps: 1 A real use case. 2 A record or real baseline, cited. 3 Matched or beaten. 4 Checked independently. 5 Stated plainly what was simulated or done after the fact. 6 Published here with its evidence.">
       <p class="pv-label">What earns a place here</p>
-      <h3>Only results that match or beat a record in a real use case.</h3>
-      <p>Each one is listed with its evidence: what it was compared against, the result, the independent check, and what was simulated.</p>
+      <h3>Only results that beat a named record or baseline in a real use case.</h3>
+      <p>Each one is listed with what it was compared against, the result, the check, and what was simulated. Run files are available on request.</p>
       <ol class="rungs">
         <li><i></i><b>A real use case</b><span>Real roads, real schedules, real data, or the field's own public benchmark.</span></li>
-        <li><i></i><b>A record to compare against</b><span>A published best-known answer, or a real-world baseline, with its source.</span></li>
+        <li><i></i><b>A record or baseline, named</b><span>A published best-known answer, or a stated baseline, with its source.</span></li>
         <li><i></i><b>Matched or beaten</b><span>QISC's answer is as good or better and keeps every rule.</span></li>
-        <li><i></i><b>Checked independently</b><span>A separate checker recomputes every answer from the raw inputs.</span></li>
+        <li><i></i><b>Checked separately</b><span>A separate checker we wrote recomputes every answer from the raw inputs.</span></li>
         <li><i></i><b>Said plainly</b><span>Anything simulated, or run after the fact, is stated next to the result.</span></li>
-        <li><i></i><b>Published here</b><span>With its evidence. Attempts that miss are not shown.</span></li>
+        <li><i></i><b>Published here</b><span>Misses are not listed as results; a miss that came before a result is disclosed next to it.</span></li>
       </ol>
     </div>
     </div>
@@ -124,7 +124,7 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
         <article class="rec" id="houston-delivery">
           <p class="rec-tag">Logistics · 7 December 2026 · Post-hoc</p>
           <h3>One day of deliveries in Houston.</h3>
-          <p>We compared a zone-based dispatcher, the way many delivery fleets plan, with QISC on the same 1,000 stops over real
+          <p>We compared a simple dispatcher-style baseline we built (12 sectors around the depot, nearest-neighbour stops) with QISC on the same 1,000 stops over real
             Houston roads: 12 vans, one working day, 08:00 to 18:00.</p>
           <dl class="rec-nums">
             <div><dt>Miles driven</dt><dd>1,148.3 → 850.6 <small>25.9% fewer</small></dd></div>
@@ -133,7 +133,7 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
             <div><dt>Vans used</dt><dd>12 → 11</dd></div>
           </dl>
           <ul>
-            <li><b>Verified.</b> An independent checker walked every route road by road on the same network and confirmed each
+            <li><b>Verified.</b> A separate checker we wrote walked every route road by road on the same network and confirmed each
               plan's figures.</li>
             <li><b>Post-hoc.</b> The pre-registered setup failed (it left 352 stops unserved). One fallback setting was changed and
               the run repeated; these are that run's figures.</li>
@@ -141,8 +141,8 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
               road closure were simulated, at free-flow speeds with no live traffic.</li>
             <li><b>How.</b> OR-Tools, an open-source solver, run by QISC. Quantum was not used. A diagnostic that kept the
               dispatcher's zones and only reordered stops drove 717.2 miles with 4 stops unserved, so most of the gain is better
-              stop ordering. No claim that 850.6 miles is the best possible.</li>
-            <li><b>Against what.</b> A real-world dispatcher-style baseline, not a public library record, and not yet reproduced
+              stop ordering. A plain OR-Tools run per zone did better on miles than this QISC run, with 4 stops left unserved. No claim that 850.6 miles is the best possible.</li>
+            <li><b>Against what.</b> A baseline we built, not a public library record, and not yet reproduced
               outside QISCT.</li>
           </ul>
           <a class="btn ghost small" href="/#houston">See the day play out<i class="arr" aria-hidden="true"></i></a>

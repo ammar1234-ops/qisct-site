@@ -27,38 +27,7 @@ if (race) {
   document.getElementById("race-again")?.addEventListener("click", () => (reduce ? null : run()));
 }
 
-// 2. How QISC thinks: a point travels the loop; the step it reaches lights in the diagram and in the list.
-const think = document.getElementById("think");
-if (think) {
-  const nodes = [...think.querySelectorAll(".node")], items = [...think.querySelectorAll("li")];
-  const ring = think.querySelector(".ring"), runner = think.querySelector(".runner"), trail = think.querySelector(".trail");
-  const len = ring.getTotalLength();
-  const set = (k) => { nodes.forEach((n, i) => n.classList.toggle("on", i === k)); items.forEach((n, i) => n.classList.toggle("on", i === k)); };
-  // Five loop steps sit at equal fifths of the ring (Model at the top); the objective enters once, first.
-  const at = (f) => { const p = ring.getPointAtLength(((f % 1) + 1) % 1 * len); runner.setAttribute("cx", p.x); runner.setAttribute("cy", p.y); trail.style.strokeDashoffset = String(len * (1 - (f % 1))); };
-  trail.style.strokeDasharray = String(len);
-  if (reduce) { nodes.forEach((n) => n.classList.add("on")); runner.style.display = "none"; trail.style.strokeDashoffset = "0"; }
-  else {
-    let vis = false, t0 = 0, entered = false;
-    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-    const loop = (t) => {
-      if (vis) {
-        if (!t0) t0 = t;
-        const el = (t - t0) / 1000;
-        if (!entered) { set(0); at(0); if (el > 1.4) { entered = true; t0 = t; } }
-        else {
-          const s = Math.floor(el / 1.6), into = el / 1.6 - s;   // 1.6 s a step: travel (eased), then hold
-          at((s + ease(Math.min(1, into / 0.55))) / 5);
-          set(1 + (into < 0.55 ? s % 5 : (s + 1) % 5));
-        }
-      }
-      requestAnimationFrame(loop);
-    };
-    whenSeen(think, (seen) => { vis = seen; if (!seen) { t0 = 0; } });
-    set(0); at(0);
-    requestAnimationFrame(loop);
-  }
-}
+// 2. How QISC thinks: now a live canvas scene of its own, /brand/thinks.js (preview).
 
 // 3. The rendered core: Blender frames scrubbed by scroll. Until the full render lands, frames.json lists the preview
 //    frames; if it is missing, the poster stays, a clean still.

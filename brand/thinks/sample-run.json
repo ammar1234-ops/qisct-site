@@ -1,0 +1,452 @@
+{
+ "schema": "qisc.thinks.run/1",
+ "sample": true,
+ "label": "Sample run, made up to show the process. Not a real run and not a measurement.",
+ "question": "Plan tomorrow's deliveries",
+ "travel": 1.0,
+ "agents": [
+  {
+   "id": "planner",
+   "role": "Planner"
+  },
+  {
+   "id": "planner.1",
+   "role": "Planner",
+   "lead": "planner"
+  },
+  {
+   "id": "planner.2",
+   "role": "Planner",
+   "lead": "planner"
+  },
+  {
+   "id": "planner.3",
+   "role": "Planner",
+   "lead": "planner"
+  },
+  {
+   "id": "research",
+   "role": "Researcher"
+  },
+  {
+   "id": "research.1",
+   "role": "Researcher",
+   "lead": "research"
+  },
+  {
+   "id": "research.2",
+   "role": "Researcher",
+   "lead": "research"
+  },
+  {
+   "id": "research.3",
+   "role": "Researcher",
+   "lead": "research"
+  },
+  {
+   "id": "data",
+   "role": "Data"
+  },
+  {
+   "id": "data.1",
+   "role": "Data",
+   "lead": "data"
+  },
+  {
+   "id": "data.2",
+   "role": "Data",
+   "lead": "data"
+  },
+  {
+   "id": "data.3",
+   "role": "Data",
+   "lead": "data"
+  },
+  {
+   "id": "solver",
+   "role": "Solver"
+  },
+  {
+   "id": "solver.1",
+   "role": "Solver",
+   "lead": "solver"
+  },
+  {
+   "id": "solver.2",
+   "role": "Solver",
+   "lead": "solver"
+  },
+  {
+   "id": "solver.3",
+   "role": "Solver",
+   "lead": "solver"
+  },
+  {
+   "id": "schedule",
+   "role": "Scheduler"
+  },
+  {
+   "id": "schedule.1",
+   "role": "Scheduler",
+   "lead": "schedule"
+  },
+  {
+   "id": "schedule.2",
+   "role": "Scheduler",
+   "lead": "schedule"
+  },
+  {
+   "id": "schedule.3",
+   "role": "Scheduler",
+   "lead": "schedule"
+  },
+  {
+   "id": "writer",
+   "role": "Writer"
+  },
+  {
+   "id": "writer.1",
+   "role": "Writer",
+   "lead": "writer"
+  },
+  {
+   "id": "writer.2",
+   "role": "Writer",
+   "lead": "writer"
+  },
+  {
+   "id": "writer.3",
+   "role": "Writer",
+   "lead": "writer"
+  }
+ ],
+ "quantum": {
+  "present": true,
+  "note": "Quantum hardware runs when a problem needs it, within a monthly limit."
+ },
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "ask",
+   "text": "Plan tomorrow's deliveries"
+  },
+  {
+   "t": 1.2,
+   "kind": "plan",
+   "text": "Split the work"
+  },
+  {
+   "t": 2.2,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "planner",
+   "task": "Split the request into tasks"
+  },
+  {
+   "t": 2.42,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "research",
+   "task": "Read the orders and the map"
+  },
+  {
+   "t": 2.6,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "quantum",
+   "task": "Sample route options (only because this problem needs it)"
+  },
+  {
+   "t": 2.64,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "data",
+   "task": "Clean the addresses and time windows"
+  },
+  {
+   "t": 2.86,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "solver",
+   "task": "Build candidate routes"
+  },
+  {
+   "t": 3.08,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "schedule",
+   "task": "Fit drivers' hours"
+  },
+  {
+   "t": 3.3,
+   "kind": "dispatch",
+   "from": "brain",
+   "to": "writer",
+   "task": "Write the plan for you"
+  },
+  {
+   "t": 3.5,
+   "kind": "dispatch",
+   "from": "planner",
+   "to": [
+    "planner.1",
+    "planner.2",
+    "planner.3"
+   ]
+  },
+  {
+   "t": 3.72,
+   "kind": "dispatch",
+   "from": "research",
+   "to": [
+    "research.1",
+    "research.2",
+    "research.3"
+   ]
+  },
+  {
+   "t": 3.94,
+   "kind": "dispatch",
+   "from": "data",
+   "to": [
+    "data.1",
+    "data.2",
+    "data.3"
+   ]
+  },
+  {
+   "t": 4.16,
+   "kind": "dispatch",
+   "from": "solver",
+   "to": [
+    "solver.1",
+    "solver.2",
+    "solver.3"
+   ]
+  },
+  {
+   "t": 4.38,
+   "kind": "dispatch",
+   "from": "schedule",
+   "to": [
+    "schedule.1",
+    "schedule.2",
+    "schedule.3"
+   ]
+  },
+  {
+   "t": 4.6,
+   "kind": "dispatch",
+   "from": "writer",
+   "to": [
+    "writer.1",
+    "writer.2",
+    "writer.3"
+   ]
+  },
+  {
+   "t": 8.0,
+   "kind": "return",
+   "from": "planner.1",
+   "to": "planner"
+  },
+  {
+   "t": 8.18,
+   "kind": "return",
+   "from": "planner.2",
+   "to": "planner"
+  },
+  {
+   "t": 8.25,
+   "kind": "return",
+   "from": "research.1",
+   "to": "research"
+  },
+  {
+   "t": 8.36,
+   "kind": "return",
+   "from": "planner.3",
+   "to": "planner"
+  },
+  {
+   "t": 8.43,
+   "kind": "return",
+   "from": "research.2",
+   "to": "research"
+  },
+  {
+   "t": 8.5,
+   "kind": "return",
+   "from": "data.1",
+   "to": "data"
+  },
+  {
+   "t": 8.61,
+   "kind": "return",
+   "from": "research.3",
+   "to": "research"
+  },
+  {
+   "t": 8.68,
+   "kind": "return",
+   "from": "data.2",
+   "to": "data"
+  },
+  {
+   "t": 8.75,
+   "kind": "return",
+   "from": "solver.1",
+   "to": "solver"
+  },
+  {
+   "t": 8.86,
+   "kind": "return",
+   "from": "data.3",
+   "to": "data"
+  },
+  {
+   "t": 8.93,
+   "kind": "return",
+   "from": "solver.2",
+   "to": "solver"
+  },
+  {
+   "t": 9.0,
+   "kind": "return",
+   "from": "schedule.1",
+   "to": "schedule"
+  },
+  {
+   "t": 9.11,
+   "kind": "return",
+   "from": "solver.3",
+   "to": "solver"
+  },
+  {
+   "t": 9.18,
+   "kind": "return",
+   "from": "schedule.2",
+   "to": "schedule"
+  },
+  {
+   "t": 9.25,
+   "kind": "return",
+   "from": "writer.1",
+   "to": "writer"
+  },
+  {
+   "t": 9.36,
+   "kind": "return",
+   "from": "schedule.3",
+   "to": "schedule"
+  },
+  {
+   "t": 9.43,
+   "kind": "return",
+   "from": "writer.2",
+   "to": "writer"
+  },
+  {
+   "t": 9.61,
+   "kind": "return",
+   "from": "writer.3",
+   "to": "writer"
+  },
+  {
+   "t": 10.2,
+   "kind": "return",
+   "from": "planner",
+   "to": "brain"
+  },
+  {
+   "t": 10.5,
+   "kind": "return",
+   "from": "research",
+   "to": "brain"
+  },
+  {
+   "t": 10.5,
+   "kind": "return",
+   "from": "quantum",
+   "to": "brain"
+  },
+  {
+   "t": 10.8,
+   "kind": "return",
+   "from": "data",
+   "to": "brain"
+  },
+  {
+   "t": 11.1,
+   "kind": "return",
+   "from": "solver",
+   "to": "brain"
+  },
+  {
+   "t": 11.2,
+   "kind": "verify",
+   "of": "planner",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 11.4,
+   "kind": "return",
+   "from": "schedule",
+   "to": "brain"
+  },
+  {
+   "t": 11.5,
+   "kind": "verify",
+   "of": "research",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 11.5,
+   "kind": "verify",
+   "of": "quantum",
+   "ok": true,
+   "text": "Checked against the classical answer"
+  },
+  {
+   "t": 11.7,
+   "kind": "return",
+   "from": "writer",
+   "to": "brain"
+  },
+  {
+   "t": 11.8,
+   "kind": "verify",
+   "of": "data",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 12.1,
+   "kind": "verify",
+   "of": "solver",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 12.4,
+   "kind": "verify",
+   "of": "schedule",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 12.7,
+   "kind": "verify",
+   "of": "writer",
+   "ok": true,
+   "text": "Meets every rule"
+  },
+  {
+   "t": 13.4,
+   "kind": "answer",
+   "text": "A verified plan"
+  }
+ ]
+}

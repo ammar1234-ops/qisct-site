@@ -41,32 +41,36 @@
   .race-out { grid-column: 1; }
 }
 
-/* 2. How QISC thinks: a loop drawn in SVG, its steps listed beside it. */
-.think { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: 44px; }
-.think svg { display: block; width: 100%; height: auto; max-width: 620px; margin-inline: auto; overflow: visible; }
-.think .ring { fill: none; stroke: var(--line); stroke-width: 2; }
-.think .trail { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
-.think .node circle { fill: var(--bg); stroke: var(--ink); stroke-width: 2; transition: fill 0.35s ease; }
-.think .node text { font: 700 19px "Chakra Petch", sans-serif; fill: var(--ink); transition: fill 0.35s ease; }
-.think .node .word { font: 600 17px Archivo, sans-serif; fill: var(--ink); }
-.think .node.on circle { fill: var(--ink); }
-.think .node.on .num { fill: var(--bg); }
-.think .node.obj circle { stroke: var(--red); }
-.think .node.obj.on circle:first-child { fill: var(--red); }
-.think .node.obj.on circle + circle { fill: var(--bg); }
-.think .runner { fill: var(--ink); }
-.think .arrow { fill: none; stroke: var(--ink); stroke-width: 2; }
-.think ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: th -1; }
-.think li { counter-increment: th; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 8px; padding: 13px 0 13px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); transition: border-color 0.35s ease, background-color 0.35s ease; }
-.think li::before { content: counter(th); font: 700 18px "Chakra Petch", sans-serif; color: var(--mute); grid-row: span 2; }
-.think li:first-child::before { content: "\2022"; color: var(--red); }
-.think li b { font: 700 19px/1.25 "Chakra Petch", sans-serif; }
-.think li span { color: var(--mute); font-size: 15px; }
-.think li.on { border-left-color: var(--ink); background: var(--panel); }
-.think li.ask span b { color: var(--red); font: inherit; font-weight: 600; }
-@media (max-width: 860px) { .think { grid-template-columns: minmax(0, 1fr); } .think svg { max-width: 440px; } }
-/* On a phone the list carries the words; the loop keeps its numbers, drawn large enough to read. */
-@media (max-width: 600px) { .think .node .word { display: none; } .think .node text.num { font-size: 30px; } .think .node circle:first-child { r: 30px; } .think svg { margin-top: -40px; margin-bottom: -10px; } }
+/* 2. How QISC thinks (preview): a live canvas scene on a dark stage, scrubbed by scroll; four plain captions beside it. */
+.tk-scroll { position: relative; height: 330svh; margin-top: 40px; }
+.tk { margin: 0; height: 100%; }
+.tk-stick { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.tk-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 120px), 720px); min-height: 360px; }
+.tk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tk-tag { position: absolute; right: 10px; bottom: 8px; margin: 0; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a5aa; border: 1px solid #3a3c42; padding: 4px 8px; pointer-events: none; }
+.tk-caps { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: tk; }
+.tk-caps li { counter-increment: tk; display: grid; grid-template-columns: 2em minmax(0, 1fr); padding: 16px 0 16px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); color: #b9bbc0; transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease; }
+.tk-caps li::before { content: counter(tk); font: 700 18px "Chakra Petch", sans-serif; }
+.tk-caps b { font: 700 clamp(20px, 2vw, 27px)/1.2 "Chakra Petch", sans-serif; }
+.tk-caps li.on { color: var(--ink); border-left-color: var(--ink); background: var(--panel); }
+.tk-caps li:last-child.on::before { content: ""; width: 18px; height: 18px; margin-top: 4px; background: var(--red); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (max-width: 860px) {
+  .tk-scroll { height: 300svh; margin-top: 28px; }
+  .tk-stick { top: 56px; height: calc(100svh - 56px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; gap: 14px; padding-top: 10px; }
+  .tk-stage { order: -1; height: min(68svh, 128vw); min-height: 300px; }
+  /* On a phone one caption shows at a time, in the same spot; all four stay in the page for screen readers. */
+  .tk-caps { display: grid; border-top: 0; }
+  .tk-caps li { grid-area: 1 / 1; opacity: 0; border: 0; padding: 4px 0 0; background: none; transition: opacity 0.35s ease; }
+  .tk-caps li.on { opacity: 1; background: none; }
+  .tk-caps b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-scroll { height: auto; }
+  .tk-stick { position: static; height: auto; }
+  .tk-caps li { color: var(--ink); opacity: 1; }
+  .tk-caps { display: block; }
+  .tk-caps li { grid-area: auto; }
+}
 
 /* 3. The rendered core: a white-studio Blender sequence scrubbed by scroll. */
 .cored { position: relative; min-height: 230svh; }
@@ -114,6 +118,47 @@
   .rungs li { flex-direction: column-reverse; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .race-track i, .race-out, .race-route, .think .node circle, .think .node text, .think li, .cored .beats li, .rungs li i, .cored .frame canvas { transition: none !important; }
+  .race-track i, .race-out, .race-route, .tk-caps li, .cored .beats li, .rungs li i, .cored .frame canvas { transition: none !important; }
   .ladder.pre .rungs li i { transform: none; }
+}
+
+/* 5. The world never stops changing (preview): a day at a time, played automatically. Each day tab has an icon for the
+   kind of change and a progress bar; the scene is a dark stage like "How QISC thinks"; before and after in words. */
+.wk-ctl { display: flex; gap: 8px; align-items: stretch; }
+.wk-ctl .days { flex: 1; }
+#wk .day { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 8px 0 10px; min-height: 58px; overflow: hidden; }
+#wk .day svg { display: block; }
+#wk .day .pg { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); }
+#wk .day .pg i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+#wk .day[aria-selected=true] .pg { background: #3a3c42; }
+#wk .day[aria-selected=true] .pg i { background: #fff; }
+.wk-pause { min-width: 5.5em; justify-content: center; }
+.wk-kind { display: inline-flex; align-items: center; gap: 8px; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 5px 10px; margin: 0 0 14px; }
+.wk-kind svg { display: block; }
+#wk .dtext { min-height: 19em; }
+.wk-ba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.wk-ba dt { font: 600 12px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.wk-ba dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.wk-ba div:last-child dt { color: var(--ink); }
+.wk-stage { position: relative; background: #0b0b0c; height: clamp(320px, 28vw, 390px); }
+.wk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.wk-stage .tk-tag { bottom: auto; top: 50px; right: 14px; border: 0; padding: 0; }
+.wk-list { display: none; }
+@media (max-width: 860px) {
+  /* On a phone: tabs, then the scene, then the words. */
+  #wk > div { display: contents; }
+  #wk .wk-ctl { order: 1; } #wk .wk-stage { order: 2; } #wk .note { order: 3; margin-top: 0; } #wk .dtext { order: 4; min-height: 0; margin-top: 4px; } #wk .nav2 { order: 5; margin-top: 0; }
+  .week#wk { gap: 14px; }
+  .wk-stage { height: 340px; }
+  #wk .day span { font-size: 12px; }
+  #wk .nav2 .btn { flex: 1 1 0; justify-content: center; padding: 0 10px; }
+}
+@media (max-width: 420px) { .wk-ba { grid-template-columns: minmax(0, 1fr); } #wk .days { gap: 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .wk-pause { display: none; }
+  .wk-list { display: grid; gap: 0; list-style: none; margin: 8px 0 0; padding: 0; grid-column: 1 / -1; order: 9; border-top: 1.5px solid var(--ink); }
+  .wk-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .wk-list li svg { margin-top: 3px; }
+  .wk-list div { display: grid; gap: 4px; }
+  .wk-list span { color: var(--silver); font-size: 15px; }
 }

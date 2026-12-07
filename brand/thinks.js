@@ -9,6 +9,8 @@
 // Step kinds: ask, plan, dispatch {from, to: id | [ids]}, return {from, to}, verify {of, ok}, answer. "t" is seconds from
 // the start of the run; the scene maps the whole run onto the scroll, so real runs of any length fit.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
+import { doubleTick } from "./haptics.js";
+import { typer } from "./typer.js";
 
 const fig = document.getElementById("think");
 if (fig) start(fig);
@@ -252,8 +254,14 @@ function start(fig) {
   }
 
   // ---- captions follow the run: ask, plan, work, check ---------------------------------------------------------------
+  // Typed captions: a sentence for each step, and one more when the checked answer reaches you.
+  const ty = typer(fig.querySelector(".tk-ty"));
+  const SAY = (q) => [`You ask: “${q}”.`, "The brain splits the work into tasks for its agents.", "Agents and the quantum layer work at the same time.",
+    "Each result is checked at the ring before it counts.", "Only the checked answer reaches you."];
+  const sayAt = (rt) => (L.tAnswer != null && rt >= L.tAnswer ? 4 : phase(rt));
   function phase(rt) { return rt >= L.tCheck - 0.2 ? 3 : rt >= L.tWork ? 2 : rt >= L.tPlan ? 1 : 0; }
-  function setCaption(k) { if (k === capOn) return; capOn = k; caps.forEach((li, i) => li.classList.toggle("on", i === k)); }
+  // Haptics: a double tick when the reader's own scrolling brings the answer to "verified" (once per pass).
+  function setCaption(k) { if (k === capOn) return; if (k === 3 && capOn === 2) doubleTick(); capOn = k; caps.forEach((li, i) => li.classList.toggle("on", i === k)); }
 
   // ---- scroll -> run time. The section's position is cached on resize; per frame we only read scrollY. ---------------
   let top = 0, span = 1;
@@ -267,7 +275,7 @@ function start(fig) {
   function load(r) {
     run = r; L = compile(r); layout(view.size.w, view.size.h);
     fig.dataset.runLabel = r.label || "";
-    if (still) { paintStill(); caps.forEach((li) => li.classList.add("on")); return; }
+    if (still) { paintStill(); caps.forEach((li) => li.classList.add("on")); ty.set(SAY(r.question || "your question")[4]); return; }
     measure(); rtShown = target();
   }
   window.qiscThinks = { load, get run() { return run; } };
@@ -281,5 +289,6 @@ function start(fig) {
     rtShown += (target() - rtShown) * (1 - Math.exp(-dt * 6));   // eased: a flick of the wheel never jumps
     draw(rtShown, now);
     setCaption(phase(rtShown));
+    ty.set(SAY(run.question || "your question")[sayAt(rtShown)]); ty.step(dt);
   });
 }

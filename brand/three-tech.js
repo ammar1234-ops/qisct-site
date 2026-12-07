@@ -14,7 +14,7 @@
 // quantum: true | false, verified: true | false }). quantum: false leaves the qubits out of the merge (quantum hardware
 // runs only when a problem needs it); verified: false holds back the red verified moment.
 import { clamp, lerp, ease, onScreenLoop, reducedMotion } from "./kit.js";
-import { tick, doubleTick } from "./haptics.js";
+import { tick, doubleTick } from "./haptics.js";   // the shared helper: on/off switch, off under reduced motion
 
 const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.module.min.js";
 const STILL = "/media/three-tech/still.webp";

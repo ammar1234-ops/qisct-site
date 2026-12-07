@@ -300,9 +300,12 @@ footer span span { color: var(--ink); user-select: all; }
             <li><b>Agents and the quantum layer work in parallel.</b></li>
             <li><b>Every answer is checked before you see it.</b></li>
           </ol>
+          <div class="tk-col">
           <div class="tk-stage">
             <canvas role="img" aria-label="Illustration: you ask a question at the top. The QISC brain in the centre plans and sends the work along pathways to rings of agents around it, each with a role (planner, researcher, data, solver, scheduler, writer), and down to a quantum layer below. Results flow back, each is checked at the brain's check ring, and a verified answer returns to you."></canvas>
             <p class="tk-tag">Illustration</p>
+          </div>
+          <p class="ty tk-ty"></p>
           </div>
         </div>
       </figure>
@@ -324,13 +327,14 @@ footer span span { color: var(--ink); user-select: all; }
           <h3 id="dh">A new week begins.</h3><p id="dp">QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.</p>
           <dl class="wk-ba"><div><dt>Before</dt><dd id="wk-before"></dd></div><div><dt>After</dt><dd id="wk-after"></dd></div></dl>
         </div>
-        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn wk-pause" id="wk-pause" type="button" aria-pressed="false">Pause</button><button class="btn w" id="next" type="button">Next day</button></div>
+        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn wk-pause" id="wk-pause" type="button" aria-pressed="false">Pause</button><button class="btn w" id="next" type="button">Next day</button><button class="btn" type="button" data-haptics-toggle hidden>Haptics on</button></div>
       </div>
       <div>
         <div class="wk-stage">
           <canvas role="img" aria-label="Illustration of one day for a sample bakery with three delivery vans: the plan before, the change happening, QISC replanning and re-checking, and the verified plan after. The day's words are beside it."></canvas>
           <p class="tk-tag">Illustration · <span id="dlabel">Monday</span></p>
         </div>
+        <p class="ty wk-ty"></p>
         <p class="note">Plays a day at a time; hover, focus or tap to hold it. Sample bakery, three vans; a proposed QISC capability, not a live product.</p>
       </div>
       <ol class="wk-list" aria-label="The week, day by day"></ol>

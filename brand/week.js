@@ -4,6 +4,8 @@
 // dark stage, white and metal things, red only for an active pathway and the verified moment.
 // Autoplay pauses on hover, keyboard focus, a tap on the scene or the Pause button, and resumes afterwards.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
+import { tick, doubleTick, mountToggles } from "./haptics.js";
+import { typer } from "./typer.js";
 
 // Icons on a 24-unit grid, used both in the day tabs (SVG) and in the scene (Path2D).
 const ICON = {
@@ -19,22 +21,23 @@ const ICON = {
 const P1 = [[0, 1, 2], [3, 4, 5], [6, 7, 8]], P2 = [[0, 1, 2], [3, 4, 5, 9], [6, 7, 8]];
 const DAYS = [
   { d: "Mon", day: "Monday", icon: "plan", kind: "New week", title: "A new week begins.", text: "QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.",
-    before: "Nine orders, three vans, nothing planned yet.", after: "A plan for the week: every order on a van.", from: null, to: P1, steps: ["Plan", "Check", "Verified"], fx: "plan" },
+    before: "Nine orders, three vans, nothing planned yet.", after: "A plan for the week: every order on a van.", from: null, to: P1, steps: ["Plan", "Check", "Verified"], fx: "plan", say: ["Monday: a new week of orders arrives.", "QISC plans every order onto a van.", "The plan is checked against every deadline.", "Verified."] },
   { d: "Tue", day: "Tuesday", icon: "sick", kind: "Driver off sick", title: "A driver calls in sick.", text: "Before the first van leaves, QISC moves the second route onto the other two vans. Every delivery still lands on time.",
-    before: "Three vans, three drivers.", after: "Van 2's stops moved to vans 1 and 3, every delivery still on time.", from: P1, to: [[0, 3, 1, 2], [], [6, 4, 7, 5, 8]], steps: ["Replan", "Re-check", "Verified"], fx: "sick" },
+    before: "Three vans, three drivers.", after: "Van 2's stops moved to vans 1 and 3, every delivery still on time.", from: P1, to: [[0, 3, 1, 2], [], [6, 4, 7, 5, 8]], steps: ["Replan", "Re-check", "Verified"], fx: "sick", say: ["Tuesday: a driver called in sick.", "QISC replans the routes for the other two vans.", "Every delivery is re-checked.", "Verified."] },
   { d: "Wed", day: "Wednesday", icon: "order", kind: "New order", title: "A large order arrives for Friday.", text: "QISC moves baking earlier in the week and saves room on a van, without breaking a single promise.",
-    before: "Nine deliveries planned.", after: "Ten: the Friday order fits on van 2.", from: P1, to: P2, steps: ["Replan", "Re-check", "Verified"], fx: "order" },
+    before: "Nine deliveries planned.", after: "Ten: the Friday order fits on van 2.", from: P1, to: P2, steps: ["Replan", "Re-check", "Verified"], fx: "order", say: ["Wednesday: a large order arrives for Friday.", "QISC fits it onto van 2.", "Every promise is re-checked.", "Verified."] },
   { d: "Thu", day: "Thursday", icon: "price", kind: "Price rises", title: "Flour prices rise.", text: "QISC finds a cheaper supplier that still delivers on time, and stops to ask before it changes anything.",
-    before: "Flour from the usual supplier.", after: "A cheaper supplier that still delivers on time, waiting for your OK.", from: P2, to: P2, steps: ["Compare", "Re-check", "Needs your OK"], fx: "price", ask: true },
+    before: "Flour from the usual supplier.", after: "A cheaper supplier that still delivers on time, waiting for your OK.", from: P2, to: P2, steps: ["Compare", "Re-check", "Needs your OK"], fx: "price", say: ["Thursday: flour prices rise.", "QISC compares suppliers.", "The cheaper one is re-checked for delivery times.", "It waits for your OK before changing anything."], ask: true },
   { d: "Fri", day: "Friday", icon: "van", kind: "Deliveries", title: "The big order goes out.", text: "Every delivery is checked against the plan as it lands.",
-    before: "Ten deliveries planned.", after: "All ten made and checked.", from: P2, to: P2, steps: ["Deliver", "Check each", "Verified"], fx: "deliver" },
+    before: "Ten deliveries planned.", after: "All ten made and checked.", from: P2, to: P2, steps: ["Deliver", "Check each", "Verified"], fx: "deliver", say: ["Friday: the big order goes out.", "The vans deliver.", "Each delivery is checked as it lands.", "Verified."] },
   { d: "Sat", day: "Saturday", icon: "review", kind: "Review", title: "A quiet day.", text: "QISC reviews the week: what worked, what slipped and which plans to trust next time.",
-    before: "A week of results.", after: "Lessons kept for next week.", from: P2, to: P2, steps: ["Review", "Learn", "Kept"], fx: "review" },
+    before: "A week of results.", after: "Lessons kept for next week.", from: P2, to: P2, steps: ["Review", "Learn", "Kept"], fx: "review", say: ["Saturday: a quiet day.", "QISC reviews what worked and what slipped.", "It keeps the lessons.", "Ready for next week."] },
   { d: "Sun", day: "Sunday", icon: "next", kind: "Next week", title: "Next week is ready.", text: "A better plan, built from everything this week taught it. The objective never stopped being worked on.",
-    before: "This week's routes.", after: "Next week's plan, with shorter routes.", from: P2, to: [[0, 3, 1], [2, 4, 6], [5, 7, 8]], steps: ["Replan", "Re-check", "Verified"], fx: "next" },
+    before: "This week's routes.", after: "Next week's plan, with shorter routes.", from: P2, to: [[0, 3, 1], [2, 4, 6], [5, 7, 8]], steps: ["Replan", "Re-check", "Verified"], fx: "next", say: ["Sunday: next week is planned.", "QISC replans with what it learned.", "The new routes are re-checked.", "Verified."] },
 ];
 // Timing inside one day (seconds).
-const T_CHANGE = 1.3, T_RESP = 2.9, T_STEP = 0.95, T_AFTER = 5.8, DUR = 8.4;
+// Paced so each typed sentence can be read: about 11.5 s a day.
+const T_CHANGE = 1.6, T_RESP = 3.6, T_STEP = 2.0, T_AFTER = 8.2, DUR = 11.5;
 
 const wk = document.getElementById("wk");
 if (wk) start(wk);
@@ -44,6 +47,8 @@ function start(wk) {
   const cv = wk.querySelector("canvas"), days = wk.querySelector("#days"), pauseBtn = wk.querySelector("#wk-pause"), live = wk.querySelector(".dtext");
   const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   days.innerHTML = DAYS.map((d, i) => `<button class="day" role="tab" type="button" id="wk-tab-${i}" aria-controls="wk-panel" aria-label="${d.day}: ${d.kind}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${svg(d.icon)}<span>${d.d}</span><i class="pg" aria-hidden="true"><i></i></i></button>`).join("");
+  const ty = typer(wk.querySelector(".ty"));
+  const sayAt = (tt) => (tt < T_RESP ? 0 : tt < T_RESP + T_STEP ? 1 : tt < T_RESP + T_STEP * 2 ? 2 : 3);
   const tabs = [...days.children], bars = tabs.map((t) => t.querySelector(".pg i"));
   const list = wk.querySelector(".wk-list");
   if (list) list.innerHTML = DAYS.map((d) => `<li>${svg(d.icon, 20)}<div><b>${d.day}: ${d.title}</b><span>${d.text}</span><span><b>Before:</b> ${d.before} <b>After:</b> ${d.after}</span></div></li>`).join("");
@@ -51,7 +56,9 @@ function start(wk) {
 
   let cur = 0, t = 0, userPaused = false, hover = false, focus = false, tapUntil = 0;
   const $ = (id) => wk.querySelector(id);
+  let picked = false, buzzed = false;   // haptics: a double tick at the verified moment only for a day the person picked
   function show(i, manual = false) {
+    picked = manual; buzzed = false; if (manual) tick();
     cur = (i + DAYS.length) % DAYS.length; t = still ? DUR : 0;
     const d = DAYS[cur];
     tabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === cur)); b.tabIndex = k === cur ? 0 : -1; bars[k].style.transform = `scaleX(${k < cur ? 1 : 0})`; });
@@ -60,7 +67,7 @@ function start(wk) {
     $("#dh").textContent = d.title; $("#dp").textContent = d.text;
     $("#wk-before").textContent = d.before; $("#wk-after").textContent = d.after;
     $("#dlabel").textContent = d.day;
-    if (still) draw(0);
+    if (still) { draw(0); ty.set(d.say.join(" ")); }   // reduced motion: the whole day's story at once else ty.set(d.say[0]);
   }
   tabs.forEach((b, i) => b.addEventListener("click", () => show(i, true)));
   days.addEventListener("keydown", (e) => {
@@ -69,7 +76,8 @@ function start(wk) {
   });
   $("#next").addEventListener("click", () => show(cur + 1, true));
   $("#prev").addEventListener("click", () => show(cur - 1, true));
-  pauseBtn?.addEventListener("click", () => { userPaused = !userPaused; pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; });
+  pauseBtn?.addEventListener("click", () => { userPaused = !userPaused; pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; tick(); });
+  mountToggles(wk);
   wk.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
   wk.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
   wk.addEventListener("focusin", () => { focus = true; });
@@ -243,5 +251,7 @@ function start(wk) {
     bars[cur].style.transform = `scaleX(${(t / DUR).toFixed(4)})`;
     const h = paused(); if (h !== held) { held = h; wk.classList.toggle("held", h); }
     draw(now);
+    ty.set(DAYS[cur].say[sayAt(t)]); ty.step(dt);
+    if (picked && !buzzed && t >= T_RESP + T_STEP * 2) { buzzed = true; if (DAYS[cur].ask) tick(); else doubleTick(); }
   });
 }

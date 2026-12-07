@@ -1,0 +1,119 @@
+/* Pitch visuals on qisct.com (Ammar, 5 Dec 2026, APR-000444 and APR-000446): white, in the page's own type and
+   spacing, and every concept visual labelled. Colours come from the page (--ink --mute --silver --line --panel --red). */
+.pv-label { display: inline-flex; align-items: center; gap: 8px; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 10px; margin: 0 0 22px; }
+.pv-label::before { content: ""; width: 7px; height: 7px; background: var(--ink); }
+.pv-labels { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 22px; }
+.pv-labels .pv-label { margin: 0; }
+.pv-note { font-size: 14px; color: var(--mute); margin-top: 16px; max-width: 46em; }
+.pv-ease { --e: cubic-bezier(.2, .7, .2, 1); }
+
+/* 1. One problem, many methods: a sample delivery map and four lanes racing on it. */
+.race { margin: 44px 0 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.race-map { background: var(--panel); border: 1px solid var(--line); padding: clamp(14px, 2vw, 24px); display: grid; align-content: start; gap: 10px; }
+.race-map svg { display: block; width: 100%; height: auto; }
+.race-map p { font-size: 14px; color: var(--mute); }
+.race-map p b { color: var(--ink); font-weight: 600; }
+.race-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.2, .7, .2, 1); }
+.race.won .race-route { stroke-dashoffset: 0; }
+.race-lanes { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.race-lanes li { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); transition: background-color 0.4s ease; }
+.race-lanes b { font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+.race-lanes small { display: block; font: 400 14px Archivo, sans-serif; color: var(--mute); margin-top: 2px; }
+.race-track { position: relative; height: 10px; background: var(--panel); border: 1px solid var(--line); }
+.race-track i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width var(--t, 2s) cubic-bezier(.45, .05, .35, 1); }
+.race.go .race-track i { width: 100%; }
+.race-out { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 28px; font-size: 15px; opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s ease; transition-delay: var(--t, 2s); }
+.race.go .race-out { opacity: 1; transform: none; }
+.race-out .km { font: 700 20px "Chakra Petch", sans-serif; }
+.race-out .ok, .race-out .no { display: inline-flex; align-items: center; gap: 7px; color: var(--silver); }
+.race-out .ok::before, .race-out .no::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; }
+.race-out .ok::before { color: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5 8 15 17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; }
+.race-out .no::before { color: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4 16 16 M16 4 4 16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4 16 16 M16 4 4 16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat; }
+.race-lanes li.fail .km { text-decoration: line-through; color: var(--mute); }
+.race-win { display: none; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 4px 8px; }
+.race.won li.best .race-win { display: inline-block; }
+.race.won li.best { background: var(--panel); }
+.race-again { margin-top: 18px; }
+@media (max-width: 860px) {
+  .race { grid-template-columns: minmax(0, 1fr); }
+  .race-lanes li { grid-template-columns: minmax(0, 1fr); }
+  .race-out { grid-column: 1; }
+}
+
+/* 2. How QISC thinks: a loop drawn in SVG, its steps listed beside it. */
+.think { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: 44px; }
+.think svg { display: block; width: 100%; height: auto; max-width: 620px; margin-inline: auto; overflow: visible; }
+.think .ring { fill: none; stroke: var(--line); stroke-width: 2; }
+.think .trail { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.think .node circle { fill: var(--bg); stroke: var(--ink); stroke-width: 2; transition: fill 0.35s ease; }
+.think .node text { font: 700 19px "Chakra Petch", sans-serif; fill: var(--ink); transition: fill 0.35s ease; }
+.think .node .word { font: 600 17px Archivo, sans-serif; fill: var(--ink); }
+.think .node.on circle { fill: var(--ink); }
+.think .node.on .num { fill: var(--bg); }
+.think .node.obj circle { stroke: var(--red); }
+.think .node.obj.on circle:first-child { fill: var(--red); }
+.think .node.obj.on circle + circle { fill: var(--bg); }
+.think .runner { fill: var(--ink); }
+.think .arrow { fill: none; stroke: var(--ink); stroke-width: 2; }
+.think ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: th -1; }
+.think li { counter-increment: th; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 8px; padding: 13px 0 13px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); transition: border-color 0.35s ease, background-color 0.35s ease; }
+.think li::before { content: counter(th); font: 700 18px "Chakra Petch", sans-serif; color: var(--mute); grid-row: span 2; }
+.think li:first-child::before { content: "\2022"; color: var(--red); }
+.think li b { font: 700 19px/1.25 "Chakra Petch", sans-serif; }
+.think li span { color: var(--mute); font-size: 15px; }
+.think li.on { border-left-color: var(--ink); background: var(--panel); }
+.think li.ask span b { color: var(--red); font: inherit; font-weight: 600; }
+@media (max-width: 860px) { .think { grid-template-columns: minmax(0, 1fr); } .think svg { max-width: 440px; } }
+/* On a phone the list carries the words; the loop keeps its numbers, drawn large enough to read. */
+@media (max-width: 600px) { .think .node .word { display: none; } .think .node text.num { font-size: 30px; } .think .node circle:first-child { r: 30px; } .think svg { margin-top: -40px; margin-bottom: -10px; } }
+
+/* 3. The rendered core: a white-studio Blender sequence scrubbed by scroll. */
+.cored { position: relative; min-height: 230svh; }
+.cored .stick { position: sticky; top: 64px; min-height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.cored figure { margin: 0; position: relative; }
+.cored .frame { position: relative; aspect-ratio: 16 / 10; }
+.cored .frame img, .cored .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.cored .frame canvas { opacity: 0; transition: opacity 0.4s ease; }
+.cored .frame.live canvas { opacity: 1; }
+.cored .frame.live img { visibility: hidden; }
+.cored figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
+.cored .beats { margin-top: 28px; border-top: 1.5px solid var(--ink); list-style: none; padding: 0; }
+.cored .beats li { padding: 13px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 12px; opacity: 0.45; transition: opacity 0.35s ease; }
+.cored .beats li.on { opacity: 1; }
+.cored .beats span { color: var(--mute); }
+@media (max-width: 800px) {
+  .cored { min-height: 0; }
+  .cored .stick { position: static; min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .cored figure { position: sticky; top: 56px; z-index: 1; background: var(--bg); order: -1; }
+  .cored .beats li { grid-template-columns: minmax(0, 1fr); gap: 2px; opacity: 1; }
+}
+
+/* 4. The proof ladder: six rungs, none marked achieved. A standard, not a status. */
+.ladder { margin-top: 56px; border-top: 1.5px solid var(--ink); padding-top: 26px; }
+.ladder h3 { font-size: clamp(26px, 2.6vw, 36px); }
+.ladder > p { color: var(--mute); margin-top: 10px; max-width: 46em; }
+.rungs { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; counter-reset: rung; position: relative; }
+.rungs li { counter-increment: rung; position: relative; padding: 0 16px 0 0; display: grid; gap: 8px; align-content: start; }
+.rungs li::before { content: counter(rung); font: 700 15px "Chakra Petch", sans-serif; color: var(--mute); }
+.rungs li i { display: block; height: 0; border-top: 2px solid var(--ink); position: relative; margin: 4px 0 10px; transform-origin: left; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.rungs li i::after { content: ""; position: absolute; left: 0; top: -9px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+.rungs b { font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+.rungs span { color: var(--mute); font-size: 15px; }
+.ladder.pre .rungs li i { transform: scaleX(0); }
+.ladder .pv-open { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--mute); margin-top: 22px; }
+.ladder .pv-open::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+@media (max-width: 960px) {
+  .rungs { grid-template-columns: minmax(0, 1fr); padding-left: 22px; }
+  .rungs::before, .rungs::after { content: ""; position: absolute; top: 6px; bottom: 6px; width: 0; border-left: 2px solid var(--ink); left: 0; }
+  .rungs::after { left: auto; right: auto; display: none; }
+  .rungs li { padding: 0 0 18px 18px; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rungs li::before { display: none; }
+  .rungs li i { position: absolute; left: -22px; top: 10px; width: 22px; margin: 0; }
+  .rungs li i::after { left: auto; right: -14px; top: -8px; }
+  .rungs li { flex-direction: column-reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .race-track i, .race-out, .race-route, .think .node circle, .think .node text, .think li, .cored .beats li, .rungs li i, .cored .frame canvas { transition: none !important; }
+  .ladder.pre .rungs li i { transform: none; }
+}

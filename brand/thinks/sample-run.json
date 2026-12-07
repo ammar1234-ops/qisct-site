@@ -122,7 +122,7 @@
  ],
  "quantum": {
   "present": true,
-  "note": "Quantum hardware runs when a problem needs it, within a monthly limit."
+  "note": "Quantum hardware runs when a problem needs it, within a monthly quantum allowance."
  },
  "steps": [
   {

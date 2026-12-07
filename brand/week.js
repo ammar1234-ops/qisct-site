@@ -80,9 +80,10 @@ function start(wk) {
 
   // ---- scene ------------------------------------------------------------------------------------------------------------
   let G = null;
-  const view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still) draw(0); });
+  let view = null;
+  view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still && view) draw(0); });
   function geo(W, H) {
-    const narrow = W < 480, top = 62, bottom = H - 74;
+    const narrow = W < 480, top = narrow ? 74 : 62, bottom = H - 74;
     const laneY = [0, 1, 2].map((k) => lerp(top + 14, bottom - 14, k / 2));
     const x0 = narrow ? 64 : 92, dx = (W - x0 - 26 - (narrow ? 18 : 40)) / 4;   // room for five stops a lane
     return { W, H, narrow, laneY, x0, dx, top, bottom, fs: narrow ? 10.5 : 12 };
@@ -106,7 +107,7 @@ function start(wk) {
   }
 
   function draw(now) {
-    const { cx } = view; if (!G) return;
+    if (!view || !G) return; const { cx } = view;
     const { W, H, laneY, x0, top, bottom, narrow, fs } = G;
     const d = DAYS[cur];
     const tt = still ? DUR : t;
@@ -212,7 +213,9 @@ function start(wk) {
     }
 
     // Response strip: the QISC mark, then three steps joined by pathways that light red as the work moves.
-    const sy = H - 30, sx0 = narrow ? 28 : 34, span = W - sx0 - (narrow ? 72 : 120);
+    const sy = H - 30, sx0 = narrow ? 28 : 34;
+    cx.font = `600 ${fs}px ${FONT}`; const lastW = cx.measureText(d.steps[d.steps.length - 1]).width;
+    const span = Math.min(W - sx0 - 34 - 13 - lastW - 12, narrow ? 1e9 : W * 0.62);
     mark(cx, sx0, sy - 1, 10, tt >= T_RESP && tt < T_AFTER ? 1 : 0, 1.3);
     const nodes = d.steps.map((s, k) => ({ x: sx0 + 34 + span * (k / 2), s }));
     let px = sx0 + 16;

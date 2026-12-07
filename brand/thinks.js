@@ -174,7 +174,7 @@ function start(fig) {
     cx.fillText("You", you.x - 13, you.y);
     if (rt >= L.tAsk - 0.2) {
       cx.font = `400 ${G.fs}px ${FONT}`; cx.textAlign = "left"; cx.fillStyle = gotAnswer ? C.white : C.text;
-      if (gotAnswer) { verifiedBadge(cx, you.x + 20, you.y, 7); cx.fillText("Verified answer", you.x + 32, you.y); }
+      if (gotAnswer) { verifiedBadge(cx, you.x + 20, you.y, 7); cx.fillStyle = C.white; cx.fillText("Verified answer", you.x + 32, you.y); }
       else cx.fillText(`“${run.question || "Your question"}”`, you.x + 13, you.y);
     }
 
@@ -227,8 +227,11 @@ function start(fig) {
       } else { cx.beginPath(); cx.arc(x, y, 6, 0, Math.PI * 2); cx.fillStyle = C.bg; cx.fill(); cross(cx, x, y, 7, C.metal, 1.6); }
     }
     // Label on the ring: "Check" until the answer, then the red verified moment.
-    const la = -1.22, lx = c.x + Math.cos(la) * (rv + 10), ly = c.y + Math.sin(la) * (rv + 10);
-    if (answered) {
+    const lx = c.x + 4, ly = c.y - rv - 6;   // where the answer leaves the ring for you
+    if (answered && G.narrow) { // on a phone: one red badge where the answer leaves the ring, no words to crowd it
+      const k = ease((rt - L.tAnswer) / 0.5); verifiedBadge(cx, c.x, c.y - rv, 10 * (0.6 + 0.4 * k), k);
+    } else if (G.narrow) { /* the dashed ring and the captions carry "check" on a phone */ }
+    else if (answered) {
       const k = ease((rt - L.tAnswer) / 0.5);
       verifiedBadge(cx, lx + 8, ly - 6, 9 * (0.6 + 0.4 * k), k);
       cx.globalAlpha = k; cx.font = `600 ${G.fs + 1}px ${FONT}`; cx.textAlign = "left"; cx.textBaseline = "middle"; cx.fillStyle = C.white;

@@ -5,9 +5,9 @@
 // Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): no Pause
 // button, and hover, focus or a tap never holds it. The day tabs and Previous / Next day jump to a day, which plays on
 // from there. Under reduced motion (the visitor's own OS setting) each day shows finished, as before.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
-import { tick, doubleTick, mountToggles } from "./haptics.js";
-import { typer } from "./typer.js";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
+import { tick, doubleTick, mountToggles } from "./haptics.js?v=20261207b";
+import { typer } from "./typer.js?v=20261207b";
 
 // Icons on a 24-unit grid, used both in the day tabs (SVG) and in the scene (Path2D).
 const ICON = {

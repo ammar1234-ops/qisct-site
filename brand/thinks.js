@@ -11,8 +11,8 @@
 // 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"); it is no longer scrubbed by
 // scroll, so it never stops when the reader stops scrolling. Under reduced motion (the visitor's own OS setting) it
 // shows the finished run, still, as before.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
-import { typer } from "./typer.js";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
+import { typer } from "./typer.js?v=20261207b";
 
 const fig = document.getElementById("think");
 if (fig) start(fig);

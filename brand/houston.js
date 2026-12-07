@@ -13,8 +13,8 @@
 //   5. Verified by a separate checker.
 // Canvas 2D in grid units (one transform), finished layers cached off screen, redraw only when something moved, and
 // only while on screen. Under reduced motion: one still final frame and every number as text.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js";
-import { typer } from "./typer.js";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js?v=20261207b";
+import { typer } from "./typer.js?v=20261207b";
 
 const fig = document.getElementById("hx");
 if (fig) start(fig);

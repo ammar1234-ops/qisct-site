@@ -39,16 +39,20 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 .split video { display: block; width: 100%; height: auto; background: #fff; }
 .split video { mix-blend-mode: multiply; }  /* video white sits a shade off the page white; multiply hides the edge */
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
+.skip:focus { top: 12px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="mark" href="/" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
   <nav aria-label="Sections"><a href="/#qisc">Technology</a><a href="/research">What we work on</a><a href="https://qiscp.com/pricing">Products</a></nav>
   <a class="btn small" href="https://qiscp.com">Enter QISCP<i class="arr" aria-hidden="true"></i></a>
 </header>
 
-<main>
+<main id="main">
   <section class="first">
     <div class="col wide">
       <p class="eyebrow">QISCT</p>
@@ -61,7 +65,7 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
   <section>
     <div class="areas">
       <div><b>Better everyday decisions</b><span>Planning, scheduling, routing and allocation: the decisions businesses and people make every day.</span></div>
-      <div><b>The right method for each problem</b><span>Matching each problem to the way of solving it that suits it best, and checking every answer.</span></div>
+      <div><b>The right method for each problem</b><span>Matching each problem to the way of solving it that suits it best, and checking every supported answer.</span></div>
       <div><b>Intelligence on your own computer</b><span>AI models and computation that run locally, privately and at no cost per question.</span></div>
       <div><b>Workforces that check their work</b><span>Autonomous agents that plan and act, ask before anything that matters, and keep a record.</span></div>
       <div><b>Quantum computing</b><span>Still early. We study where it could genuinely help, and use it only there.</span></div>

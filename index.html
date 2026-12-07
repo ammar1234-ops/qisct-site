@@ -177,10 +177,16 @@ footer span span { color: var(--ink); user-select: all; }
 .flowclip { margin: 44px 0 36px; width: min(900px, 100%); }
 .flowclip video { display: block; width: 100%; height: auto; background: #000; }
 .flowclip figcaption { color: var(--mute); font-size: 14px; margin-top: 10px; }
+.race-sample { font: 600 13px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 10px 0 0; }
+.race-out .smp { font: 600 11px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--mute); padding: 1px 6px; color: var(--ink); }
 #hero, #ref20 { mix-blend-mode: multiply; }  /* white-studio renders melt into the white page */
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
+.skip:focus { top: 12px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header class="top g"><div class="wrap">
   <a class="mark" href="#top" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
   <nav aria-label="Sections"><a href="#qisc">QISC</a><a href="#week">Never stops</a><a href="#worlds">Worlds</a><a href="/research">What we work on</a><a href="https://qiscp.com/pricing">Products</a></nav>
@@ -231,7 +237,7 @@ footer span span { color: var(--ink); user-select: all; }
           <button class="tab" role="tab" data-k="a" aria-selected="false" aria-controls="tp">Autonomous intelligence<i></i></button>
           <button class="tab" role="tab" data-k="x" aria-selected="false" aria-controls="tp">QISC<i></i></button>
         </div>
-        <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every answer is checked against your rules.</p></details></div>
+        <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></details></div>
       </div>
     </div>
   </div></section>
@@ -239,8 +245,8 @@ footer span span { color: var(--ink); user-select: all; }
   <section class="g sec" id="methods"><div class="wrap">
     <p class="pv-labels"><span class="pv-label">Illustration</span><span class="pv-label">How QISC is designed. Being built now.</span></p>
     <h2 style="max-width: 16ch">One problem, many methods.</h2>
-    <p class="lede">QISC is designed to hand the same problem to several methods at once. Every answer is checked against your rules, and the best checked answer wins, whichever method found it. Quantum methods are designed to race on the same terms as classical ones.</p>
-    <figure class="race" id="race" role="img" aria-label="Illustration with sample figures. One sample delivery problem, a van with eight stops, is raced by four methods. Heuristic: 40.2 km, checked, meets every rule. Classical solver: 38.6 km, checked, meets every rule. Quantum-inspired method: 37.9 km, fails the check because it misses a delivery window. Simulated quantum method: 41.5 km, checked, meets every rule. The best checked answer, the classical solver's 38.6 km, wins and its route is drawn on the map.">
+    <p class="lede">QISC is designed to hand the same problem to several methods at once. Every supported answer is checked against your rules, and the best checked answer wins, whichever method found it. Quantum methods are designed to race on the same terms as classical ones.</p>
+    <figure class="race" id="race" role="img" aria-label="Illustration: sample figures, not measurements. One sample delivery problem, a van with eight stops, is raced by four methods. Heuristic: 40.2 km, checked, meets every rule. Classical solver: 38.6 km, checked, meets every rule. Quantum-inspired method: fails the check because it misses a delivery window. Simulated quantum method: checked, meets every rule. The best checked answer, the classical solver's 38.6 km, wins and its route is drawn on the map.">
       <div class="race-map">
         <svg viewBox="0 0 320 220" aria-hidden="true">
           <g stroke="var(--line)" stroke-width="1.5"><path d="M0 20H320M0 60H320M0 100H320M0 140H320M0 180H320M20 0V220M80 0V220M140 0V220M200 0V220M260 0V220M300 0V220"/></g>
@@ -250,12 +256,13 @@ footer span span { color: var(--ink); user-select: all; }
           <rect x="151" y="101" width="18" height="18" fill="var(--ink)"/>
         </svg>
         <p><b>Sample problem.</b> One van leaves the depot (the square), visits eight stops and comes back. Two stops (dashed rings) only accept deliveries in a time window. Shortest route that keeps every window.</p>
+        <p class="race-sample">Illustration: sample figures, not measurements.</p>
       </div>
       <ol class="race-lanes">
-        <li style="--t: 1.1s"><div><b>Heuristic</b><small>Fast rules of thumb</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">40.2 km</span><span class="ok">Checked: meets every rule</span></p></li>
-        <li class="best" style="--t: 2.2s"><div><b>Classical solver</b><small>Exact optimisation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">38.6 km</span><span class="ok">Checked: meets every rule</span><span class="race-win">Best checked answer</span></p></li>
-        <li class="fail" style="--t: 2.8s"><div><b>Quantum-inspired method</b><small>Classical hardware, quantum ideas</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">37.9 km</span><span class="no">Fails the check: misses a window</span></p></li>
-        <li style="--t: 3.4s"><div><b>Simulated quantum method</b><small>A quantum algorithm, run in simulation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">41.5 km</span><span class="ok">Checked: meets every rule</span></p></li>
+        <li style="--t: 1.1s"><div><b>Heuristic</b><small>Fast rules of thumb</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">40.2 km</span><span class="smp">Sample</span><span class="ok">Checked: meets every rule</span></p></li>
+        <li class="best" style="--t: 2.2s"><div><b>Classical solver</b><small>Exact optimisation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">38.6 km</span><span class="smp">Sample</span><span class="ok">Checked: meets every rule</span><span class="race-win">Best checked answer</span></p></li>
+        <li class="fail" style="--t: 2.8s"><div><b>Quantum-inspired method</b><small>Classical hardware, quantum ideas</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="no">Fails the check: misses a window</span></p></li>
+        <li style="--t: 3.4s"><div><b>Simulated quantum method</b><small>A quantum algorithm, run in simulation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="ok">Checked: meets every rule</span></p></li>
       </ol>
     </figure>
     <button class="btn race-again" id="race-again" type="button">Race it again</button>
@@ -284,7 +291,7 @@ footer span span { color: var(--ink); user-select: all; }
         <li><b>Objective</b><span>You say what you want done, and the limits it must keep.</span></li>
         <li><b>Model as maths</b><span>The objective becomes variables, rules and one thing to optimise.</span></li>
         <li><b>Pick method</b><span>Classical, heuristic, quantum-inspired or simulated quantum: the methods that suit the problem race.</span></li>
-        <li><b>Verify</b><span>Every answer is checked against every rule before it counts.</span></li>
+        <li><b>Verify</b><span>Every supported answer is checked against every rule before it counts.</span></li>
         <li class="ask"><b>Act</b><span>Anything that spends, sends or commits <b>waits for your OK</b>.</span></li>
         <li><b>Learn</b><span>What worked and what slipped shapes the next model. Then round again.</span></li>
       </ol>
@@ -330,9 +337,9 @@ footer span span { color: var(--ink); user-select: all; }
       <p class="lede">Scroll, and classical computing, quantum methods and a network of agents close in on the silver core QISC is being built to be: one place that picks the method and checks the answer.</p>
       <ol class="beats">
         <li><b>Classical computing</b><span>Proven solvers for routing, scheduling and planning.</span></li>
-        <li><b>Quantum computing</b><span>Quantum methods, to be raced on equal terms and used only where they help.</span></li>
+        <li><b>Quantum computing</b><span>Quantum hardware, run automatically when a problem needs it; otherwise the classical answer is used.</span></li>
         <li><b>Autonomous intelligence</b><span>Agents being built to plan and act, and to ask before anything that matters.</span></li>
-        <li><b>QISC</b><span>The core being built to bring them together and check every answer.</span></li>
+        <li><b>QISC</b><span>The core being built to bring them together and check every supported answer.</span></li>
       </ol>
     </div>
     <figure>
@@ -427,8 +434,8 @@ addEventListener("scroll", paint, { passive: true });
 
 // The four parts of QISC (Duet's tabs).
 const T = {
-  c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every answer is checked against your rules."],
-  q: ["A new frontier of computational possibilities.", "Quantum computing is still early. Today QISC does its work with proven classical methods, and quantum methods will be used only where they genuinely help."],
+  c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules."],
+  q: ["A new frontier of computational possibilities.", "Quantum hardware runs automatically when a problem needs it, within a monthly quantum limit; otherwise QISC uses the classical answer."],
   a: ["Intelligent workforces that can act, collaborate and adapt.", "Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve."],
   x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
 };

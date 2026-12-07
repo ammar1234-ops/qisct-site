@@ -72,10 +72,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .mission .lede { margin-inline: auto; }
 .sign { font: 700 clamp(24px, 2.4vw, 34px)/1.15 "Chakra Petch", sans-serif; margin-top: 36px; }
 
-/* The convergence (Duet's story layout, the white-studio Blender sequence pinned beside it). */
+/* The convergence (Duet's story layout, a live 3D scene pinned beside it). */
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
 .pin { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; place-items: center; }
-.pin canvas { width: 100%; aspect-ratio: 16 / 10; max-height: calc(100svh - 120px); }
+/* The three technologies as one 3D story (preview, /brand/three-tech.js): a dark stage like "How QISC thinks". */
+.tt { position: relative; margin: 0; width: 100%; }
+.tt-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 130px), 700px); min-height: 340px; overflow: hidden; }
+.tt-stage canvas, .tt-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tt-stage img { object-fit: cover; }
+.tt-ov { position: absolute; inset: 0; pointer-events: none; }
+.tt-ov span { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #c9cbd3; will-change: transform, opacity; }
+.tt-ov .tt-core { font: 700 16px "Chakra Petch", sans-serif; letter-spacing: 0.06em; color: #f4f4f4; }
+.tt-ov .tt-ok { display: inline-flex; align-items: center; gap: 7px; font: 600 14px Archivo, sans-serif; letter-spacing: 0; text-transform: none; color: #f4f4f4; }
+.tt-ok::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #d51e29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23f4f4f4' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.tt-type { position: absolute; left: 16px; right: 16px; top: 14px; margin: 0; min-height: 1.3em; pointer-events: none; color: #f4f4f4; font: 700 clamp(17px, 1.75vw, 23px)/1.25 "Chakra Petch", sans-serif; }
+.tt-type i { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: #d51e29; }
+.tt-type.done i { animation: tt-blink 1.1s steps(1) infinite; }
+@keyframes tt-blink { 50% { opacity: 0; } }
+.tt-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.tt-play { position: absolute; left: 10px; bottom: 8px; min-height: 32px; padding: 4px 10px; background: transparent; border: 1px solid #3a3c42; color: #c9cbd3; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
+.tt-play:hover { border-color: #8d9097; color: #f4f4f4; }
+.tt-play:focus-visible { outline: 2px solid #f4f4f4; outline-offset: 2px; }
+.tt .tk-tag { position: absolute; right: 10px; bottom: 8px; }
 .beat { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 12vh; }
 .trio { display: grid; margin-top: 34px; border-top: 1.5px solid var(--ink); }
 .trio div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
@@ -146,14 +164,17 @@ footer span span { color: var(--ink); user-select: all; }
   .open h1 { font-size: clamp(44px, 13vw, 72px); }
   .cue { display: none; }
   .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .pin { top: 56px; height: 40svh; z-index: 1; background: var(--bg); }
-  .pin canvas { max-height: 38svh; }
+  .pin { top: 56px; height: 52svh; z-index: 1; background: var(--bg); align-items: start; padding-top: 6px; }
+  .tt-stage { height: calc(52svh - 14px); min-height: 280px; }
+  .tt-type { left: 12px; right: 12px; top: 10px; font-size: 17px; }
+  .tt-ov span { font-size: 10.5px; }
+  .tt-play { min-height: 40px; }
   .beat { min-height: auto; padding-block: 48px 64px; }
   .week, .front { grid-template-columns: minmax(0, 1fr); }
   .trio div, .items div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (max-width: 560px) { .tabs { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: minmax(0, 1fr); } .days { gap: 4px; } .day { font-size: 13px; } .acts .btn { flex: 1 1 100%; justify-content: center; } .top .btn { padding: 0 12px; font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .tab, .day, .wcard, .open video { transition: none; } .btn:active { transform: none; } .cue i { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tt-play { display: none; } .tt-type i { display: none; } html { scroll-behavior: auto; } .btn, .tab, .day, .wcard, .open video { transition: none; } .btn:active { transform: none; } .cue i { display: none; } }
 
 /* One reveal (Ammar, 4 Dec 2026, APR-000340/349, more animation): headings rise into place once, as they arrive. */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -201,7 +222,18 @@ footer span span { color: var(--ink); user-select: all; }
   </div></section>
 
   <section class="g" id="problem"><div class="wrap story" id="storyC">
-    <div class="pin"><canvas id="merge" width="1280" height="800" role="img" aria-label="Classical computing, a quantum chip and a ring of autonomous agents drift together and become the QISC mark"></canvas></div>
+    <div class="pin">
+      <figure class="tt" id="tt">
+        <div class="tt-stage" role="img" aria-label="Illustration: three technologies, each labelled. Quantum is a ring of qubits pulsing between two states, Classical is a grid of cubes computing, and Agents is a white board with lights running along its rows. Each moves toward a shared goal, hits a glass wall around it and stalls. The wall sinks, red pathways connect the three, and they travel along them and merge into one QISC core: the cubes pack into one cube, the qubits become a ring around it and the board its base. The core's check ring turns red: verified.">
+          <canvas aria-hidden="true"></canvas>
+          <div class="tt-ov" aria-hidden="true"><span data-k="q">Quantum</span><span data-k="c">Classical</span><span data-k="a">Agents</span><span data-k="x" class="tt-core">QISC</span><span data-k="ok" class="tt-ok">Verified</span></div>
+        </div>
+        <p class="tt-type" aria-hidden="true"><span></span><i></i></p>
+        <p class="tt-live" aria-live="polite"></p>
+        <button class="tt-play" type="button" aria-pressed="false">Replay</button>
+        <p class="tk-tag">Illustration</p>
+      </figure>
+    </div>
     <div>
       <div class="beat">
         <h2>The world's most powerful technology remains out of reach.</h2>
@@ -223,6 +255,7 @@ footer span span { color: var(--ink); user-select: all; }
           <button class="tab" role="tab" data-k="x" aria-selected="false" aria-controls="tp">QISC<i></i></button>
         </div>
         <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></details></div>
+        <p class="pv-note">The 3D scene is an illustration of the idea, not a real run. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
       </div>
     </div>
   </div></section>
@@ -398,25 +431,7 @@ else {
   hero.play().catch(() => {});
 }
 
-// The convergence: 72 Blender frames scrubbed as the three beats scroll past.
-const story = document.getElementById("storyC"), canvas = document.getElementById("merge"), ctx = canvas.getContext("2d");
-const beats = [...story.querySelectorAll(".beat")];
-const frames = [];
-let loaded = false;
-const url = (i) => `/media/converge/converge_${String(i + 1).padStart(2, "0")}.webp`;
-function paint() {
-  let f;
-  if (reduce) { let k = 0; beats.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * 0.6) k = i; }); f = [10, 34, 71][k]; }
-  else { const r = story.getBoundingClientRect(); f = Math.round(Math.max(0, Math.min(1, (innerHeight * 0.5 - r.top) / (r.height - innerHeight * 0.3))) * 71); }
-  const im = frames[f];
-  if (im && im.complete && im.naturalWidth) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 1280, 800); ctx.drawImage(im, 0, 0, 1280, 800); }
-}
-function load() {
-  if (loaded) return; loaded = true;
-  for (let i = 0; i < 72; i++) { const im = new Image(); im.decoding = "async"; im.onload = paint; im.src = url(i); frames[i] = im; }
-}
-new IntersectionObserver((e) => { if (e[0].isIntersecting) { load(); paint(); } }, { rootMargin: "120% 0px" }).observe(story);
-addEventListener("scroll", paint, { passive: true });
+// The convergence is now a live 3D scene of its own, /brand/three-tech.js (preview).
 
 // The four parts of QISC (Duet's tabs).
 const T = {
@@ -491,6 +506,7 @@ document.querySelectorAll("video.autoplay").forEach((v) => {
 });
 </script>
 <script type="module" src="/brand/pitch.js"></script>
+<script type="module" src="/brand/three-tech.js"></script>
 <script type="module" src="/brand/thinks.js"></script>
 <script type="module" src="/brand/week.js"></script>
 </body>

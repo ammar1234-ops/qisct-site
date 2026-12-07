@@ -10,6 +10,14 @@
 // Captions type in, hold and erase; the full sentence goes to a polite live region once. three.js is loaded from cdnjs,
 // pinned, only when the section comes near. Without WebGL a still of the finished scene is shown.
 //
+// The tabs under it drive the scene (7 Dec 2026, APR-000594): each tab sends "qisc:tab" and the camera glides to that
+// part, which opens up to show how it works. Classical: the grid explodes, data flows through every row at once and the
+// cubes it passes compute. Quantum: the ring widens, linked pairs of qubits (across the ring) hover between two states, and a measurement
+// collapses them to one answer. Agents: tasks hop from light to light along the rows and the next row checks each one.
+// QISC: the original merge plays from the wall onward, to Verified, and loops. Every tab view keeps moving, with no
+// pause (APR-000599). Scrolling takes over again after 60 px.
+// Reduced motion shows each tab's state as a still.
+//
 // Hook for a later real run (not wired): window.qiscThreeTech.load({ schema: "qisc.threetech.run/1", label,
 // quantum: true | false, verified: true | false }). quantum: false leaves the qubits out of the merge (quantum hardware
 // runs only when a problem needs it); verified: false holds back the red verified moment.
@@ -24,7 +32,13 @@ const CAPS = [
   "Red pathways connect them.",
   "They merge into one QISC core.",
   "Verified: every answer is checked.",
+  // The tabs (APR-000594): 5 classical, 6 and 7 quantum, 8 agents.
+  "Classical: cubes compute in parallel as data flows.",
+  "Quantum: linked qubits hold two states at once.",
+  "Measured, they collapse to one answer.",
+  "Agents take tasks, pass work on and check it.",
 ];
+const TABCAP = { c: 5, q: 6, a: 8, x: 4 };
 const capAt = (rt) => (rt < 0.27 ? 0 : rt < 0.515 ? 1 : rt < 0.635 ? 2 : rt < 0.865 ? 3 : 4);
 
 const fig = document.getElementById("tt");
@@ -38,13 +52,15 @@ function start(fig) {
   const stage = fig.querySelector(".tt-stage"), cv = stage.querySelector("canvas");
   const typed = fig.querySelector(".tt-type"), typedText = typed.querySelector("span"), live = fig.querySelector(".tt-live");
   const ov = Object.fromEntries([...stage.querySelectorAll(".tt-ov [data-k]")].map((e) => [e.dataset.k, e]));
-  const playBtn = fig.querySelector(".tt-play");
   const story = fig.closest(".story") || document.body;
   const heads = [...story.querySelectorAll(".beat h2")];
   const still = reducedMotion();
   const phone = matchMedia("(max-width: 800px)").matches || matchMedia("(pointer: coarse)").matches;
   let run = null, reapply = null;
   window.qiscThreeTech = { load(r) { run = r || null; fig.dataset.runLabel = run?.label || ""; reapply?.(); }, get run() { return run; } };
+  // The tabs (index.html sends "qisc:tab" with c, q, a or x). Until the scene is ready a press only ticks.
+  let onTab = () => tick();
+  document.addEventListener("qisc:tab", (e) => { if (TABCAP[e.detail] != null) onTab(e.detail); });
 
   // ---- captions: type in, hold, erase; the live region gets the whole sentence once -------------------------------
   let capWant = -1, capShown = -1, shownLen = 0, typeAcc = 0;
@@ -71,7 +87,8 @@ function start(fig) {
     const im = new Image(); im.alt = ""; im.decoding = "async"; im.src = STILL; stage.prepend(im);
     still || fig.classList.add("tt-nogl");
     capWant = -1; capShown = 4; setCaption(4); typedText.textContent = CAPS[4]; shownLen = CAPS[4].length; typed.classList.add("done");
-    if (playBtn) playBtn.hidden = true;
+    // Without WebGL a tab changes only the caption under the still.
+    onTab = (k) => { tick(); const i = TABCAP[k]; capWant = capShown = i; shownLen = CAPS[i].length; typedText.textContent = CAPS[i]; live.textContent = CAPS[i]; };
   }
   if (!hasGL()) { fallback(); return; }
   const io = new IntersectionObserver((es) => {
@@ -135,6 +152,13 @@ function start(fig) {
     const qEq = new T.Mesh(new T.TorusGeometry(qR0, 0.009, 6, 96), ringMat); qEq.rotation.x = Math.PI / 2;
     const qMer = new T.Mesh(new T.TorusGeometry(qR0, 0.006, 6, 96), ringMat);
     qTilt.add(qMesh, qGhost, qEq, qMer); scene.add(Q);
+    // Its tab: entangling links across the ring (qubit i with i + 5) and the read-out, a lit qubit for each 1.
+    const qLinkPos = new Float32Array(qN * 3);
+    const qLinkGeo = new T.BufferGeometry(); qLinkGeo.setAttribute("position", new T.BufferAttribute(qLinkPos, 3));
+    const qLinks = new T.LineSegments(qLinkGeo, new T.LineBasicMaterial({ color: 0xe4e6ea, transparent: true, opacity: 0, toneMapped: false }));
+    qLinks.frustumCulled = false;
+    const qRead = new T.InstancedMesh(qGeo, new T.MeshBasicMaterial({ color: 0xf4f4f4, toneMapped: false }), qN);
+    qTilt.add(qLinks, qRead);
 
     // 2. Classical: a 3 x 3 x 3 grid of cubes; bits flick on and off as it computes.
     const C = new T.Group(); scene.add(C);
@@ -144,6 +168,13 @@ function start(fig) {
     const cIdx = []; for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) cIdx.push([x, y, z]);
     const cEdges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0xf4f4f4, transparent: true, opacity: 0 }));
     C.add(cEdges);
+    // Its tab: nine wires along x through the opened grid, a data packet running along each (in grid units).
+    const cWire = new T.Group(); C.add(cWire);
+    const wp = []; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) wp.push(-1.6, y, z, 1.6, y, z);
+    const cWireGeo = new T.BufferGeometry(); cWireGeo.setAttribute("position", new T.Float32BufferAttribute(wp, 3));
+    const cWires = new T.LineSegments(cWireGeo, new T.LineBasicMaterial({ color: 0xc9cbd3, transparent: true, opacity: 0, toneMapped: false }));
+    const cPk = new T.InstancedMesh(new T.SphereGeometry(0.075, 10, 8), new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), 9);
+    cWire.add(cWires, cPk);
 
     // 3. Agents: a white board with rows of studs, each with a light; the lights run along the rows.
     const A = new T.Group(), aTilt = new T.Group(); A.add(aTilt); scene.add(A);
@@ -158,6 +189,10 @@ function start(fig) {
       studs.setMatrixAt(i, tmpM.makeTranslation(x, 0.07, z)); leds.setMatrixAt(i, tmpM.makeTranslation(x, 0.111, z)); leds.setColorAt(i, aDark);
     }
     aTilt.add(board, under, studs, leds);
+    // Its tab: four tasks hop along a path through every stud (row by row, turning at each end).
+    const aTok = new T.InstancedMesh(new T.BoxGeometry(0.085, 0.085, 0.085), graphite, 4); aTilt.add(aTok);
+    const serp = (s) => { const r = Math.floor(s / aCols) % aRows, c = r % 2 ? aCols - 1 - (s % aCols) : s % aCols; return [r, c]; };
+    const taskL = new Float32Array(aN);
 
     // The goal and its glass wall; the core forms here.
     const wall = new T.Group(); scene.add(wall);
@@ -195,6 +230,15 @@ function start(fig) {
     let L = null;
     const camDir = new T.Vector3(0, 0.72, 1).normalize();
     const camA = { p: new T.Vector3(), t: new T.Vector3() }, camB = { p: new T.Vector3(), t: new T.Vector3() };
+    const cam0 = () => ({ p: new T.Vector3(), t: new T.Vector3() });
+    const camF = { c: cam0(), q: cam0(), a: cam0() }, camCur = cam0(), camWant = cam0();
+    // Per tab: how far it lifts when open, its half size open (x, y, z, in object scale), the label's extra lift, the view.
+    const FOC = {
+      c: { lift: 0.42, h: [1.12, 1.05, 1.12], labUp: 0.35, dir: new T.Vector3(0.42, 0.62, 1).normalize() },
+      q: { lift: 0, h: [1.22, 0.62, 1.22], labUp: 0.25, dir: new T.Vector3(0.5, 0.85, 1).normalize() },
+      a: { lift: 0.12, h: [0.86, 0.3, 0.62], labUp: 0.12, dir: new T.Vector3(0.1, 1.45, 1).normalize() },
+    };
+    let snapCam = true;
     function layout(w, h) {
       const aspect = w / h, narrow = aspect < 1.2;
       const S = narrow ? 0.82 : 1, wallR = narrow ? 0.8 : 0.95, goal = new T.Vector3(0, 0, narrow ? 0.05 : 0.25);
@@ -217,11 +261,11 @@ function start(fig) {
       // Camera: one direction, two framings. Wide: every object, its label and the wall inside the stage, leaving the
       // top for the caption. Close: the core. The camera moves from one to the other as they merge.
       camera.aspect = aspect; camera.fov = 30;
-      const fitCam = (pts, lim, out) => {
+      const fitCam = (pts, lim, out, dir = camDir) => {
         const t = pts.reduce((m, p) => m.add(p), new T.Vector3()).multiplyScalar(1 / pts.length);
         let d = 9;
         for (let it = 0; it < 16; it++) {
-          camera.position.copy(t).addScaledVector(camDir, d); camera.lookAt(t); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+          camera.position.copy(t).addScaledVector(dir, d); camera.lookAt(t); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
           let xMax = 0, yMin = 9, yMax = -9;
           for (const p of pts) { const n = p.clone().project(camera); xMax = Math.max(xMax, Math.abs(n.x)); yMin = Math.min(yMin, n.y); yMax = Math.max(yMax, n.y); }
           const half = Math.tan((camera.fov * Math.PI) / 360) * d;   // world units per NDC unit, roughly
@@ -229,8 +273,15 @@ function start(fig) {
           const worst = Math.max(xMax / lim.x, (yMax - yMin) / (lim.top - lim.bot));
           d = clamp(d * (0.3 + 0.7 * worst), 2, 40);
         }
-        out.t.copy(t); out.p.copy(t).addScaledVector(camDir, d);
+        out.t.copy(t); out.p.copy(t).addScaledVector(dir, d);
       };
+      // The tabs: one close framing per part, opened up, each from its own angle, label included.
+      objs.forEach((o) => {
+        const s = o.start, F = FOC[o.k], c = new T.Vector3(s.x, s.y + F.lift * S, s.z), fp = [];
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) fp.push(new T.Vector3(c.x + sx * F.h[0] * S, c.y + sy * F.h[1] * S, c.z + sz * F.h[2] * S));
+        fp.push(new T.Vector3(s.x, s.y + (F.lift + o.lab + F.labUp + 0.12) * S, s.z));
+        fitCam(fp, { x: 0.86, top: narrow ? 0.52 : 0.62, bot: narrow ? -0.9 : -0.8 }, camF[o.k], F.dir);
+      });
       const pts = [];
       objs.forEach((o) => { const s = o.start; pts.push(new T.Vector3(s.x - o.r * S * 1.05, 0, s.z), new T.Vector3(s.x + o.r * S * 1.05, 0, s.z), new T.Vector3(s.x, s.y + 1.05 * S, s.z), new T.Vector3(s.x, 0, s.z + 0.7 * S)); });
       pts.push(new T.Vector3(goal.x, 1.6, goal.z), new T.Vector3(goal.x, 0, goal.z + wallR + 0.1));
@@ -250,6 +301,7 @@ function start(fig) {
       glow.position.copy(core).addScaledVector(fwd, -0.6);
       coreSh.position.set(core.x, 0.004, core.z);
       L = { w, h, narrow, S, wallR, goal, core, E, coreQ, ringQ, up, ringR: narrow ? 0.88 : 0.98 };
+      snapCam = true;
       if (still || !running) draw(rtShown, 0, 2.2);
     }
 
@@ -259,10 +311,18 @@ function start(fig) {
     const qSpin = new T.Quaternion(), cSpinQ = new T.Quaternion(), eY = new T.Euler(), aTiltQ = new T.Quaternion().setFromEuler(new T.Euler(0.62, 0, 0)), flatQ = new T.Quaternion();
     const v = new T.Vector3();
     let lastCap = -1, playing = false;
+    // The tabs: which part is in focus (null: scroll drives), how open each part is, and their own clocks.
+    let focusK = null, focusY = 0, xPhase = 0, xHold = 0, qClock = 0, cFlow = 0, aTask = 0;
+    const exO = { c: 0, q: 0, a: 0 };
+    const toward = (cur, want, rate, dt) => (dt > 0 ? cur + (want - cur) * (1 - Math.exp(-dt * rate)) : want);
+    const s01 = (x, a, b) => clamp((x - a) / (b - a));
 
     function draw(rt, dt, now) {
       if (!L) return;
       const sg = (a, b) => clamp((rt - a) / (b - a));
+      for (const k of ["c", "q", "a"]) exO[k] = toward(exO[k], focusK === k && rt < 0.3 ? 1 : 0, 3, dt);
+      const exC = ease(exO.c), exQ = ease(exO.q), exA = ease(exO.a);
+      if (dt > 0) { qClock = exO.q > 0.002 ? qClock + dt : 0; cFlow += dt * 0.5 * exO.c; aTask += dt * 1.4 * exO.a; }
       const qOn = !run || run.quantum !== false, okOn = !run || run.verified !== false;
       const wallUp = ease(sg(0.25, 0.33)) * (1 - ease(sg(0.5, 0.56)));
       const approach = ease(sg(0.31, 0.41)), bump = sg(0.41, 0.49);
@@ -273,7 +333,12 @@ function start(fig) {
       // They arrive one after another (cube first, then the qubits, then the board), shrinking fast in flight.
       const M = { c: ease(sg(0.62, 0.76)), q: ease(sg(0.645, 0.79)), a: ease(sg(0.67, 0.82)) }, shrink = (m) => 1 - Math.pow(1 - m, 2.2);
       const zoom = ease(sg(0.64, 0.88));
-      camera.position.lerpVectors(camA.p, camB.p, zoom); tmpP.lerpVectors(camA.t, camB.t, zoom); camera.lookAt(tmpP); camera.updateMatrixWorld();
+      // The story camera, or a tab's close framing; the camera glides to whichever is wanted.
+      const F = focusK && focusK !== "x" ? camF[focusK] : null;
+      if (F) { camWant.p.copy(F.p); camWant.t.copy(F.t); } else { camWant.p.lerpVectors(camA.p, camB.p, zoom); camWant.t.lerpVectors(camA.t, camB.t, zoom); }
+      const kc = snapCam || dt <= 0 ? 1 : 1 - Math.exp(-dt * 3.2); snapCam = false;
+      camCur.p.lerp(camWant.p, kc); camCur.t.lerp(camWant.t, kc);
+      camera.position.copy(camCur.p); camera.lookAt(camCur.t); camera.updateMatrixWorld();
 
       // Wall
       wall.visible = wallUp > 0.002; wall.scale.y = 1.55 * wallUp;
@@ -287,41 +352,65 @@ function start(fig) {
         if (m > 0) o.g.position.copy(o.curve.getPointAt(m)); else o.g.position.copy(o.start).addScaledVector(o.dir, off);
         o.sh.position.set(o.g.position.x, 0.004, o.g.position.z);
         o.sh.material.opacity = (1 - m) * clamp(1 - (o.g.position.y - o.start.y) * 1.5);
+        const exS = o.k === "c" ? exC : o.k === "a" ? exA : exQ;   // its tab lifts it a little as it opens
+        o.g.position.y += exS * FOC[o.k].lift * o.S;
         const drawn = joins ? path : 0, eaten = m;   // the object travels the path and takes it in behind it
         const n0 = Math.floor(eaten * TUBE_N) * TUBE_R * 6, n1 = Math.floor(drawn * TUBE_N) * TUBE_R * 6;
         o.tube.geometry.setDrawRange(n0, Math.max(0, n1 - n0)); o.tube.visible = n1 > n0;
         const lab = ov[o.k];
-        if (lab) { v.copy(o.g.position); v.y += o.lab * o.S; place(lab, v, (1 - sg(0.62, 0.69)) * (o.k === "q" && !qOn && rt > 0.62 ? 0 : 1) * (1 - 0.4 * stall * (1 - wake))); }
+        const dim = Math.max(...["c", "q", "a"].filter((k) => k !== o.k).map((k) => exO[k]));   // another part has the focus
+        if (lab) { v.copy(o.g.position); v.y += (o.lab + FOC[o.k].labUp * exS) * o.S; place(lab, v, (1 - sg(0.62, 0.69)) * (o.k === "q" && !qOn && rt > 0.62 ? 0 : 1) * (1 - 0.4 * stall * (1 - wake)) * (1 - dim)); }
       });
 
       // Quantum: spin, superposition (each qubit and its ghost swap between two heights), rings; at the core they
       // become the ring of nodes around the cube.
       const qm = qOn ? M.q : 0, qTurn = qOn ? ease(sg(0.74, 0.84)) : 0;
-      qPhase += dt * 2.6 * act; spinQ += dt * (0.5 * act + 0.4 * qm);
-      const qR = lerp(lerp(qR0, qR0 * 0.5, shrink(qm)), L.ringR, qTurn), qS = lerp(1, 0.32, shrink(qm)) * objs[0].S;
+      // Its tab: the ring widens; pairs are linked (one up while its partner is down) and hover between two states;
+      // every 6.5 s a measurement collapses each pair to one answer, the 1s light up and hold, then it starts again.
+      const cyc = qClock % 6.5, cycN = Math.floor(qClock / 6.5);
+      const colRaw = ease(s01(cyc, 3, 3.4)) * (1 - ease(s01(cyc, 6, 6.5))), col = exQ * colRaw;
+      const flash = exQ * Math.sin(Math.PI * s01(cyc, 3, 3.6));
+      qPhase += dt * 2.6 * act * (1 - 0.55 * exQ); spinQ += dt * (0.5 * act * (1 - 0.75 * exQ) + 0.4 * qm);
+      const qR = lerp(lerp(qR0, qR0 * 0.5, shrink(qm)), L.ringR, qTurn) * (1 + 0.38 * exQ), qS = lerp(1, 0.32, shrink(qm)) * objs[0].S;
       qTilt.quaternion.slerpQuaternions(qSpin.setFromEuler(eY.set(0.42, 0, -0.08)), L.ringQ, qTurn);
       for (let i = 0; i < qN; i++) {
-        const a = spinQ + (i / qN) * Math.PI * 2, amp = 0.16 * act * (1 - qm) * Math.sin(qPhase + i * 0.9);
+        const p = i % 5, sgn = i < 5 ? 1 : -1, res = hash(p * 3.1 + cycN * 7.7) > 0.5 ? 1 : -1, fin = 0.3 * sgn * res;
+        const a = spinQ + (i / qN) * Math.PI * 2;
+        const ampSolo = 0.16 * act * (1 - qm) * Math.sin(qPhase + i * 0.9), ampPair = 0.3 * sgn * Math.sin(qPhase * 0.8 + p * 1.3);
+        const amp = lerp(lerp(ampSolo, ampPair, exQ), fin, col);
         const pulse = 1 + 0.12 * act * Math.sin(qPhase * 1.3 + i * 1.7);
         const rr = qR * lerp(objs[0].S, 1, qm);
         tmpP.set(Math.cos(a) * rr, amp, Math.sin(a) * rr);
         qMesh.setMatrixAt(i, tmpM.compose(tmpP, tmpQ.identity(), tmpS.setScalar(qS * pulse)));
+        const lv = (p * 2 + (i < 5 ? 0 : 1)) * 3; qLinkPos[lv] = tmpP.x; qLinkPos[lv + 1] = tmpP.y; qLinkPos[lv + 2] = tmpP.z;
+        qRead.setMatrixAt(i, tmpM.compose(tmpP, tmpQ, tmpS.setScalar(fin > 0 ? Math.max(0.0001, qS * 1.06 * col) : 0.0001)));
         tmpP.y = -amp;
         qGhost.setMatrixAt(i, tmpM.compose(tmpP, tmpQ, tmpS.setScalar(qS * (0.9 + 0.1 * pulse))));
       }
-      qMesh.instanceMatrix.needsUpdate = true; qGhost.instanceMatrix.needsUpdate = true;
-      ghostMat.opacity = 0.32 * act * (1 - qm); qGhost.visible = ghostMat.opacity > 0.01;
+      qMesh.instanceMatrix.needsUpdate = true; qGhost.instanceMatrix.needsUpdate = true; qRead.instanceMatrix.needsUpdate = true;
+      qLinkGeo.attributes.position.needsUpdate = true;
+      qLinks.material.opacity = exQ * 0.55 * (1 - colRaw) + 0.9 * flash; qLinks.visible = qLinks.material.opacity > 0.01;
+      qRead.visible = col > 0.01;
+      ghostMat.opacity = lerp(0.32 * act * (1 - qm), 0.6 * (1 - colRaw), exQ); qGhost.visible = ghostMat.opacity > 0.01;
       qEq.scale.setScalar((qR / qR0) * lerp(objs[0].S, 1, qm)); qMer.scale.copy(qEq.scale);
       qMer.rotation.y = spinQ * 0.8; ringMat.opacity = lerp(1, 0.35, qm); qMer.visible = qm < 0.98;
       if (!qOn && rt > 0.62) Q.visible = rt < 0.7; else Q.visible = true;
 
       // Classical: bits flick as it computes; it slowly turns; at the core it packs into one cube, corner-on.
-      cBits += dt * 5 * act; spinC += dt * 0.28 * act * (1 - M.c);
-      const gap = lerp(0.4, 0.312, M.c), cS = lerp(objs[1].S, L.E / 0.94, shrink(M.c));
+      // Its tab: the grid opens up, a packet runs along every row at once and each cube lights as data passes through.
+      cBits += dt * 5 * act * (1 - exC); spinC += dt * 0.28 * act * (1 - M.c) * (1 - 0.75 * exC);
+      const gap = lerp(lerp(0.4, 0.312, M.c), 0.74, exC), cS = lerp(objs[1].S, L.E / 0.94, shrink(M.c));
       cSpinQ.setFromEuler(eY.set(0.32, spinC, 0)); C.quaternion.slerpQuaternions(cSpinQ, L.coreQ, M.c); C.scale.setScalar(cS);
+      cWire.visible = exC > 0.01; cWire.scale.setScalar(gap); cWires.material.opacity = 0.3 * exC;
+      const pkX = []; for (let r = 0; r < 9; r++) {
+        const x = -1.6 + 3.2 * ((cFlow + hash(r * 5.1)) % 1); pkX.push(x);
+        cPk.setMatrixAt(r, tmpM.compose(tmpP.set(x, Math.floor(r / 3) - 1, (r % 3) - 1), tmpQ.identity(), tmpS.setScalar(Math.max(0.0001, exC))));
+      }
+      cPk.instanceMatrix.needsUpdate = true;
       const tickN = Math.floor(cBits);
       cIdx.forEach(([x, y, z], i) => {
-        const bit = hash(i * 7.3 + tickN * 13.1) > 0.62 ? 1 : 0, lit = bit * act * (1 - 0.6 * M.c);
+        const near = Math.max(0, 1 - Math.abs(pkX[(y + 1) * 3 + z + 1] - x) * 1.7);   // the packet in its row is here
+        const bit = hash(i * 7.3 + tickN * 13.1) > 0.62 ? 1 : 0, lit = lerp(bit * act * (1 - 0.6 * M.c), 0.12 + 0.88 * near, exC);
         const pop = 1 + 0.06 * lit * (1 - M.c);
         tmpP.set(x * gap * pop, y * gap * pop, z * gap * pop);
         cMesh.setMatrixAt(i, tmpM.compose(tmpP, tmpQ.identity(), tmpS.setScalar(1)));
@@ -331,10 +420,23 @@ function start(fig) {
       cEdges.scale.setScalar(0.96); cEdges.material.opacity = 0.85 * settle;
 
       // Agents: the lights run along each row; at the core the board lies flat as the base.
+      // Its tab: four tasks hop stud to stud along the rows (each agent lights as it takes one and passes it on), and
+      // as a task lands, the agent in the next row flashes: it checks the work.
       aChase += dt * 7 * act;
+      taskL.fill(0);
+      for (let j = 0; j < 4; j++) {
+        const s = (aTask + j * 6) % aN, h = Math.floor(s), f = s - h, fe = ease(f * 1.6);
+        const [r0, c0] = serp(h), [r1, c1] = serp((h + 1) % aN);
+        const i0 = r0 * aCols + c0, i1 = r1 * aCols + c1, chk = (r1 < aRows - 1 ? r1 + 1 : r1 - 1) * aCols + c1;
+        taskL[i0] = Math.max(taskL[i0], 1 - fe); taskL[i1] = Math.max(taskL[i1], fe);
+        if (fe >= 1) taskL[chk] = Math.max(taskL[chk], 0.9 * Math.exp(-(f - 0.625) * 7));
+        tmpP.set(lerp(-0.6 + c0 * 0.24, -0.6 + c1 * 0.24, fe), 0.17 + 0.12 * Math.sin(Math.PI * fe), lerp(-0.33 + r0 * 0.22, -0.33 + r1 * 0.22, fe));
+        aTok.setMatrixAt(j, tmpM.compose(tmpP, tmpQ.identity(), tmpS.setScalar(Math.max(0.0001, exA))));
+      }
+      aTok.instanceMatrix.needsUpdate = true; aTok.visible = exA > 0.01;
       for (let r = 0; r < aRows; r++) for (let c = 0; c < aCols; c++) {
         const head = (aChase + r * 1.7) % aCols, back = (head - c + aCols) % aCols, I = Math.max(0, 1 - back / 2.4);
-        leds.setColorAt(r * aCols + c, tmpC.copy(aDark).lerp(aLit, I * (0.12 + 0.88 * act)));
+        leds.setColorAt(r * aCols + c, tmpC.copy(aDark).lerp(aLit, lerp(I * (0.12 + 0.88 * act), 0.08 + 0.92 * taskL[r * aCols + c], exA)));
       }
       leds.instanceColor.needsUpdate = true;
       A.scale.setScalar(lerp(objs[2].S, L.narrow ? 0.46 : 0.5, shrink(M.a)));
@@ -369,7 +471,7 @@ function start(fig) {
       v.copy(L.core).addScaledVector(L.up, L.ringR + 0.34); place(ov.ok, v, ok);
 
       // Captions and, while the person is playing it, haptics at the key moments.
-      const k = capAt(rt);
+      const k = focusK === "c" ? 5 : focusK === "q" ? (colRaw > 0.5 ? 7 : 6) : focusK === "a" ? 8 : focusK === "x" && xPhase === 0 ? 1 : capAt(rt);
       setCaption(k);
       if (k !== lastCap) { if (playing && lastCap >= 0) (k === 4 || k === 3 ? doubleTick : tick)(); lastCap = k; }
     }
@@ -401,7 +503,23 @@ function start(fig) {
     fit();
     reapply = () => { draw(rtShown, 0, 2.2); renderer.render(scene, camera); };
 
-    if (still) { setCaption(4); draw(1, 0, 2.2); renderer.render(scene, camera); fig.classList.add("tt-ready"); return; }
+    // ---- the tabs ------------------------------------------------------------------------------------------------------
+    // Classical, Quantum, Agents: the story rewinds to the start (each working alone) and the camera goes to that part,
+    // which opens up. QISC: rewinds to the wall, then the original merge plays to Verified, on a loop. Scrolling 60 px hands back.
+    onTab = (k) => {
+      tick();
+      focusK = k; focusY = scrollY; xPhase = still ? 1 : 0; playing = false;
+      if (k === "q") qClock = 0;
+      if (still) {   // reduced motion: each tab's state as a still
+        qClock = 1.2; cFlow = 0.35; aTask = 0.3; qPhase = 0.6;
+        rtShown = k === "x" ? 1 : 0.2; draw(rtShown, 0, 2.2); renderer.render(scene, camera);
+      }
+    };
+    if (still) {
+      setCaption(4); draw(1, 0, 2.2); renderer.render(scene, camera); fig.classList.add("tt-ready");
+      addEventListener("scroll", () => { if (focusK && Math.abs(scrollY - focusY) > 60) { focusK = null; rtShown = 1; draw(1, 0, 2.2); renderer.render(scene, camera); } }, { passive: true });
+      return;
+    }
 
     // ---- scroll -> story time. Anchors are the three headings crossing the reading line; cached on resize. ---------
     let anchors = [[0, 0], [1, 1]];
@@ -428,22 +546,23 @@ function start(fig) {
     };
     rtShown = target();
 
-    // ---- replay: plays the whole story in place; scrolling takes over again ------------------------------------------
-    let playT = 0, playY = 0;
-    playBtn?.addEventListener("click", () => { playing = true; playT = 0; playY = scrollY; rtShown = 0; playBtn.textContent = "Playing"; playBtn.setAttribute("aria-pressed", "true"); });
-    const stopPlay = () => { playing = false; playBtn.textContent = "Replay"; playBtn.setAttribute("aria-pressed", "false"); };
-
     // About 60 renders a second: on 90 to 144 Hz screens the extra frames cost battery and add nothing here.
     let acc = 1;
     onScreenLoop(stage, (dt0, now) => {
       running = true;
       acc += dt0; if (acc < 0.0105) return;   // 60 Hz: every frame; 120 Hz: every other (60); 144 Hz: every other (72)
       const dt = Math.min(0.05, acc); acc = 0;
-      if (playing) {
-        playT += dt / 9; rtShown = Math.min(1, playT);
-        if (Math.abs(scrollY - playY) > 60) stopPlay();
-        else if (playT >= 1.25) stopPlay();
-      } else rtShown += (target() - rtShown) * (1 - Math.exp(-dt * 5));
+      if (focusK && Math.abs(scrollY - focusY) > 60) { focusK = null; playing = false; }   // scrolling takes over again
+      if (focusK === "x") {
+        // Back to the wall, the merge plays forward (with its haptics), Verified shows for 2.5 s, and it loops: it never
+        // stops or pauses (APR-000599) until another tab is chosen or scrolling takes over.
+        if (xPhase === 0) {
+          rtShown = toward(rtShown, 0.42, 5, dt);
+          if (Math.abs(rtShown - 0.42) < 0.008) { rtShown = 0.42; xPhase = 1; playing = true; lastCap = 1; }
+        } else if (xPhase === 1) { rtShown = Math.min(1, rtShown + dt / 6.5); if (rtShown >= 1) { xPhase = 2; xHold = 0; } }
+        else if ((xHold += dt) > 2.5) { xPhase = 0; playing = false; }
+      } else if (focusK) rtShown = toward(rtShown, 0.2, 4, dt);
+      else rtShown += (target() - rtShown) * (1 - Math.exp(-dt * 5));
       draw(rtShown, dt, now);
       typeStep(dt);
       renderer.render(scene, camera);

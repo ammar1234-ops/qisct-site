@@ -462,7 +462,7 @@ const T = {
   x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
 };
 const tabs = [...document.querySelectorAll(".tab")], tp = document.getElementById("tp");
-function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; }
+function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; document.dispatchEvent(new CustomEvent("qisc:tab", { detail: t.dataset.k })); }   // the 3D scene above follows the tab (/brand/three-tech.js, APR-000594)
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => pick(t));
   t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n); } });

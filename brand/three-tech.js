@@ -234,9 +234,9 @@ function start(fig) {
       const pts = [];
       objs.forEach((o) => { const s = o.start; pts.push(new T.Vector3(s.x - o.r * S * 1.05, 0, s.z), new T.Vector3(s.x + o.r * S * 1.05, 0, s.z), new T.Vector3(s.x, s.y + 1.05 * S, s.z), new T.Vector3(s.x, 0, s.z + 0.7 * S)); });
       pts.push(new T.Vector3(goal.x, 1.6, goal.z), new T.Vector3(goal.x, 0, goal.z + wallR + 0.1));
-      fitCam(pts, { x: 0.9, top: narrow ? 0.62 : 0.7, bot: narrow ? -0.74 : -0.8 }, camA);
+      fitCam(pts, { x: 0.9, top: narrow ? 0.62 : 0.7, bot: narrow ? -0.94 : -0.8 }, camA);   // narrow: no Replay/tag row below (APR-000591)
       const cp = [new T.Vector3(core.x - 1.45, core.y, core.z), new T.Vector3(core.x + 1.45, core.y, core.z), new T.Vector3(core.x, core.y + 1.35, core.z), new T.Vector3(core.x, core.y - 1.25, core.z)];
-      fitCam(cp, { x: 0.86, top: narrow ? 0.6 : 0.66, bot: narrow ? -0.72 : -0.74 }, camB);
+      fitCam(cp, { x: 0.86, top: narrow ? 0.6 : 0.66, bot: narrow ? -0.9 : -0.74 }, camB);
       camera.position.copy(camA.p); camera.lookAt(camA.t); camera.updateMatrixWorld();
       // The core faces the camera: its cube corner-on (the QISC mark), its ring of nodes around it.
       const right = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), fwd = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 2);

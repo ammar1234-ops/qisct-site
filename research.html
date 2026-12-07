@@ -31,7 +31,20 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
 .ach h2 { font-size: clamp(30px, 3vw, 44px); }
 .ach p { color: var(--mute); }
 .ach .none { color: var(--ink); font: 600 18px Archivo, sans-serif; margin-bottom: 10px; }
-@media (max-width: 860px) { .areas, .split, .ach { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+/* Published achievements (APR-000602): the result, its proof and what was simulated, all visible. */
+.rec { display: grid; gap: 14px; justify-items: start; }
+.rec-tag { font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.rec h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
+.rec p, .rec li { color: var(--mute); }
+.rec-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin: 4px 0; width: 100%; border-top: 1px solid var(--line); }
+.rec-nums div { padding-top: 10px; }
+.rec-nums dt { font-size: 13px; color: var(--mute); }
+.rec-nums dd { margin: 0; font: 700 22px/1.2 "Chakra Petch", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rec-nums small { display: block; font: 600 13px Archivo, sans-serif; color: var(--ink); }
+.rec ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 16px; }
+.rec b { color: var(--ink); font-weight: 600; }
+.rec-more { margin-top: 28px; color: var(--mute); }
+@media (max-width: 860px) { .areas, .split, .ach { grid-template-columns: minmax(0, 1fr); gap: 16px; } .rec-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; } }
 
 /* One reveal (Ammar, 4 Dec 2026, APR-000340/349, more animation): headings rise into place once, as they arrive. */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -109,10 +122,34 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
     <div class="ach">
       <div><h2>Achievements</h2></div>
       <div>
-        <p class="none">None published yet.</p>
-        <p>When something we build is validated in a specific industry, it appears here with its evidence. Until then we say what
-          we are working on, and nothing more. Our own companies, LetsNavi for city planning and NAVAURIC for financial research,
-          are where we apply it first.</p>
+        <article class="rec" id="houston-delivery">
+          <p class="rec-tag">Logistics · 7 December 2026 · Post-hoc</p>
+          <h3>One day of deliveries in Houston.</h3>
+          <p>We compared a zone-based dispatcher, the way many delivery fleets plan, with QISC on the same 1,000 stops over real
+            Houston roads: 12 vans, one working day, 08:00 to 18:00.</p>
+          <dl class="rec-nums">
+            <div><dt>Miles driven</dt><dd>1,148.3 → 850.6 <small>25.9% fewer</small></dd></div>
+            <div><dt>Late stops</dt><dd>16 → 0</dd></div>
+            <div><dt>Van-hours</dt><dd>114.5 → 101.5</dd></div>
+            <div><dt>Vans used</dt><dd>12 → 11</dd></div>
+          </dl>
+          <ul>
+            <li><b>Verified.</b> An independent checker walked every route road by road on the same network and confirmed each
+              plan's figures.</li>
+            <li><b>Post-hoc.</b> The pre-registered setup failed (it left 352 stops unserved). One fallback setting was changed and
+              the run repeated; these are that run's figures.</li>
+            <li><b>What was simulated.</b> Roads and addresses are real OpenStreetMap data. The orders, time windows and a 12:00
+              road closure were simulated, at free-flow speeds with no live traffic.</li>
+            <li><b>How.</b> OR-Tools, an open-source solver, run by QISC. Quantum was not used. A diagnostic that kept the
+              dispatcher's zones and only reordered stops drove 717.2 miles with 4 stops unserved, so most of the gain is better
+              stop ordering. No claim that 850.6 miles is the best possible.</li>
+            <li><b>Against what.</b> A real-world dispatcher-style baseline, not a public library record, and not yet reproduced
+              outside QISCT.</li>
+          </ul>
+          <a class="btn ghost small" href="/#houston">See the day play out<i class="arr" aria-hidden="true"></i></a>
+        </article>
+        <p class="rec-more">When something else we build is validated in a specific industry, it appears here with its evidence.
+          Our own companies, LetsNavi for city planning and NAVAURIC for financial research, are where we apply it first.</p>
       </div>
     </div>
   </section>

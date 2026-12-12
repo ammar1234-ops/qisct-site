@@ -314,7 +314,7 @@ function start(fig) {
     // The tabs: which part is in focus (null: scroll drives), how open each part is, and their own clocks.
     // A tab press wins until the person scrolls 60 px themselves after it. The count starts at their own first scroll
     // input (wheel, touch, a scroll key, a scrollbar drag) or scroll once 700 ms have passed, so a glide or momentum scroll that
-    // was still running when they clicked, or the page shifting under the tab, never cancels it (Duet, after 916fe6b).
+    // was still running when they clicked, or the page shifting under the tab, never cancels it.
     let focusAt = 0, focusArmed = false;
     const armFocus = (e) => {
       if (!focusK || focusArmed || performance.now() - focusAt < 700) return;

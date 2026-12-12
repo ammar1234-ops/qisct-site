@@ -1,5 +1,5 @@
-// Pitch visuals on qisct.com (APR-000444, APR-000446), with eased timing. The race loops for as long as it is on
-// screen (Ammar, 7 Dec 2026, APR-000599: always running, never paused, no Replay button); under reduced motion (the
+// Pitch visuals on qisct.com, with eased timing. The race loops for as long as it is on
+// screen (Ammar, 7 Dec 2026: always running, never paused, no Replay button); under reduced motion (the
 // visitor's own OS setting) each shows its finished, static frame. Nothing here loads before it is near the screen.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const whenSeen = (el, fn, opts = { threshold: 0.35 }) => {
@@ -31,7 +31,7 @@ if (race) {
 
 // 2. How QISC thinks: now a live canvas scene of its own, /brand/thinks.js (preview).
 
-// 3. The rendered core: Blender frames that play by themselves on a loop while on screen (APR-000599; it used to be
+// 3. The rendered core: Blender frames that play by themselves on a loop while on screen (it used to be
 //    scrubbed by scroll): the three technologies drift in and settle (5 s), hold (2.5 s), drift back out (3 s), pause
 //    (1 s). Until the full render lands, frames.json lists the preview frames; if it is missing, the poster stays.
 const cored = document.getElementById("cored");

@@ -31,7 +31,7 @@ img { max-width: 100%; }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--bg); }
 .btn.small { min-height: 42px; padding: 0 16px; font-size: 14px; }
-/* The arrow on calls to action: drawn, square-ended strokes in the button's own colour (Ammar, 3 Dec 2026, APR-000195:
+/* The arrow on calls to action: drawn, square-ended strokes in the button's own colour (Ammar, 3 Dec 2026:
    "Remove the arrow emoji make it a normal stencil arrow"). A text arrow becomes a coloured emoji on iPhone. */
 .arr { display: inline-block; flex: none; width: 0.72em; height: 0.72em; margin-left: 0.55em; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 L18 6 M8 5 H19 V16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;

@@ -10,12 +10,12 @@
 // Captions type in, hold and erase; the full sentence goes to a polite live region once. three.js is loaded from cdnjs,
 // pinned, only when the section comes near. Without WebGL a still of the finished scene is shown.
 //
-// The tabs under it drive the scene (7 Dec 2026, APR-000594): each tab sends "qisc:tab" and the camera glides to that
+// The tabs under it drive the scene (7 Dec 2026): each tab sends "qisc:tab" and the camera glides to that
 // part, which opens up to show how it works. Classical: the grid explodes, data flows through every row at once and the
 // cubes it passes compute. Quantum: the ring widens, linked pairs of qubits (across the ring) hover between two states, and a measurement
 // collapses them to one answer. Agents: tasks hop from light to light along the rows and the next row checks each one.
 // QISC: the original merge plays from the wall onward, to Verified, and loops. Every tab view keeps moving, with no
-// pause (APR-000599). Scrolling takes over again after 60 px.
+// pause. Scrolling takes over again after 60 px.
 // Reduced motion shows each tab's state as a still.
 //
 // Hook for a later real run (not wired): window.qiscThreeTech.load({ schema: "qisc.threetech.run/1", label,
@@ -32,7 +32,7 @@ const CAPS = [
   "Red pathways connect them.",
   "They merge into one QISC core.",
   "Verified: every supported answer is checked.",
-  // The tabs (APR-000594): 5 classical, 6 and 7 quantum, 8 agents.
+  // The tabs: 5 classical, 6 and 7 quantum, 8 agents.
   "Classical: cubes compute in parallel as data flows.",
   "Quantum: linked qubits hold two states at once.",
   "Measured, they collapse to one answer.",
@@ -285,7 +285,7 @@ function start(fig) {
       const pts = [];
       objs.forEach((o) => { const s = o.start; pts.push(new T.Vector3(s.x - o.r * S * 1.05, 0, s.z), new T.Vector3(s.x + o.r * S * 1.05, 0, s.z), new T.Vector3(s.x, s.y + 1.05 * S, s.z), new T.Vector3(s.x, 0, s.z + 0.7 * S)); });
       pts.push(new T.Vector3(goal.x, 1.6, goal.z), new T.Vector3(goal.x, 0, goal.z + wallR + 0.1));
-      fitCam(pts, { x: 0.9, top: narrow ? 0.62 : 0.7, bot: narrow ? -0.94 : -0.8 }, camA);   // narrow: no Replay/tag row below (APR-000591)
+      fitCam(pts, { x: 0.9, top: narrow ? 0.62 : 0.7, bot: narrow ? -0.94 : -0.8 }, camA);   // narrow: no Replay/tag row below
       const cp = [new T.Vector3(core.x - 1.45, core.y, core.z), new T.Vector3(core.x + 1.45, core.y, core.z), new T.Vector3(core.x, core.y + 1.35, core.z), new T.Vector3(core.x, core.y - 1.25, core.z)];
       fitCam(cp, { x: 0.86, top: narrow ? 0.6 : 0.66, bot: narrow ? -0.9 : -0.74 }, camB);
       camera.position.copy(camA.p); camera.lookAt(camA.t); camera.updateMatrixWorld();
@@ -571,7 +571,7 @@ function start(fig) {
       if (focusK && focusLost()) { focusK = null; playing = false; }   // scrolling takes over again
       if (focusK === "x") {
         // Back to the wall, the merge plays forward (with its haptics), Verified shows for 2.5 s, and it loops: it never
-        // stops or pauses (APR-000599) until another tab is chosen or scrolling takes over.
+        // stops or pauses until another tab is chosen or scrolling takes over.
         if (xPhase === 0) {
           rtShown = toward(rtShown, 0.42, 5, dt);
           if (Math.abs(rtShown - 0.42) < 0.008) { rtShown = 0.42; xPhase = 1; playing = true; lastCap = 1; }

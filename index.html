@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261207b">
-<link rel="stylesheet" href="/brand/houston.css?v=20261207b">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212c">
+<link rel="stylesheet" href="/brand/houston.css?v=20261212c">
 <style>
 /* qisct.com, chapter one (Ammar, 3 Dec 2026). Duet's preview is the base (its story, the week board, the worlds morph,
-   the QISC tabs); QISCP CEO's work is built into it (APR-000200: "Watch his and impliment your work with it too"):
+   the QISC tabs); QISCP CEO's work is built into it ("Watch his and impliment your work with it too"):
    white, because QISCT is white and QISCP is black; the launch-kit mark; Blender renders in a white studio (the mark
    forming, the three technologies converging, the REF20 reference design); drawn stencil arrows. Only what we work on, in
-   plain terms; research and proof only for achievements validated in an industry (Ammar, 4 Dec 2026, APR-000330, 333, 334).
+   plain terms; research and proof only for achievements validated in an industry (Ammar, 4 Dec 2026).
    The mark's red dot is the only red, and on this page red means a person is needed or the objective. */
 :root { --bg: #ffffff; --ink: #0b0b0c; --silver: #55585e; --mute: #6b6e74; --line: #e3e4e6; --panel: #f4f4f5; --red: #d51e29; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
@@ -177,7 +177,7 @@ footer span span { color: var(--ink); user-select: all; }
 @media (max-width: 560px) { .tabs { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: minmax(0, 1fr); } .days { gap: 4px; } .day { font-size: 13px; } .acts .btn { flex: 1 1 100%; justify-content: center; } .top .btn { padding: 0 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .tt-play { display: none; } .tt-type i { display: none; } html { scroll-behavior: auto; } .btn, .tab, .day, .wcard, .open video { transition: none; } .btn:active { transform: none; } .cue i { display: none; } }
 
-/* One reveal (Ammar, 4 Dec 2026, APR-000340/349, more animation): headings rise into place once, as they arrive. */
+/* One reveal (Ammar, 4 Dec 2026, more animation): headings rise into place once, as they arrive. */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
@@ -190,7 +190,7 @@ footer span span { color: var(--ink); user-select: all; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
 .skip:focus { top: 12px; }
-/* Phones (APR-000596, the qiscp.com compaction of APR-000585 brought here): the controls and what they change share one
+/* Phones (the qiscp.com compaction of brought here): the controls and what they change share one
    screen, and the type scale matches qiscp.com on a phone (h2 42px, lede 18px/1.55). The week: day tabs, the scene, then
    Previous / Next day as a compact row right under it, then the words. The race: tighter lanes so the lanes and their
    results fit together. Desktop and tablet are unchanged. */
@@ -506,7 +506,7 @@ const T = {
   x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
 };
 const tabs = [...document.querySelectorAll(".tab")], tp = document.getElementById("tp");
-function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; document.dispatchEvent(new CustomEvent("qisc:tab", { detail: t.dataset.k })); }   // the 3D scene above follows the tab (/brand/three-tech.js, APR-000594)
+function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; document.dispatchEvent(new CustomEvent("qisc:tab", { detail: t.dataset.k })); }   // the 3D scene above follows the tab (/brand/three-tech.js)
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => pick(t));
   t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n); } });
@@ -530,7 +530,7 @@ function wload() {
 }
 const wN = document.getElementById("wN"), wF = document.getElementById("wF");
 function setWorld(v) { wTarget = v ? 47 : 0; wN.setAttribute("aria-pressed", String(v === 0)); wF.setAttribute("aria-pressed", String(v === 1)); if (reduce) { wf = wTarget; wdraw(); } }
-// A choice plays that way at once; the alternation carries on from there (APR-000599: it never stops).
+// A choice plays that way at once; the alternation carries on from there (it never stops).
 wN.addEventListener("click", () => { mLast = performance.now(); setWorld(0); });
 wF.addEventListener("click", () => { mLast = performance.now(); setWorld(1); });
 let wvis = false;
@@ -571,10 +571,10 @@ document.querySelectorAll("video.autoplay").forEach((v) => {
   }, { threshold: 0.3 }).observe(v);
 });
 </script>
-<script type="module" src="/brand/pitch.js?v=20261207b"></script>
-<script type="module" src="/brand/three-tech.js?v=20261207b"></script>
-<script type="module" src="/brand/houston.js?v=20261207b"></script>
-<script type="module" src="/brand/thinks.js?v=20261207b"></script>
-<script type="module" src="/brand/week.js?v=20261207b"></script>
+<script type="module" src="/brand/pitch.js?v=20261212c"></script>
+<script type="module" src="/brand/three-tech.js?v=20261212c"></script>
+<script type="module" src="/brand/houston.js?v=20261212c"></script>
+<script type="module" src="/brand/thinks.js?v=20261212c"></script>
+<script type="module" src="/brand/week.js?v=20261212c"></script>
 </body>
 </html>

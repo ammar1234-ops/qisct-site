@@ -1,4 +1,4 @@
-/* Pitch visuals on qisct.com (Ammar, 5 Dec 2026, APR-000444 and APR-000446): white, in the page's own type and
+/* Pitch visuals on qisct.com (Ammar, 5 Dec 2026): white, in the page's own type and
    spacing, and every concept visual labelled. Colours come from the page (--ink --mute --silver --line --panel --red). */
 .pv-label { display: inline-flex; align-items: center; gap: 8px; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 10px; margin: 0 0 22px; }
@@ -41,7 +41,7 @@
   .race-out { grid-column: 1; }
 }
 
-/* 2. How QISC thinks (preview): a live canvas scene on a dark stage that plays and loops by itself (APR-000599, no longer
+/* 2. How QISC thinks (preview): a live canvas scene on a dark stage that plays and loops by itself (no longer
    scrubbed by scroll, so no tall scroll track); four plain captions beside it. */
 .tk-scroll { position: relative; margin-top: 40px; }
 .tk { margin: 0; }
@@ -73,7 +73,7 @@
   .tk-caps li { grid-area: auto; }
 }
 
-/* 3. The rendered core: a white-studio Blender sequence that loops by itself (APR-000599), so no tall scroll track. */
+/* 3. The rendered core: a white-studio Blender sequence that loops by itself, so no tall scroll track. */
 .cored { position: relative; min-height: 0; }
 .cored .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .cored figure { margin: 0; position: relative; }

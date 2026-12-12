@@ -2,7 +2,7 @@
 // at a time. Each day shows: an icon for the kind of change, a labelled BEFORE, the change happening, QISC responding
 // (replan, re-check, verified) and a labelled AFTER. Drawn live in Canvas 2D in the same language as "How QISC thinks":
 // dark stage, white and metal things, red only for an active pathway and the verified moment.
-// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): no Pause
+// Always running (Ammar, 7 Dec 2026: "Make all animations always running and can not be paused"): no Pause
 // button, and hover, focus or a tap never holds it. The day tabs and Previous / Next day jump to a day, which plays on
 // from there. Under reduced motion (the visitor's own OS setting) each day shows finished, as before.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";

@@ -1,9 +1,9 @@
-// One day of deliveries in Houston (preview, 7 Dec 2026, APR-000576: "build its animation from the post-hoc run").
+// One day of deliveries in Houston (preview, 7 Dec 2026: "build its animation from the post-hoc run").
 // Drawn from a REAL measured run, HOU-DELIVERY-001 (post-hoc configuration), not a sample: every route below is the
 // run log's own path over real OpenStreetMap roads, and every number on the page comes from that log or RESULTS.md.
 // The data file /brand/houston/houston-day.json is a compact copy (delta-encoded grid points, no street addresses).
 //
-// Story, played by itself on a loop while on screen (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running
+// Story, played by itself on a loop while on screen (Ammar, 7 Dec 2026: "Make all animations always running
 // and can not be paused"; it used to be scrubbed by scroll): progress p runs 0..1 over 32 s, the verified end holds for
 // 4 s, then the day starts again.
 //   1. 1,000 stops appear.

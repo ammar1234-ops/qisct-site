@@ -1,6 +1,6 @@
-/* One day of deliveries in Houston (preview, 7 Dec 2026, APR-000576): a real measured run, drawn from its own log
+/* One day of deliveries in Houston (preview, 7 Dec 2026): a real measured run, drawn from its own log
    (brand/houston.js). Same stage as "How QISC thinks": white page, a dark map, captions and numbers as real text. */
-/* The day plays by itself on a loop (APR-000599), so there is no tall scroll track. */
+/* The day plays by itself on a loop, so there is no tall scroll track. */
 .hx-scroll { position: relative; margin-top: 40px; }
 .hx { margin: 0; }
 .hx-stick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }

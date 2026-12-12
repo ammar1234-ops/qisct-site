@@ -85,15 +85,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .pin { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; place-items: center; }
 /* The three technologies as one 3D story (preview, /brand/three-tech.js): a dark stage like "How QISC thinks". */
 .tt { position: relative; margin: 0; width: 100%; }
-.tt-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 130px), 700px); min-height: 340px; overflow: hidden; }
+.tt-stage { position: relative; background: #f4f4f5; height: min(calc(100svh - 130px), 700px); min-height: 340px; overflow: hidden; }
 .tt-stage canvas, .tt-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tt-stage img { object-fit: cover; }
 .tt-ov { position: absolute; inset: 0; pointer-events: none; }
-.tt-ov span { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #c9cbd3; will-change: transform, opacity; }
-.tt-ov .tt-core { font: 700 16px "Chakra Petch", sans-serif; letter-spacing: 0.06em; color: #f4f4f4; }
-.tt-ov .tt-ok { display: inline-flex; align-items: center; gap: 7px; font: 600 14px Archivo, sans-serif; letter-spacing: 0; text-transform: none; color: #f4f4f4; }
+.tt-ov span { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #3f4247; will-change: transform, opacity; }
+.tt-ov .tt-core { font: 700 16px "Chakra Petch", sans-serif; letter-spacing: 0.06em; color: #0b0b0c; }
+.tt-ov .tt-ok { display: inline-flex; align-items: center; gap: 7px; font: 600 14px Archivo, sans-serif; letter-spacing: 0; text-transform: none; color: #0b0b0c; }
 .tt-ok::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #d51e29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23f4f4f4' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 14px no-repeat; }
-.tt-type { position: absolute; left: 16px; right: 16px; top: 14px; margin: 0; min-height: 1.3em; pointer-events: none; color: #f4f4f4; font: 700 clamp(17px, 1.75vw, 23px)/1.25 "Chakra Petch", sans-serif; }
+.tt-type { position: absolute; left: 16px; right: 16px; top: 14px; margin: 0; min-height: 1.3em; pointer-events: none; color: #0b0b0c; font: 700 clamp(17px, 1.75vw, 23px)/1.25 "Chakra Petch", sans-serif; }
 .tt-type i { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: #d51e29; }
 .tt-type.done i { animation: tt-blink 1.1s steps(1) infinite; }
 @keyframes tt-blink { 50% { opacity: 0; } }
@@ -579,7 +579,7 @@ document.querySelectorAll("video.autoplay").forEach((v) => {
 });
 </script>
 <script type="module" src="/brand/pitch.js?v=20261212d"></script>
-<script type="module" src="/brand/three-tech.js?v=20261212d"></script>
+<script type="module" src="/brand/three-tech.js?v=20261212e"></script>
 <script type="module" src="/brand/houston.js?v=20261212d"></script>
 <script type="module" src="/brand/thinks.js?v=20261212d"></script>
 <script type="module" src="/brand/week.js?v=20261212d"></script>

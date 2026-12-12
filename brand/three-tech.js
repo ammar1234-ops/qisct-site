@@ -1,5 +1,5 @@
-// Three technologies, one intelligence (preview, 6 Dec 2026). The opening story as real 3D motion graphics, in the
-// visual language of "How QISC thinks": a dark studio stage, graphite and metal, red only for the pathways and for the
+// Three technologies, one intelligence (6 Dec 2026; final, 12 Dec 2026). The opening story as real 3D motion
+// graphics, in the visual language of "How QISC thinks": a pale studio stage on the white page, graphite and metal, red only for the pathways and for the
 // verified moment. Scroll drives it, eased so a flick of the wheel never jumps:
 //   1. Quantum (a ring of qubits, each pulsing between two states), Classical (a grid of cubes computing) and Agents
 //      (a board with lights running), each working alone;
@@ -102,15 +102,15 @@ function start(fig) {
     let renderer;
     try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: "high-performance" }); }
     catch { fallback(); return; }
-    renderer.setClearColor(0x0b0b0c, 1);
-    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-    const scene = new T.Scene(); scene.background = new T.Color(0x0b0b0c);
+    renderer.setClearColor(0xf4f4f5, 1);
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+    const scene = new T.Scene(); scene.background = new T.Color(0xf4f4f5);
     const camera = new T.PerspectiveCamera(30, 1, 0.1, 80);
 
-    // A soft studio for reflections: three softboxes in a dark room, baked once into an environment map.
+    // A soft studio for reflections: three softboxes in a pale grey room, baked once into an environment map.
     {
       const pm = new T.PMREMGenerator(renderer), room = new T.Scene();
-      room.add(new T.Mesh(new T.BoxGeometry(30, 30, 30), new T.MeshBasicMaterial({ color: 0x0e0f12, side: T.BackSide })));
+      room.add(new T.Mesh(new T.BoxGeometry(30, 30, 30), new T.MeshBasicMaterial({ color: 0x8a8c92, side: T.BackSide })));
       const box = (w, h, p, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k), side: T.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); room.add(m); };
       box(12, 8, [0, 11, 2], 1.6); box(5, 8, [-10, 4, 7], 2.6); box(4, 9, [10, 3, -8], 1.8); box(14, 2, [0, 1, 12], 0.5);
       scene.environment = pm.fromScene(room, 0.035).texture;
@@ -118,7 +118,7 @@ function start(fig) {
     }
     const key = new T.DirectionalLight(0xffffff, 1.5); key.position.set(-4, 7, 6); scene.add(key);
     const rim = new T.DirectionalLight(0xdfe3ea, 1.1); rim.position.set(5, 3, -6); scene.add(rim);
-    scene.add(new T.HemisphereLight(0xb9bcc2, 0x0b0b0c, 0.35));
+    scene.add(new T.HemisphereLight(0xffffff, 0x9a9da4, 0.6));
 
     // Gradient textures, drawn once.
     const radial = (stops, n = 128) => {
@@ -126,8 +126,8 @@ function start(fig) {
       const g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); stops.forEach(([o, col]) => g.addColorStop(o, col));
       x.fillStyle = g; x.fillRect(0, 0, n, n); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
     };
-    const floorTex = radial([[0, "#24262b"], [0.45, "#141518"], [1, "#0b0b0c"]], 256);
-    const shadowTex = radial([[0, "rgba(0,0,0,0.85)"], [0.5, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
+    const floorTex = radial([[0, "#e6e7e9"], [0.45, "#eeeef0"], [1, "#f4f4f5"]], 256);
+    const shadowTex = radial([[0, "rgba(0,0,0,0.32)"], [0.5, "rgba(0,0,0,0.12)"], [1, "rgba(0,0,0,0)"]]);
     const glowTex = radial([[0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,0.25)"], [1, "rgba(255,255,255,0)"]]);
     const floor = new T.Mesh(new T.PlaneGeometry(26, 26), new T.MeshBasicMaterial({ map: floorTex, toneMapped: false }));
     floor.rotation.x = -Math.PI / 2; scene.add(floor);
@@ -146,7 +146,7 @@ function start(fig) {
     const qN = 10, qR0 = 0.72;
     const qGeo = new T.SphereGeometry(0.15, Math.round(16 * seg), Math.round(11 * seg));
     const qMesh = new T.InstancedMesh(qGeo, graphite, qN);
-    const ghostMat = new T.MeshStandardMaterial({ color: 0xc9cbd3, metalness: 0.3, roughness: 0.35, transparent: true, opacity: 0.3, depthWrite: false });
+    const ghostMat = new T.MeshStandardMaterial({ color: 0x8d9097, metalness: 0.3, roughness: 0.35, transparent: true, opacity: 0.35, depthWrite: false });
     const qGhost = new T.InstancedMesh(qGeo, ghostMat, qN);
     const ringMat = new T.MeshStandardMaterial({ color: 0x8d9097, metalness: 1, roughness: 0.3, transparent: true, opacity: 1 });
     const qEq = new T.Mesh(new T.TorusGeometry(qR0, 0.009, 6, 96), ringMat); qEq.rotation.x = Math.PI / 2;
@@ -155,7 +155,7 @@ function start(fig) {
     // Its tab: entangling links across the ring (qubit i with i + 5) and the read-out, a lit qubit for each 1.
     const qLinkPos = new Float32Array(qN * 3);
     const qLinkGeo = new T.BufferGeometry(); qLinkGeo.setAttribute("position", new T.BufferAttribute(qLinkPos, 3));
-    const qLinks = new T.LineSegments(qLinkGeo, new T.LineBasicMaterial({ color: 0xe4e6ea, transparent: true, opacity: 0, toneMapped: false }));
+    const qLinks = new T.LineSegments(qLinkGeo, new T.LineBasicMaterial({ color: 0x3f4247, transparent: true, opacity: 0, toneMapped: false }));
     qLinks.frustumCulled = false;
     const qRead = new T.InstancedMesh(qGeo, new T.MeshBasicMaterial({ color: 0xf4f4f4, toneMapped: false }), qN);
     qTilt.add(qLinks, qRead);
@@ -166,24 +166,24 @@ function start(fig) {
     const cMesh = new T.InstancedMesh(new T.BoxGeometry(0.3, 0.3, 0.3), cMat, 27); C.add(cMesh);
     const cDark = new T.Color(0x34363c), cLit = new T.Color(0xe4e6ea);
     const cIdx = []; for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) cIdx.push([x, y, z]);
-    const cEdges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0xf4f4f4, transparent: true, opacity: 0 }));
+    const cEdges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0x0b0b0c, transparent: true, opacity: 0 }));
     C.add(cEdges);
     // Its tab: nine wires along x through the opened grid, a data packet running along each (in grid units).
     const cWire = new T.Group(); C.add(cWire);
     const wp = []; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) wp.push(-1.6, y, z, 1.6, y, z);
     const cWireGeo = new T.BufferGeometry(); cWireGeo.setAttribute("position", new T.Float32BufferAttribute(wp, 3));
-    const cWires = new T.LineSegments(cWireGeo, new T.LineBasicMaterial({ color: 0xc9cbd3, transparent: true, opacity: 0, toneMapped: false }));
-    const cPk = new T.InstancedMesh(new T.SphereGeometry(0.075, 10, 8), new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), 9);
+    const cWires = new T.LineSegments(cWireGeo, new T.LineBasicMaterial({ color: 0x55585e, transparent: true, opacity: 0, toneMapped: false }));
+    const cPk = new T.InstancedMesh(new T.SphereGeometry(0.075, 10, 8), new T.MeshBasicMaterial({ color: 0x0b0b0c, toneMapped: false }), 9);
     cWire.add(cWires, cPk);
 
-    // 3. Agents: a white board with rows of studs, each with a light; the lights run along the rows.
+    // 3. Agents: a graphite board with rows of studs, each with a light; the lights run along the rows.
     const A = new T.Group(), aTilt = new T.Group(); A.add(aTilt); scene.add(A);
-    const board = new T.Mesh(new T.BoxGeometry(1.5, 0.07, 1.0), white);
-    const under = new T.Mesh(new T.BoxGeometry(1.42, 0.07, 0.92), graphite); under.position.y = -0.065;
+    const board = new T.Mesh(new T.BoxGeometry(1.5, 0.07, 1.0), graphite);
+    const under = new T.Mesh(new T.BoxGeometry(1.42, 0.07, 0.92), metal); under.position.y = -0.065;
     const aRows = 4, aCols = 6, aN = aRows * aCols;
     const studs = new T.InstancedMesh(new T.CylinderGeometry(0.072, 0.072, 0.07, Math.round(14 * seg)), metal, aN);
     const leds = new T.InstancedMesh(new T.CylinderGeometry(0.042, 0.042, 0.012, Math.round(12 * seg)), new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), aN);
-    const aDark = new T.Color(0x2c2e33), aLit = new T.Color(0xffffff);
+    const aDark = new T.Color(0x45474d), aLit = new T.Color(0xffffff);
     for (let r = 0; r < aRows; r++) for (let c = 0; c < aCols; c++) {
       const i = r * aCols + c, x = -0.6 + c * 0.24, z = -0.33 + r * 0.22;
       studs.setMatrixAt(i, tmpM.makeTranslation(x, 0.07, z)); leds.setMatrixAt(i, tmpM.makeTranslation(x, 0.111, z)); leds.setColorAt(i, aDark);
@@ -196,22 +196,22 @@ function start(fig) {
 
     // The goal and its glass wall; the core forms here.
     const wall = new T.Group(); scene.add(wall);
-    const glassMat = new T.MeshStandardMaterial({ color: 0xd8dade, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.08, side: T.DoubleSide, depthWrite: false });
+    const glassMat = new T.MeshStandardMaterial({ color: 0x9a9da4, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.12, side: T.DoubleSide, depthWrite: false });
     const glass = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 64, 1, true), glassMat); glass.position.y = 0.5;
     const rimMat = new T.MeshStandardMaterial({ color: 0xb9bcc2, metalness: 1, roughness: 0.25, transparent: true, opacity: 1 });
     const rimTop = new T.Mesh(new T.TorusGeometry(1, 0.012, 6, 96), rimMat); rimTop.rotation.x = Math.PI / 2; rimTop.position.y = 1;
     const rimBot = rimTop.clone(); rimBot.position.y = 0.002;
-    const seams = (() => { const p = []; for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; p.push(Math.cos(a), 0, Math.sin(a), Math.cos(a), 1, Math.sin(a)); } const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); return new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xc9cbd3, transparent: true, opacity: 0.22 })); })();
+    const seams = (() => { const p = []; for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; p.push(Math.cos(a), 0, Math.sin(a), Math.cos(a), 1, Math.sin(a)); } const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); return new T.LineSegments(g, new T.LineBasicMaterial({ color: 0x8d9097, transparent: true, opacity: 0.3 })); })();
     wall.add(glass, rimTop, rimBot, seams);
     const goalRing = new T.Mesh(new T.RingGeometry(0.34, 0.36, 64), new T.MeshBasicMaterial({ color: 0x55585e, transparent: true, opacity: 0.6, toneMapped: false }));
     goalRing.rotation.x = -Math.PI / 2; goalRing.position.y = 0.006; scene.add(goalRing);
 
     // The core's extras: the check ring, the mark's red point and its line, a soft glow.
     const ringPts = []; for (let i = 0; i <= 128; i++) { const a = (i / 128) * Math.PI * 2; ringPts.push(new T.Vector3(Math.cos(a), Math.sin(a), 0)); }
-    const checkMat = new T.LineDashedMaterial({ color: 0xa3a5aa, dashSize: 0.045, gapSize: 0.06, transparent: true, opacity: 0, toneMapped: false });
+    const checkMat = new T.LineDashedMaterial({ color: 0x6b6e74, dashSize: 0.045, gapSize: 0.06, transparent: true, opacity: 0, toneMapped: false });
     const checkRing = new T.Line(new T.BufferGeometry().setFromPoints(ringPts), checkMat); checkRing.computeLineDistances(); scene.add(checkRing);
     const dot = new T.Mesh(new T.SphereGeometry(0.045, 20, 14), new T.MeshBasicMaterial({ color: RED, toneMapped: false })); scene.add(dot);
-    const dotLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]), new T.LineBasicMaterial({ color: 0xf4f4f4, transparent: true, opacity: 0 })); scene.add(dotLine);
+    const dotLine = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]), new T.LineBasicMaterial({ color: 0x0b0b0c, transparent: true, opacity: 0 })); scene.add(dotLine);
     const glow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); scene.add(glow);
 
     // Pathways (rebuilt on layout only) and the pulses that run along them.
@@ -476,7 +476,7 @@ function start(fig) {
       glow.material.opacity = 0.1 * settle * (1 + 0.15 * Math.sin(now * 1.6)); glow.scale.setScalar(3.2 * L.E / 0.58);
       checkMat.opacity = settle; checkRing.visible = settle > 0.01;
       checkRing.scale.setScalar(L.ringR + 0.14 + 0.06 * Math.sin(Math.PI * ok));
-      checkMat.color.setHex(ok > 0.02 ? RED : 0xa3a5aa); checkRing.rotation.z = 0;
+      checkMat.color.setHex(ok > 0.02 ? RED : 0x6b6e74); checkRing.rotation.z = 0;
       checkRing.quaternion.copy(camera.quaternion);
       dot.visible = ok > 0.01; dot.scale.setScalar(Math.max(0.001, ok * (1 + 0.25 * Math.sin(Math.PI * ok))));
       dotLine.material.opacity = 0.85 * ok;
@@ -584,7 +584,7 @@ function start(fig) {
       renderer.render(scene, camera);
     });
     fig.classList.add("tt-ready");
-    // A test hook for the preview's own checks (fps, screenshots): pins the story time.
+    // A test hook for the page's own checks (fps, screenshots): pins the story time.
     window.qiscThreeTech.seek = (r) => { pinned = r == null ? null : +r; if (pinned != null) rtShown = pinned; };
   }
 }

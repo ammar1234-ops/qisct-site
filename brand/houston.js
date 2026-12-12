@@ -13,8 +13,8 @@
 //   5. Verified by a separate checker.
 // Canvas 2D in grid units (one transform), finished layers cached off screen, redraw only when something moved, and
 // only while on screen. Under reduced motion: one still final frame and every number as text.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js?v=20261207b";
-import { typer } from "./typer.js?v=20261207b";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, verifiedBadge, tag, reducedMotion } from "./kit.js?v=20261212d";
+import { typer } from "./typer.js?v=20261212d";
 
 const fig = document.getElementById("hx");
 if (fig) start(fig);
@@ -69,11 +69,11 @@ function start(fig) {
     G = { W, H, dpr, s, ox, oy, narrow, fs: narrow ? 10.5 : 12 };
     // Layers: the road network the routes imply (all three plans, faint), and each finished plan.
     const mk = (fn) => { const c = layer(W, H, dpr), x = c.getContext("2d"); grid(x); fn(x); return c; };
-    G.roads = mk((x) => { strokeVans(x, [...D.plans.baseline, ...D.plans.qisc, ...D.plans.replan], Infinity, "#24262b", 2.2); });
+    G.roads = mk((x) => { strokeVans(x, [...D.plans.baseline, ...D.plans.qisc, ...D.plans.replan], Infinity, "#dcdde0", 2.2); });
     G.baseFull = mk((x) => strokeVans(x, D.plans.baseline, Infinity, "rgba(141,144,151,0.9)", 1.15));
-    G.qMorning = mk((x) => strokeVans(x, D.plans.qisc, D.tClose, "rgba(244,244,244,0.92)", 1.35));
-    G.qFull = mk((x) => strokeVans(x, D.plans.qisc, Infinity, "rgba(244,244,244,0.92)", 1.35));
-    G.qAfter = mk((x) => strokeVans(x, D.plans.qisc, Infinity, "rgba(244,244,244,0.92)", 1.35, D.tClose));
+    G.qMorning = mk((x) => strokeVans(x, D.plans.qisc, D.tClose, "rgba(11,11,12,0.9)", 1.35));
+    G.qFull = mk((x) => strokeVans(x, D.plans.qisc, Infinity, "rgba(11,11,12,0.9)", 1.35));
+    G.qAfter = mk((x) => strokeVans(x, D.plans.qisc, Infinity, "rgba(11,11,12,0.9)", 1.35, D.tClose));
     // Label widths, measured once.
     const cx = view.cx; cx.font = `600 ${G.fs}px ${FONT}`;
     G.wClose = cx.measureText("Westheimer Rd closed · 12:00").width;
@@ -128,13 +128,13 @@ function start(fig) {
     if (aq > 0) {
       if (inR) { blit(G.qMorning); blit(G.qAfter, lerp(1, 0.16, ease(ac))); }
       else if (aq >= 1) blit(G.qFull);
-      else { grid(x); pathVans(x, D.plans.qisc, TQ, -Infinity, tips); x.strokeStyle = "rgba(244,244,244,0.92)"; x.lineWidth = 1.35 * u; x.lineJoin = "round"; x.lineCap = "round"; x.stroke(); }
+      else { grid(x); pathVans(x, D.plans.qisc, TQ, -Infinity, tips); x.strokeStyle = "rgba(11,11,12,0.9)"; x.lineWidth = 1.35 * u; x.lineJoin = "round"; x.lineCap = "round"; x.stroke(); }
     }
     // Replan: the 11 vans still out at 12:00 draw their new afternoons; a van whose plan used the closed road in red.
     if (ar > 0) {
       grid(x); x.lineJoin = "round"; x.lineCap = "round";
       const ok = D.plans.replan.filter((v) => !v.x), hit = D.plans.replan.filter((v) => v.x);
-      pathVans(x, ok, TR, D.tClose, tips); x.strokeStyle = "rgba(244,244,244,0.95)"; x.lineWidth = 1.5 * u; x.stroke();
+      pathVans(x, ok, TR, D.tClose, tips); x.strokeStyle = "rgba(11,11,12,0.92)"; x.lineWidth = 1.5 * u; x.stroke();
       pathVans(x, hit, TR, D.tClose, tips); x.strokeStyle = C.redHi; x.lineWidth = 2 * u; x.stroke();
     }
 
@@ -151,8 +151,8 @@ function start(fig) {
       (j > nShow - pop && a0 < 1 ? fresh : sv ? done : wait).rect(gx - r, gy - r, 2 * r, 2 * r);
       if (!inQ && D.sB.late[i] && D.sB.s[i] <= TB) late.push(gx, gy);
     }
-    x.fillStyle = "#5d6067"; x.fill(wait);
-    x.fillStyle = aq > 0 ? C.white : "#b9bbc0"; x.fill(done);
+    x.fillStyle = "#c3c5c9"; x.fill(wait);
+    x.fillStyle = aq > 0 ? C.white : "#5f6268"; x.fill(done);
     x.fillStyle = C.white; x.fill(fresh);
     if (late.length) { // the dispatcher's late stops: red rings
       x.beginPath(); for (let k = 0; k < late.length; k += 2) { x.moveTo(late[k] + 6 * u, late[k + 1]); x.arc(late[k], late[k + 1], 6 * u, 0, Math.PI * 2); }
@@ -181,7 +181,7 @@ function start(fig) {
       lx = clamp(lx - 4, 8, W - G.wClose - 8); ly -= narrow ? 30 : 38;
       x.globalAlpha = ease(ac * 2);
       x.font = `600 ${fs}px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle";
-      x.fillStyle = "rgba(11,11,12,0.8)"; x.fillRect(lx - 4, ly - fs, G.wClose + 8, fs * 2 + (ar > 0.02 ? fs * 1.6 : 0));
+      x.fillStyle = "rgba(255,255,255,0.9)"; x.fillRect(lx - 4, ly - fs, G.wClose + 8, fs * 2 + (ar > 0.02 ? fs * 1.6 : 0));
       x.fillStyle = C.redHi; x.fillText("Westheimer Rd closed · 12:00", lx, ly);
       if (ar > 0.02) { x.globalAlpha = ease(clamp(ar * 6)); x.fillStyle = C.white; x.fillText("Replanned in 44.6 s", lx, ly + fs * 1.6); }
       x.globalAlpha = 1;

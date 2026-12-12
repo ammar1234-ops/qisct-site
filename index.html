@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261212c">
-<link rel="stylesheet" href="/brand/houston.css?v=20261212c">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
+<link rel="stylesheet" href="/brand/houston.css?v=20261212d">
 <style>
 /* qisct.com, chapter one (Ammar, 3 Dec 2026). An earlier preview is the base (its story, the week board, the worlds morph,
    the QISC tabs), with the qiscp.com work built into it:
@@ -58,6 +58,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Opening: the Blender mark forms in a white studio, full bleed; the promise on the left. */
 .open { position: relative; min-height: calc(100svh - 62px); display: flex; align-items: flex-end; padding-bottom: clamp(48px, 9vh, 110px); overflow: hidden; }
 .open video, .open .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+/* Wide screens (QISCP Designer, 12 Dec 2026): the 16:9 render is cropped on screens taller than 16:9, and a
+   full-height crop made the mark so large it ran into "Intelligence." at 1440. On wide screens the render takes the right
+   70% at its own 16:9 shape; its white studio is the page's white, so only the mark's size and place change. */
+@media (min-width: 1101px) { .open video, .open .poster { left: auto; right: 0; width: 70%; object-fit: contain; object-position: 100% 55%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect; } }
 .open video { opacity: 0; transition: opacity 0.6s ease; }
 .open video.playing { opacity: 1; }
 .open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.82) 36%, rgba(255, 255, 255, 0) 66%); }
@@ -571,10 +578,10 @@ document.querySelectorAll("video.autoplay").forEach((v) => {
   }, { threshold: 0.3 }).observe(v);
 });
 </script>
-<script type="module" src="/brand/pitch.js?v=20261212c"></script>
-<script type="module" src="/brand/three-tech.js?v=20261212f"></script>
-<script type="module" src="/brand/houston.js?v=20261212c"></script>
-<script type="module" src="/brand/thinks.js?v=20261212c"></script>
-<script type="module" src="/brand/week.js?v=20261212c"></script>
+<script type="module" src="/brand/pitch.js?v=20261212d"></script>
+<script type="module" src="/brand/three-tech.js?v=20261212d"></script>
+<script type="module" src="/brand/houston.js?v=20261212d"></script>
+<script type="module" src="/brand/thinks.js?v=20261212d"></script>
+<script type="module" src="/brand/week.js?v=20261212d"></script>
 </body>
 </html>

@@ -11,8 +11,8 @@
 // 7 Dec 2026: "Make all animations always running and can not be paused"); it is no longer scrubbed by
 // scroll, so it never stops when the reader stops scrolling. Under reduced motion (the visitor's own OS setting) it
 // shows the finished run, still, as before.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
-import { typer } from "./typer.js?v=20261207b";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212d";
+import { typer } from "./typer.js?v=20261212d";
 
 const fig = document.getElementById("think");
 if (fig) start(fig);
@@ -143,10 +143,10 @@ function start(fig) {
       let f = qDone ? 0.55 : 0.32;
       if (qBusy) f = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 3.1 + p.i * 0.9 - p.j * 1.4));
       cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      cx.fillStyle = `rgba(244,244,244,${f})`; cx.fill();
+      cx.fillStyle = `rgba(11,11,12,${f})`; cx.fill();
       if (qBusy) { // a small spin line in each qubit, turning at its own phase
         const a = now * 2.2 + p.i * 0.7 + p.j; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x + Math.cos(a) * (p.r + 3), p.y + Math.sin(a) * (p.r + 3));
-        cx.strokeStyle = "rgba(244,244,244,0.6)"; cx.stroke();
+        cx.strokeStyle = "rgba(11,11,12,0.6)"; cx.stroke();
       }
     }
     tag(cx, G.narrow ? "QUANTUM LAYER · WHEN NEEDED" : "QUANTUM LAYER · RUNS WHEN A PROBLEM NEEDS IT", 12, H - 18, qBusy ? C.white : C.mute, "left", G.narrow ? 10 : 11);
@@ -187,10 +187,10 @@ function start(fig) {
       const bz = isBusy(a.id), dn = isDone(a.id);
       cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       cx.fillStyle = bz ? C.white : dn ? C.metal : C.bg; cx.fill();
-      cx.strokeStyle = bz ? C.white : dn ? C.metal : "#5d6067"; cx.lineWidth = 1.2; cx.stroke();
+      cx.strokeStyle = bz ? C.white : dn ? C.metal : "#c3c5c9"; cx.lineWidth = 1.2; cx.stroke();
       if (bz) {
         const a0 = now * 3 + p.x * 0.05; cx.beginPath(); cx.arc(p.x, p.y, p.r + 3.5, a0, a0 + 1.7);
-        cx.strokeStyle = "rgba(244,244,244,0.75)"; cx.lineWidth = 1.2; cx.stroke();
+        cx.strokeStyle = "rgba(11,11,12,0.75)"; cx.lineWidth = 1.2; cx.stroke();
       }
       if (p.lead) {
         const wv = G.lw.get(a.id) || 40, y = p.y + p.r + G.fs + 2;
@@ -204,7 +204,7 @@ function start(fig) {
     const breath = 1 + 0.018 * Math.sin(now * 1.6);
     const R = br * breath;
     const g = cx.createRadialGradient(c.x, c.y, R * 0.2, c.x, c.y, R * 1.9);
-    g.addColorStop(0, `rgba(244,244,244,${0.07 + 0.08 * thinking})`); g.addColorStop(1, "rgba(244,244,244,0)");
+    g.addColorStop(0, `rgba(11,11,12,${0.07 + 0.08 * thinking})`); g.addColorStop(1, "rgba(11,11,12,0)");
     cx.fillStyle = g; cx.beginPath(); cx.arc(c.x, c.y, R * 1.9, 0, Math.PI * 2); cx.fill();
     const nm = 10, rot = now * 0.12;
     const ring = Array.from({ length: nm }, (_, i) => { const a = rot + (i / nm) * Math.PI * 2; return { x: c.x + Math.cos(a) * R, y: c.y + Math.sin(a) * R }; });
@@ -213,7 +213,7 @@ function start(fig) {
     cx.beginPath(); cx.arc(c.x, c.y, R, 0, Math.PI * 2); cx.strokeStyle = C.line2; cx.stroke();
     ring.forEach((p, i) => {
       const f = 0.45 + 0.55 * thinking * (0.5 + 0.5 * Math.sin(now * 5 + i * 1.9));
-      cx.beginPath(); cx.arc(p.x, p.y, 2.4, 0, Math.PI * 2); cx.fillStyle = `rgba(244,244,244,${f})`; cx.fill();
+      cx.beginPath(); cx.arc(p.x, p.y, 2.4, 0, Math.PI * 2); cx.fillStyle = `rgba(11,11,12,${f})`; cx.fill();
     });
     mark(cx, c.x - R * 0.04, c.y - R * 0.04, R * 0.5, thinking, G.narrow ? 1.6 : 2);
 
@@ -249,7 +249,7 @@ function start(fig) {
       for (let s = 4; s >= 0; s--) {
         const uu = clamp(u - s * 0.035); const p = bez(P, uu);
         cx.beginPath(); cx.arc(p.x, p.y, (k.answer ? 4.5 : 3) * (1 - s * 0.15), 0, Math.PI * 2);
-        cx.fillStyle = k.back ? `rgba(244,244,244,${1 - s * 0.2})` : `rgba(255,74,84,${1 - s * 0.2})`; cx.fill();
+        cx.fillStyle = k.back ? `rgba(11,11,12,${1 - s * 0.2})` : `rgba(213,30,41,${1 - s * 0.2})`; cx.fill();
       }
     }
   }

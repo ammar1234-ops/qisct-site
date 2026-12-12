@@ -5,7 +5,7 @@
 .hx { margin: 0; }
 .hx-stick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
 .hx-side { display: grid; align-content: center; gap: 18px; }
-.hx-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 120px), 760px); min-height: 360px; }
+.hx-stage { position: relative; background: #f4f4f5; height: min(calc(100svh - 120px), 760px); min-height: 360px; }
 .hx-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hx-caps { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: hx; }
 .hx-caps li { counter-increment: hx; display: grid; grid-template-columns: 2em minmax(0, 1fr); padding: 10px 0 10px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); color: #b9bbc0; transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease; }

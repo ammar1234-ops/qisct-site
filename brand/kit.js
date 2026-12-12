@@ -1,9 +1,12 @@
 // Shared drawing kit for the live scenes on qisct.com (preview, 6 Dec 2026): "How QISC thinks" and "The world never
 // stops changing". Canvas 2D, drawn every frame from state, nothing rasterised ahead. One visual language: a dark stage,
 // white and metal for things, graphite for structure, red only for an active pathway and for the verified moment.
+// The palette of the canvas visuals on white qisct.com (QISCP Designer, 12 Dec 2026). Same names as the
+// earlier dark panels so every drawing keeps its meaning: bg is the pale panel, "white" is now the strongest ink on it,
+// silver marks status, and the kit red #d51e29 is the only colour.
 export const C = {
-  bg: "#0b0b0c", panel: "#141518", line: "#2a2c31", line2: "#3a3c42", metal: "#8d9097", mute: "#a3a5aa",
-  text: "#c9cbd3", white: "#f4f4f4", red: "#d51e29", redHi: "#ff4a54",
+  bg: "#f4f4f5", panel: "#e9e9eb", line: "#d6d7da", line2: "#c3c5c9", metal: "#6b6e74", mute: "#5f6268",
+  text: "#3f4247", white: "#0b0b0c", red: "#d51e29", redHi: "#d51e29",
 };
 export const FONT = "Archivo, system-ui, sans-serif";
 export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);

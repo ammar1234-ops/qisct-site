@@ -46,9 +46,9 @@
 .tk-scroll { position: relative; margin-top: 40px; }
 .tk { margin: 0; }
 .tk-stick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
-.tk-stage { position: relative; background: #0b0b0c; height: min(calc(100svh - 120px), 720px); min-height: 360px; }
+.tk-stage { position: relative; background: #f4f4f5; height: min(calc(100svh - 120px), 720px); min-height: 360px; }
 .tk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tk-tag { position: absolute; right: 10px; bottom: 8px; margin: 0; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a5aa; border: 1px solid #3a3c42; padding: 4px 8px; pointer-events: none; }
+.tk-tag { position: absolute; right: 10px; bottom: 8px; margin: 0; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #5f6268; border: 1px solid #c3c5c9; padding: 4px 8px; pointer-events: none; }
 .tk-caps { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: tk; }
 .tk-caps li { counter-increment: tk; display: grid; grid-template-columns: 2em minmax(0, 1fr); padding: 16px 0 16px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--line); color: #b9bbc0; transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease; }
 .tk-caps li::before { content: counter(tk); font: 700 18px "Chakra Petch", sans-serif; }
@@ -140,7 +140,7 @@
 .wk-ba dt { font: 600 12px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
 .wk-ba dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 .wk-ba div:last-child dt { color: var(--ink); }
-.wk-stage { position: relative; background: #0b0b0c; height: clamp(320px, 28vw, 390px); }
+.wk-stage { position: relative; background: #f4f4f5; height: clamp(320px, 28vw, 390px); }
 .wk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .wk-stage .tk-tag { bottom: auto; top: 50px; right: 14px; border: 0; padding: 0; }
 .wk-list { display: none; }
@@ -188,3 +188,14 @@
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
   .tk-caps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* One quiet caption style for every concept label (QISCP Designer, 12 Dec 2026). The labels stay, because
+   every concept visual says what it is (illustration, sample figures, design render); only the shouting goes: no
+   capitals, no boxes, a short rule instead. `body` lifts these over the page's own inline rules. */
+body .pv-label, body .ill, body .tag, body .cp-tag, body .wk-kind, body .race-sample {
+  display: inline-flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; border: 0; padding: 0; background: none;
+  font: 500 14px/1.4 Archivo, sans-serif; color: var(--mute); }
+body .pv-label::before, body .ill::before, body .tag::before, body .cp-tag::before, body .wk-kind::before, body .race-sample::before {
+  content: ""; flex: none; width: 18px; height: 1.5px; background: currentColor; border: 0; border-radius: 0; }
+body .smp, body .race-out .smp, body .tk-tag, body .opt .bdg, body .hx-who, body .wk-ba dt, body .list .stt {
+  text-transform: none; letter-spacing: 0.01em; }

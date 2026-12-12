@@ -5,9 +5,9 @@
 // Always running (Ammar, 7 Dec 2026: "Make all animations always running and can not be paused"): no Pause
 // button, and hover, focus or a tap never holds it. The day tabs and Previous / Next day jump to a day, which plays on
 // from there. Under reduced motion (the visitor's own OS setting) each day shows finished, as before.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
-import { tick, doubleTick, mountToggles } from "./haptics.js?v=20261207b";
-import { typer } from "./typer.js?v=20261207b";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212d";
+import { tick, doubleTick, mountToggles } from "./haptics.js?v=20261212d";
+import { typer } from "./typer.js?v=20261212d";
 
 // Icons on a 24-unit grid, used both in the day tabs (SVG) and in the scene (Path2D).
 const ICON = {
@@ -182,7 +182,7 @@ function start(wk) {
     // Thursday: two suppliers. The usual one's price goes up; QISC compares, re-checks and asks you.
     if (d.fx === "price") {
       const bx = narrow ? 30 : W * 0.3, bw = narrow ? W - 60 : W * 0.42, by = top + 4, bh = bottom - top - 8;
-      cx.fillStyle = "rgba(11,11,12,0.92)"; cx.fillRect(bx, by, bw, bh); cx.strokeStyle = C.line2; cx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+      cx.fillStyle = "rgba(255,255,255,0.94)"; cx.fillRect(bx, by, bw, bh); cx.strokeStyle = C.line2; cx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
       const base = by + bh - 26, colW = bw / 2, hA = lerp(0.38, 0.72, ease(ch)) * (bh - 60), hB = 0.46 * (bh - 60);
       const cols = [{ x: bx + colW * 0.5, h: hA, name: "USUAL SUPPLIER" }, { x: bx + colW * 1.5, h: hB, name: "OTHER SUPPLIER" }];
       cols.forEach((c, k) => {
@@ -204,7 +204,7 @@ function start(wk) {
     // Saturday: the week's lessons are written down, one by one.
     if (d.fx === "review") {
       const bx = narrow ? 40 : W * 0.34, bw = narrow ? W - 80 : W * 0.36, by = top + 8, bh = bottom - top - 16;
-      cx.fillStyle = "rgba(11,11,12,0.92)"; cx.fillRect(bx, by, bw, bh); cx.strokeStyle = C.line2; cx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+      cx.fillStyle = "rgba(255,255,255,0.94)"; cx.fillRect(bx, by, bw, bh); cx.strokeStyle = C.line2; cx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
       icon(cx, "review", bx + 20, by + 20, 18, C.white); tag(cx, "LESSONS", bx + 36, by + 20, C.mute, "left", narrow ? 9 : 10);
       for (let k = 0; k < 3; k++) {
         const w = clamp((tt - T_RESP - k * 0.7) / 0.7), y = by + 52 + k * (bh - 64) / 3;

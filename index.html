@@ -6,6 +6,16 @@
 <title>QISCT · Intelligence. Beyond limits.</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="QISCT is uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QISCT">
+<meta property="og:url" content="https://qisct.com/">
+<meta property="og:title" content="QISCT · Intelligence. Beyond limits.">
+<meta property="og:description" content="QISCT is uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.">
+<meta property="og:image" content="https://qisct.com/media/hero-poster.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The QISCT mark: a silver lattice with a red point.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +173,8 @@ details p { margin-top: 6px; font-size: 15px !important; font-weight: 400 !impor
 footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 14px; color: var(--mute); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 footer span span { color: var(--ink); user-select: all; }
+/* Footer links: a 24px-tall tap target at least, without moving the text. */
+footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6px; }
 
 @media (max-width: 900px) { .worlds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #morph { grid-column: 1 / -1; grid-row: 1; max-width: 480px; width: 100%; justify-self: center; } }
 @media (max-width: 800px) {

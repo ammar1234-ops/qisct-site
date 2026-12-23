@@ -228,6 +228,12 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
   .race-out { min-height: 24px; }
 }
 </style>
+<style>
+  html{scroll-padding-top:84px}
+  section,[id]{scroll-margin-top:84px}
+  header.top{flex-wrap:wrap;gap:10px}
+  @media (max-width:760px){header.top nav{display:flex!important;flex-wrap:wrap;gap:10px 14px;width:100%;font-size:13.5px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -291,7 +297,7 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
           <button class="tab" role="tab" data-k="x" aria-selected="false" aria-controls="tp">QISC<i></i></button>
         </div>
         <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></details></div>
-        <p class="pv-note">The 3D scene is an illustration of the idea, not a real run. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
+        <p class="pv-note">The 3D scene is an illustration of the idea, not a real run. Quantum optimization is currently offline simulation / Phase A only; classical solvers run all live work.</p>
       </div>
     </div>
   </div></section>
@@ -370,7 +376,7 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
   <section class="g sec" id="thinks" style="border-top: 1px solid var(--line)"><div class="wrap">
     <p class="pv-label">Illustration of how QISC works</p>
     <h2 style="max-width: 14ch">How QISC thinks.</h2>
-    <p class="lede">You ask once. The QISC brain plans the work and splits it across an army of agents and, when a problem needs it, quantum hardware, within a monthly quantum allowance. Every answer is checked before you see it.</p>
+    <p class="lede">You ask once. The QISC brain plans the work and splits it across agents using classical solvers today (quantum optimization is offline simulation / Phase A only). Every supported answer is checked before you see it.</p>
     <div class="tk-scroll">
       <figure class="tk" id="think" data-run="/brand/thinks/sample-run.json">
         <div class="tk-stick">
@@ -390,7 +396,7 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         </div>
       </figure>
     </div>
-    <p class="pv-note">Illustration of how QISC works, played from a sample run made up to show the process; it is not a real run or a measurement. Agents shown by role: planner, researcher, data, solver, scheduler and writer, each lead with its helpers. Quantum hardware runs only when a problem needs it, within a monthly quantum allowance.</p>
+    <p class="pv-note">Illustration of how QISC works, played from a sample run made up to show the process; it is not a real run or a measurement. Agents shown by role: planner, researcher, data, solver, scheduler and writer, each lead with its helpers. Quantum optimization is currently offline simulation / Phase A only.</p>
   </div></section>
 
   <section class="g sec" id="week" style="background: linear-gradient(var(--bg), var(--panel) 30%, var(--bg))"><div class="wrap">
@@ -492,15 +498,15 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
       <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4"></video>
       <figcaption>One objective moving through QISCP's four layers. Rendered in Blender. <a href="https://qiscp.com/#flow">See it on qiscp.com</a>.</figcaption></figure>
     <p class="note">New in QISCP on 6 to 7 December: customer workspaces, one health view, approvals tied to each request, and multi-agent projects, built and available in the app. Downloads are not open yet. <a href="https://qiscp.com/#new">What was built</a>.</p>
-    <div class="acts"><a class="btn w" href="https://qiscp.com/pricing">See QISCP plans<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
-    <p class="note">Early access and every question go to <span>team@qiscp.com</span>.</p>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/pilot/">Founding pilot ($499 + $199/mo)<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
+    <p class="note">Apply directly at <a href="https://qiscp.com/pilot/#apply">qiscp.com/pilot</a>.</p>
   </div></section>
 </main>
 
 <footer class="g" id="company"><div class="wrap">
   <img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
   <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> · <a href="https://qiscp.com/privacy">Privacy</a></span>
-  <span>Connect your organization: <a href="mailto:team@qiscp.com?subject=Connect%20my%20organization">email us</a>, <span>team@qiscp.com</span></span>
+  <span>Connect your organization: <a href="https://qiscp.com/pilot/#apply">apply for pilot</a> · Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></span>
 </div></footer>
 
 <script type="module">
@@ -520,7 +526,7 @@ else {
 // The four parts of QISC (the tabs).
 const T = {
   c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules."],
-  q: ["A new frontier of computational possibilities.", "Quantum hardware runs automatically when a problem needs it, within a monthly quantum allowance; otherwise QISC uses the classical answer."],
+  q: ["A new frontier of computational possibilities.", "Quantum optimization is currently offline simulation / Phase A only; classical solvers run all live work."],
   a: ["Intelligent workforces that can act, collaborate and adapt.", "Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve."],
   x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
 };

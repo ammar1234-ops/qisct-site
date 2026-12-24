@@ -328,6 +328,26 @@ figcaption{padding-top:12px;line-height:1.55}
 footer{border-top:1px solid var(--line);color:var(--mute);padding-block:32px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 footer a{color:var(--silver)}
+
+/* Expanded vision: own everything, persistent brain, governed army, domain map */
+.vision{background:radial-gradient(820px 480px at 12% 0%,rgba(230,51,79,.14),transparent 60%),var(--bg)}
+.vision .lede{max-width:76ch}
+.pillars,.govern,.domains{display:grid;gap:16px;margin-top:32px;text-align:left}
+.pillars,.domains{grid-template-columns:repeat(3,minmax(0,1fr))}
+.govern{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pillars article,.govern article,.domains article{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}
+.pillars .no,.domains .tag{font-family:"Chakra Petch",Archivo,sans-serif;color:var(--red-2);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.pillars h3,.govern h3,.domains h3{margin:10px 0 8px}
+.pillars p,.govern p,.domains p{color:var(--mute);line-height:1.55}
+.govern .role{color:var(--ok);font:700 12px "Chakra Petch",Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.govern article:nth-child(3) .role{color:var(--red-2)}
+.domains ul{margin:14px 0;padding-left:18px;color:var(--silver);line-height:1.65}
+.domains .guard{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.vision .acts{margin-top:30px}
+.ownline{font-family:"Chakra Petch",Archivo,sans-serif;font-size:clamp(22px,3vw,34px);line-height:1.2;color:var(--paper);max-width:28ch;margin-top:34px}
+@media(max-width:900px){.pillars,.domains{grid-template-columns:1fr}.govern{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.govern{grid-template-columns:1fr}}
+
 @media(max-width:900px){.triad,.products,.explain{grid-template-columns:1fr}.defs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .top .wrap{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
@@ -384,6 +404,97 @@ footer a{color:var(--silver)}
       <div><b>Checked</b><span>Tested against your rules before release. If it breaks a rule, it does not ship as a verified answer.</span></div>
     </div>
     <p class="sign">Intelligence without boundaries. Control without surrendering the seat.</p>
+  </div></section>
+
+
+  <section class="g sec vision" id="own-everything"><div class="wrap">
+    <p class="kick">Own everything · Stop renting the cloud</p>
+    <h2>Local data. Your brain. Your army. Your seat.</h2>
+    <p class="lede">Stop paying rent on intelligence that forgets you every session. QISCT is building a local data center for the owner: your data, memory, rules, and agent workforce live inside your boundary, controlled from one seat. The goal is simple — spend less on scattered cloud tools and repetitive seat work, and keep the intelligence you build.</p>
+    <p class="techline">For developers, engineers, and professors: owner-held memory files/graph, seat-scoped permissions, solver orchestration, deterministic verification, simulation, and an audit trail. External services become tools the seat can call — not the place your company brain lives.</p>
+
+    <div class="pillars">
+      <article><p class="no">01 · Own the data</p><h3>Stop renting the cloud</h3><p>Your files, history, decisions, and operating memory stay local and owner-controlled. Use cloud models or APIs when they help, but do not hand them the whole company brain by default.</p></article>
+      <article><p class="no">02 · One persistent brain</p><h3>The same brain stays</h3><p>No starting over with a blank agent every morning. The brain keeps continuous memory across sessions — what was tried, what failed, what you approved, and why — backed up under your control. Continuity is the promise: your agent does not reset just because a chat ended.</p></article>
+      <article><p class="no">03 · Replace work, elevate people</p><h3>Seats, not headcount theater</h3><p>Replace repetitive seat work with agents where the checks prove it, or onboard your people into QISCP employee seats with an agent workforce under them. Either way, humans keep judgment, relationships, and approval. Savings are measured in the pilot, never promised in advance.</p></article>
+    </div>
+
+    <div class="defs" aria-label="Plain-English definitions: brain, seat, checker, critic">
+      <div><b>Brain</b><span>The persistent memory and reasoning core for one owner or company: facts, files, rules, lessons, and open goals that carry across sessions.</span></div>
+      <div><b>Seat</b><span>A controlled chair in the system. The owner seat sets goals and approves release; employee seats get scoped access to the army and data their role allows.</span></div>
+      <div><b>Checker</b><span>A separate agent or program that tests work against explicit rules: numbers, deadlines, format, policy, evidence. Pass or fail, with reasons.</span></div>
+      <div><b>Critic</b><span>An adversarial teammate whose job is to say “this is wrong” — attack assumptions, find missing evidence, and force a better option before the seat sees it.</span></div>
+    </div>
+
+    <h2 style="margin-top:72px">An army that can tell itself it is wrong.</h2>
+    <p class="lede">Most agent teams fail politely: agents on the same team agree with each other and hand you the mess. QISC is designed the other way — builder, checker, and critic are separate roles with opposing incentives, self-governing inside your rules. They should come back with solutions, options, and evidence — not problems for you to babysit. Human interaction gets much smaller: set the goal, approve the consequential move, handle the exception.</p>
+    <div class="govern" aria-label="How the agent army governs itself">
+      <article><p class="role">Builder</p><h3>Does the work</h3><p>Drafts, codes, calculates, designs, researches, schedules, or simulates toward the objective from the seat.</p></article>
+      <article><p class="role">Checker</p><h3>Tests the rules</h3><p>Verifies numbers, constraints, sources, format, and policy. If a rule breaks, the work is rejected in the open — not quietly shipped.</p></article>
+      <article><p class="role">Critic</p><h3>Attacks the answer</h3><p>Challenges assumptions, looks for the failure case, and can tell a teammate on its exact team: “You are wrong. Prove it or redo it.”</p></article>
+      <article><p class="role">Seat</p><h3>Decides</h3><p>The human in the seat sees the surviving option, the rejected options, and the evidence. Approve, edit, or send it back. Nothing consequential releases itself.</p></article>
+    </div>
+
+    <p class="ownline">Recursive self-improvement, with a leash.</p>
+    <p class="lede">The brain only gets smarter through a propose → test → approve loop: it proposes a better prompt, workflow, rule, or tool; the checker tests it against saved cases; the critic attacks it; the seat approves what becomes permanent. Lessons are written to owner-held memory with an audit trail and rollback. That is continuous improvement — not uncontrolled self-modification, and not an agent quietly rewriting its own rules.</p>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/quote/">Own your brain</a><a class="btn" href="https://qiscp.com/">Enter QISCP</a></div>
+    <p class="techline">Start where proof is cheap: a free 15-minute replay on one real workflow. Pricing is private and quoted after a short scoping meeting.</p>
+  </div></section>
+
+  <section class="g sec vision" id="domains" style="border-top:1px solid var(--line)"><div class="wrap">
+    <p class="kick">One brain · Every department</p>
+    <h2>What can one seat command?</h2>
+    <p class="lede">The same persistent brain and governed army can be pointed at the work that fills a company, a lab, or a research desk. Below is the map we are building toward — each domain starts as a checked workflow in a pilot, not a magic replacement claim.</p>
+
+    <div class="domains">
+      <article>
+        <p class="tag">Company operations</p>
+        <h3>Run the business from one seat</h3>
+        <p>Agents prepare the recurring work; employee seats supervise exceptions instead of copying data all day.</p>
+        <ul>
+          <li><b>Accounting support:</b> categorize, reconcile drafts, flag missing receipts, prepare reports for review</li>
+          <li><b>Managers &amp; operations:</b> daily briefs, task routing, deadline watch, escalation summaries</li>
+          <li><b>Reporting:</b> dashboards and written updates built from the same local data</li>
+          <li><b>Marketing &amp; graphic design:</b> campaigns, copy, layouts, variants — checked against brand rules</li>
+          <li><b>Outreach:</b> researched lists, drafts, follow-up queues for human approval before sending</li>
+          <li><b>Shipping &amp; fulfillment:</b> order checks, packing/route plans, delay alerts, customer-update drafts</li>
+        </ul>
+        <p class="guard">Guardrail: money movement, tax filing, hiring/firing, and customer commitments stay human-approved. Replace repetitive work first; onboard people as employee seats where judgment matters.</p>
+      </article>
+
+      <article>
+        <p class="tag">Building &amp; knowledge</p>
+        <h3>Research, build, test, review</h3>
+        <p>A brain that remembers the codebase, the literature, the failed experiments, and the reason each decision was made.</p>
+        <ul>
+          <li><b>Research:</b> literature maps, source comparison, experiment plans, evidence tables</li>
+          <li><b>Engineering:</b> design drafts, code, documentation, migration and refactor plans</li>
+          <li><b>Testing &amp; reviewing:</b> test generation, failure reproduction, adversarial code/design review</li>
+          <li><b>Science, math &amp; physics:</b> derivations checked step by step, numerical experiments, model comparison</li>
+          <li><b>Medicine support:</b> literature, data cleaning, simulation, and documentation support for qualified teams</li>
+        </ul>
+        <p class="guard">Guardrail: medicine means research/data/simulation support only. Diagnosis, treatment, and clinical judgment belong to licensed humans. Scientific claims still need reproduction and evidence.</p>
+      </article>
+
+      <article>
+        <p class="tag">Simulation &amp; markets</p>
+        <h3>Simulate before you commit</h3>
+        <p>Use computing to explore many futures cheaply, then let checkers and critics kill the fragile ones before real money or real operations move.</p>
+        <ul>
+          <li><b>Quantum simulations:</b> Phase A simulation and research today; classical solvers carry live work</li>
+          <li><b>Market simulations:</b> scenarios, stress tests, and sensitivity analysis over owner-held data</li>
+          <li><b>Market data:</b> ingestion, cleaning, anomaly flags, and briefings with sources attached</li>
+          <li><b>Trading research:</b> hypotheses turned into rules that can be tested, not vibes</li>
+          <li><b>Quant algorithm backtesting:</b> historical tests, risk checks, drawdown and failure analysis</li>
+        </ul>
+        <p class="guard">Guardrail: research, backtesting, and risk checks only. No guaranteed returns, no promised alpha, and no claim of autonomous live-capital trading. A backtest is evidence to interrogate, not a promise.</p>
+      </article>
+    </div>
+
+    <p class="ownline">Less human interaction. More human control.</p>
+    <p class="lede">That is the trade QISCT is building for: the army handles volume, memory, checking, and first drafts; people keep ownership, judgment, taste, and final approval. One local brain. One governed army. One seat.</p>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/quote/">Request a quote — pick your meeting time</a><a class="btn" href="https://qiscp.com/">Command the autonomous army</a></div>
+    <p class="techline">Free 15-minute replay first. Pricing is private and quoted after a short scoping meeting. Stop renting the cloud — build your local data center.</p>
   </div></section>
 
   <section class="g" id="problem"><div class="wrap story" id="storyC">
@@ -656,8 +767,8 @@ footer a{color:var(--silver)}
 
   <section class="g sec close" id="qiscp"><div class="wrap">
     <img src="/brand/qiscp-white.svg" alt="QISCP" width="240" height="72">
-    <h2>Claim your seat.</h2>
-    <p class="lede">Build your local HQ: an autonomous army, checked answers, and one seat that controls everything. QISCT builds the technology. QISCP puts it in your hands through the founding pilot.</p>
+    <h2>Claim your seat. Own your brain.</h2>
+    <p class="lede">Stop renting the cloud. Build your local data center: one persistent brain, an autonomous army that checks itself, and one seat that controls everything. QISCT builds the technology. QISCP puts it in your hands through the founding pilot.</p>
     <p class="techline">Start with a free 15-minute replay on one real workflow. Pricing is private and quoted after a short scoping meeting — pick a meeting time and tell us when you want it done.</p>
     <figure class="flowclip"><video class="autoplay" muted playsinline loop preload="none" poster="/media/how/flow-poster.jpg" aria-label="An objective drops into the QISCP workforce, QISC routes the work to computing, and a checked answer comes back">
       <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4"></video>

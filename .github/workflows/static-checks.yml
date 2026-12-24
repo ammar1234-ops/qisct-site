@@ -1,0 +1,20 @@
+name: Static checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No public pricing
+        run: |
+          if grep -RIn --exclude-dir=.git -E '\$(499|199|750)' .; then
+            echo 'Public pricing found'; exit 1
+          fi
+      - name: Required files
+        run: test -f index.html && test -f robots.txt && test -f sitemap.xml

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCT · Intelligence. Beyond limits.</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="QISCT is uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.">
+<meta name="description" content="QISCT is building QISC: your own local data center, an autonomous army of software workers, and one seat that controls everything. Classical solvers today, quantum research in simulation, every supported answer checked.">
+<link rel="canonical" href="https://qisct.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QISCT">
 <meta property="og:url" content="https://qisct.com/">
 <meta property="og:title" content="QISCT · Intelligence. Beyond limits.">
-<meta property="og:description" content="QISCT is uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.">
+<meta property="og:description" content="Your own local data center. An autonomous army of software workers. One seat that controls everything. QISCT builds the QISC engine; QISCP puts it in your hands.">
 <meta property="og:image" content="https://qisct.com/media/hero-poster.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -20,7 +21,7 @@
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
 <link rel="stylesheet" href="/brand/houston.css?v=20261212d">
 <style>
@@ -234,13 +235,115 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
   header.top{flex-wrap:wrap;gap:10px}
   @media (max-width:760px){header.top nav{display:flex!important;flex-wrap:wrap;gap:10px 14px;width:100%;font-size:13.5px}}
 </style>
+
+<style>
+/* Unified QISCT/QISCP design system (Dec 24 redesign).
+   Existing animation DOM, canvas, video, and scripts are preserved; this layer
+   restyles wrappers/tokens/spacing and adds plain-English explainers. */
+:root{
+  --bg:#07090D; --panel:#0E1117; --panel-2:#11151D; --paper:#F5F5F2;
+  --ink:#F5F5F2; --silver:#C9CDD4; --mute:#AEB4C0; --line:#262B35; --line-2:#3A414F;
+  --red:#E6334F; --red-2:#FF526D; --ok:#35D49A; color-scheme:dark;
+}
+html{scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{background:var(--bg)}
+::selection{background:var(--red);color:#fff}
+.g{padding-left:max(20px,5vw,env(safe-area-inset-left,0px));padding-right:max(20px,5vw,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px}
+.sec{padding-block:clamp(72px,10vw,128px)}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;color:var(--paper)}
+h2{font-size:clamp(36px,5vw,64px);line-height:1.02}
+.lede{color:var(--silver);max-width:68ch}
+.kick,.pv-label{color:var(--red-2);letter-spacing:.14em;text-transform:uppercase}
+.pv-label{border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:7px 12px}
+.pv-note,.note,figcaption{color:var(--mute)}
+a{text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:6px}
+/* Nav */
+.top{background:rgba(7,9,13,.9);border-bottom:1px solid var(--line)}
+.top .wrap{gap:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Chakra Petch",Archivo,sans-serif;font-weight:700;letter-spacing:.16em;color:var(--paper);text-decoration:none}
+.brand img{width:34px;height:34px}
+.brand span{color:var(--red-2)}
+.top nav a{color:var(--mute)} .top nav a:hover{color:var(--paper)}
+/* Buttons: pill, one red primary per section */
+.btn{border:1px solid var(--line-2);border-radius:999px;color:var(--paper);background:transparent;min-height:48px;padding:0 22px;font-weight:700}
+.btn:hover{background:var(--panel-2);color:var(--paper);border-color:var(--silver)}
+.btn.w{background:var(--red);border-color:var(--red);color:#fff}
+.btn.w:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.acts{gap:12px}.acts .btn{flex:0 1 auto;justify-content:center}
+/* Hero: white-studio render stays as a deliberate paper visual on ink */
+.open{background:radial-gradient(900px 560px at 88% 8%,rgba(230,51,79,.18),transparent 62%),var(--bg)}
+.open::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(7,9,13,.88) 38%,rgba(7,9,13,.08) 72%)}
+.open h1{max-width:10ch}
+.plainline{font-size:clamp(20px,2.6vw,28px);line-height:1.35;color:var(--paper);max-width:34ch;margin-top:20px;font-weight:600}
+.techline{color:var(--mute);font-size:15px;line-height:1.6;max-width:62ch;margin-top:14px}
+.cue{color:var(--mute)} .cue i{background:linear-gradient(var(--red),transparent)}
+/* Triad / definitions / products / explainers */
+.triad,.defs,.products,.explain{display:grid;gap:16px;margin-top:32px;text-align:left}
+.triad{grid-template-columns:repeat(3,minmax(0,1fr))}
+.defs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+.explain{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.triad article,.defs div,.products article,.explain div{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}
+.triad .no{font-family:"Chakra Petch",Archivo,sans-serif;color:var(--red-2);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.triad h3,.products h3{margin:10px 0 8px}
+.triad p,.defs span,.products p,.explain span{color:var(--mute);line-height:1.55;display:block}
+.defs b,.explain b{display:block;color:var(--paper);margin-bottom:6px}
+.explain b{font-family:"Chakra Petch",Archivo,sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+.explain div:nth-child(2) b{color:var(--silver)}
+.explain .not{border-left:3px solid var(--red)} .explain .not b{color:var(--red-2)}
+.explain.compact{max-width:880px}
+.products article.primary{border-color:rgba(230,51,79,.65)}
+.products .tag{color:var(--red-2);font:700 12px "Chakra Petch",Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.products a{color:var(--paper);font-weight:700}
+.mission{text-align:left}.mission h2{margin-inline:0}.mission .lede{margin-inline:0}
+.sign{color:var(--silver)}
+/* Animation frames: keep scenes, give them consistent panels.
+   White-studio renders sit on paper on purpose, inside ink cards. */
+figure{margin-inline:0}
+.tt,.hx,.race,.tk,.wk-stage,.flowclip{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.tt,.race,.tk{padding:16px}
+.frame,.ref,#morph{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+canvas,video{max-width:100%}
+.flowclip{padding:12px}.flowclip video{border-radius:12px;width:100%}
+figcaption{padding-top:12px;line-height:1.55}
+.trio>div,.items>div,.beats li,.wcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--silver)}
+.trio b,.items b,.beats b,.wcard h3{color:var(--paper)}
+.wcard[aria-pressed="true"]{border-color:var(--red)}
+.tab{background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--silver)}
+.tab[aria-selected="true"]{background:var(--paper);border-color:var(--paper);color:#07090D}
+.tab[data-k="x"] i{background:var(--red)}
+.race-map{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.race-out .ok,.ok{color:var(--ok)} .race-out .no{color:var(--red-2)}
+.hx-badge{color:var(--ok)!important;border:1px solid rgba(53,212,154,.5);border-radius:999px;padding:6px 12px;display:inline-block}
+.hx-caps li,.tk-caps li,.wk-list li{color:var(--mute)} .hx-caps li.on,.tk-caps li.on{color:var(--paper)}
+.ladder{border-top:1px solid var(--line)}
+.rungs li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rungs b{color:var(--paper)} .rungs span{color:var(--mute)}
+.day{background:var(--panel);border:1px solid var(--line);color:var(--silver);border-radius:999px}
+.day[aria-selected="true"]{background:var(--paper);color:#07090D;border-color:var(--paper)}
+.close{background:radial-gradient(900px 520px at 85% -10%,rgba(230,51,79,.2),transparent 60%),var(--bg);color:var(--ink);--ink:#F5F5F2;--bg:#07090D;--silver:#C9CDD4;--mute:#AEB4C0}
+footer{border-top:1px solid var(--line);color:var(--mute);padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer a{color:var(--silver)}
+@media(max-width:900px){.triad,.products,.explain{grid-template-columns:1fr}.defs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .top .wrap{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+  .open::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,9,13,.9) 48%,rgba(7,9,13,.18) 100%)}
+  .acts .btn{flex:1 1 100%}
+}
+@media(max-width:560px){.defs{grid-template-columns:1fr}.sec{padding-block:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header class="top g"><div class="wrap">
-  <a class="mark" href="#top" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
-  <nav aria-label="Sections"><a href="#qisc">QISC</a><a href="#week">Never stops</a><a href="#worlds">Worlds</a><a href="/research">What we work on</a><a href="https://qiscp.com/quote/">Products</a></nav>
-  <a class="btn w" href="https://qiscp.com">Enter QISCP<i class="arr" aria-hidden="true"></i></a>
+  <a class="brand" href="#top" aria-label="QISCT home"><img src="/brand/mark-white.svg" alt="" width="34" height="34">QISC<span>T</span></a>
+  <nav aria-label="Sections"><a href="#problem">Engine</a><a href="#thinks">How it thinks</a><a href="#worlds">Products</a><a href="/research">Research</a><a href="https://qiscp.com/quote/">Request a quote</a></nav>
+  <a class="btn w" href="https://qiscp.com/">Enter QISCP</a>
 </div></header>
 
 <main id="top">
@@ -253,16 +356,34 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
     <div class="wrap">
       <p class="kick">QISCT · Technology · Research · Company</p>
       <h1>Intelligence. Beyond limits.</h1>
-      <p class="lede">Uniting classical computing, quantum technology and autonomous workforces to make advanced intelligence accessible to everyone.</p>
-      <div class="acts"><a class="btn w" href="#mission">Discover the future<i class="arr" aria-hidden="true"></i></a><a class="btn" href="#qisc">Meet QISC</a></div>
-      <p class="cue"><i></i>Scroll to explore</p>
+      <p class="plainline">Your own local data center. An autonomous army of software workers. One seat that controls everything.</p>
+      <p class="lede">Different kinds of computing work on one goal you set — and the answer gets checked before you trust it.</p>
+      <p class="techline">QISCT is building QISC: classical solvers doing live work today, quantum methods in Phase A simulation and research, and agent orchestration with verification against your rules. QISCP is where you claim the seat.</p>
+      <div class="acts"><a class="btn w" href="https://qiscp.com/">Enter QISCP</a><a class="btn" href="#problem">Meet QISC</a></div>
+      <aside class="explain compact" aria-label="How to read this animation: QISCT mark animation">
+      <div><b>What this shows</b><span>The QISCT mark forming: a lattice of connected points with one red point. It is the visual idea of many parts answering to one core.</span></div>
+      <div><b>What to watch for</b><span>The red point. On this site red means the objective, the decision, or the human approval point — not decoration.</span></div>
+      <div class="not"><b>What it does not prove</b><span>This is a rendered brand animation, not hardware, not a live system, and not a measurement.</span></div>
+    </aside>
+      <p class="cue"><i></i>Scroll — every animation below is explained in plain English</p>
     </div>
   </section>
 
   <section class="g sec mission" id="mission"><div class="wrap">
-    <h2>The world's most powerful computing technologies. Now within everyone's reach.</h2>
-    <p class="lede">We are unifying classical computing, quantum technology and autonomous intelligence into one computational infrastructure, designed to continuously solve, optimize and advance the way the world works.</p>
-    <p class="sign">Intelligence without boundaries.</p>
+    <h2>Advanced intelligence should live with you.</h2>
+    <p class="lede">Not only in giant cloud platforms and research labs. QISCT is building the technology behind a local HQ you control: powerful computing, a coordinated workforce, and one command seat.</p>
+    <div class="triad">
+      <article><p class="no">01 · Local data center</p><h3>Intelligence that lives with you</h3><p>“Local data center” means advanced intelligence designed to run in your boundary — your computer, your workspace, your rules — instead of only renting answers from a distant platform. It is a direction we are building toward, not a physical data-center product shipping today.</p></article>
+      <article><p class="no">02 · Autonomous army</p><h3>Many workers, one goal</h3><p>An “autonomous army” is many software workers with roles — planner, researcher, solver, scheduler, writer — coordinated toward one objective. They prepare and check work; anything that spends, sends, or commits waits for human approval.</p></article>
+      <article><p class="no">03 · One seat</p><h3>One seat controls everything</h3><p>One command chair to set the objective, watch the work, see the checks, and approve what matters. Technical version: seat permissions, audit trail, and release approval in QISCP.</p></article>
+    </div>
+    <div class="defs" aria-label="Plain-English definitions">
+      <div><b>Classical solver</b><span>A proven program that finds the best option under rules — routes, schedules, plans. This does live work today.</span></div>
+      <div><b>Quantum layer</b><span>A research method being tested in simulation today. Not live magic, and not a claim of quantum advantage.</span></div>
+      <div><b>Agent</b><span>A software worker with a role and limits. Useful because it can act; supervised because it can be wrong.</span></div>
+      <div><b>Checked</b><span>Tested against your rules before release. If it breaks a rule, it does not ship as a verified answer.</span></div>
+    </div>
+    <p class="sign">Intelligence without boundaries. Control without surrendering the seat.</p>
   </div></section>
 
   <section class="g" id="problem"><div class="wrap story" id="storyC">
@@ -277,19 +398,24 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
       </figure>
     </div>
     <div>
+      <aside class="explain " aria-label="How to read this animation: three technologies merging into QISC">
+      <div><b>What this shows</b><span>Three separate tools — quantum research, classical computing, and agents — each stalls on its own. Then pathways connect them into one QISC core.</span></div>
+      <div><b>What to watch for</b><span>The moment they stop working alone and merge. The check ring is the point: an answer is not “done” until it passes the rules.</span></div>
+      <div class="not"><b>What it does not prove</b><span>This 3D scene is an illustration of the design. It is not a live run, not quantum hardware, and not proof of performance.</span></div>
+    </aside>
       <div class="beat">
         <h2>The world's most powerful technology remains out of reach.</h2>
         <p class="lede">The tools that run the biggest companies and research labs are hard to get, hard to connect and hard to run. Each one needs its own experts, so most people never use any of them.</p>
         <div class="trio">
-          <div><b>Computational power</b><span>Solves enormous problems, if you can write the maths.</span></div>
-          <div><b>Quantum technology</b><span>A new frontier, still hard to reach and easy to oversell.</span></div>
-          <div><b>Autonomous intelligence</b><span>AI that can act, but rarely checks its own work.</span></div>
+          <div><b>Classical solvers</b><span>Proven programs that find the best option under rules — powerful, but usually locked behind experts.</span></div>
+          <div><b>Quantum research</b><span>A new frontier being tested in simulation today — hard to reach and easy to oversell, so we label it honestly.</span></div>
+          <div><b>Agents</b><span>Software workers that can act — but acting is not enough if nobody checks the work.</span></div>
         </div>
       </div>
       <div class="beat"><h2 class="whatif">What if they worked together?</h2></div>
       <div class="beat" id="qisc">
         <h2>Three technologies. One intelligence.</h2>
-        <p class="lede">QISC is our engine: different forms of computing working together toward one goal you set.</p>
+        <p class="lede">QISC is the engine under the seat: classical solvers, quantum research, and an agent workforce working toward one goal you set, with every supported answer checked.</p><p class="techline">For developers, engineers, and professors: orchestration across classical optimization, Phase A quantum simulation, agent roles, and a verification step against explicit rules.</p>
         <div class="tabs" role="tablist" aria-label="The parts of QISC">
           <button class="tab" role="tab" data-k="c" aria-selected="true" aria-controls="tp">Classical computing<i></i></button>
           <button class="tab" role="tab" data-k="q" aria-selected="false" aria-controls="tp">Quantum computing<i></i></button>
@@ -334,6 +460,11 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         </div>
       </figure>
     </div>
+<aside class="explain " aria-label="How to read this animation: Houston delivery run">
+      <div><b>What this shows</b><span>A measured routing test on real Houston roads: 1,000 simulated delivery stops, 12 vans, one day. Grey is our simple dispatcher baseline at 1,148 miles; the QISC plan drove 851 miles — 25.9% fewer in this run — then replanned after a simulated noon road closure.</span></div>
+      <div><b>What to watch for</b><span>The baseline-versus-QISC mileage gap, the closure replan, and the separate checker badge. The checker is a second program that re-walked every route to confirm the figures.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Real roads, simulated orders and closure, free-flow speeds, post-hoc second run. It does not prove every customer saves 25.9%, and quantum was not run — routes came from OR-Tools, an open-source classical solver run by QISC.</span></div>
+    </aside>
     <div class="hx-about">
       <h3>About this test</h3>
       <ul>
@@ -350,7 +481,7 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
   <section class="g sec" id="methods"><div class="wrap">
     <p class="pv-labels"><span class="pv-label">Illustration</span><span class="pv-label">How QISC is designed. Being built now.</span></p>
     <h2 style="max-width: 16ch">One problem, many methods.</h2>
-    <p class="lede">QISC is designed to hand the same problem to several methods at once. Every supported answer is checked against your rules, and the best checked answer wins, whichever method found it. Quantum methods are designed to race on the same terms as classical ones.</p>
+    <p class="lede">Plain version: give one problem to several methods, check every answer against the rules, and keep the best answer that passes. Technical version: classical, quantum-inspired, and simulated-quantum methods are designed to compete under the same verification rules.</p>
     <figure class="race" id="race" role="img" aria-label="Illustration: sample figures, not measurements. One sample delivery problem, a van with eight stops, is raced by four methods. Heuristic: 40.2 km, checked, meets every rule. Classical solver: 38.6 km, checked, meets every rule. Quantum-inspired method: fails the check because it misses a delivery window. Simulated quantum method: checked, meets every rule. The best checked answer, the classical solver's 38.6 km, wins and its route is drawn on the map.">
       <div class="race-map">
         <svg viewBox="0 0 320 220" aria-hidden="true">
@@ -370,13 +501,18 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         <li style="--t: 3.4s"><div><b>Simulated quantum method</b><small>A quantum algorithm, run in simulation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="ok">Checked: meets every rule</span></p></li>
       </ol>
     </figure>
+<aside class="explain " aria-label="How to read this animation: route race">
+      <div><b>What this shows</b><span>One sample van, eight stops, two time windows. Four methods try the same route problem: a fast heuristic, a classical solver, a quantum-inspired method, and a simulated quantum method.</span></div>
+      <div><b>What to watch for</b><span>Who passes the check. A shorter route that misses a delivery window loses — “checked” beats “clever.” In this sample the classical solver wins.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Sample problem with invented figures. It is not a measurement, not live quantum hardware, and not proof a quantum method wins on real problems.</span></div>
+    </aside>
     <p class="pv-note">Illustration with a sample problem and invented figures, to show the process. It is not a measurement, and on another problem a different method can win.</p>
   </div></section>
 
   <section class="g sec" id="thinks" style="border-top: 1px solid var(--line)"><div class="wrap">
     <p class="pv-label">Illustration of how QISC works</p>
     <h2 style="max-width: 14ch">How QISC thinks.</h2>
-    <p class="lede">You ask once. The QISC brain plans the work and splits it across agents using classical solvers today (quantum optimization is offline simulation / Phase A only). Every supported answer is checked before you see it.</p>
+    <p class="lede">You sit in one seat and ask once. QISC plans the work, splits it across software workers, uses classical solvers today, and checks every supported answer before it reaches you.</p><p class="techline">Technical version: agent orchestration by role, classical optimization for live work, quantum optimization only as offline Phase A simulation/research, then verification against rules.</p>
     <div class="tk-scroll">
       <figure class="tk" id="think" data-run="/brand/thinks/sample-run.json">
         <div class="tk-stick">
@@ -396,6 +532,11 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         </div>
       </figure>
     </div>
+<aside class="explain " aria-label="How to read this animation: how QISC thinks">
+      <div><b>What this shows</b><span>Your request enters at the top. The QISC core plans, assigns roles — planner, researcher, data, solver, scheduler, writer — sends work down to computing layers, then checks results before returning an answer to your seat.</span></div>
+      <div><b>What to watch for</b><span>The return path. Work does not go straight from agents to you; it passes the check ring first. That is the difference between an army and a crowd.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Sample run made up to show the process. Not a real customer run, not a measurement, and the quantum layer shown is simulation/research today.</span></div>
+    </aside>
     <p class="pv-note">Illustration of how QISC works, played from a sample run made up to show the process; it is not a real run or a measurement. Agents shown by role: planner, researcher, data, solver, scheduler and writer, each lead with its helpers. Quantum optimization is currently offline simulation / Phase A only.</p>
   </div></section>
 
@@ -425,17 +566,32 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
       </div>
       <ol class="wk-list" aria-label="The week, day by day"></ol>
     </div>
-    <div class="acts"><a class="btn w" href="https://qiscp.com">Experience continuous intelligence at QISCP<i class="arr" aria-hidden="true"></i></a></div>
+    <aside class="explain " aria-label="How to read this animation: sample business week">
+      <div><b>What this shows</b><span>A sample bakery with three vans moves through a week. Orders, hours, and deadlines change; QISC proposes a new plan and re-checks it instead of leaving yesterday’s plan to rot.</span></div>
+      <div><b>What to watch for</b><span>Before versus after each day. The value is not one clever answer — it is keeping the objective alive as conditions change, from one seat.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Illustration with a sample business and a proposed capability. It is not a live customer deployment or a guarantee of savings.</span></div>
+    </aside>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/">Command the workforce</a><a class="btn" href="#worlds">See the products</a></div>
   </div></section>
 
   <section class="g sec" id="worlds"><div class="wrap">
     <h2 style="max-width: 18ch">One intelligence. Different worlds.</h2>
-    <p class="lede">Two companies of our own are where we test QISC on real problems first.</p>
+    <p class="lede">QISCP is where you claim the seat today. LetsNavi and NAVAURIC are separate deployments where the same foundation meets real-world problems.</p>
+    <div class="products">
+      <article class="primary"><p class="tag">Claim your seat</p><h3>QISCP</h3><p>Your local HQ: set an objective, command the workforce, check answers, approve release. Start with a free 15-minute replay; pricing is private and quoted after a short scoping meeting.</p><p style="margin-top:14px"><a href="https://qiscp.com/">Enter QISCP →</a> · <a href="https://qiscp.com/quote/">Request a quote</a></p></article>
+      <article><p class="tag">Physical world</p><h3>LetsNavi</h3><p>Intelligence for places, transport, time, and taste — turning a city into a day that works.</p></article>
+      <article><p class="tag">Financial markets</p><h3>NAVAURIC</h3><p>Quantitative analysis and optimization for complex financial decisions, tested on paper first.</p></article>
+    </div>
     <div class="worlds">
       <button class="wcard" id="wN" aria-pressed="true" type="button"><h3>LetsNavi</h3><em>Intelligence for the physical world.</em><span>Turns places, transport, time and what you like into a day that works.</span></button>
       <div id="morph" role="img" aria-label="Sixteen blocks: a city with a red route between two red points, then the same blocks rearranged into a market chart with a red trend line"><canvas width="1200" height="1200" aria-hidden="true"></canvas></div>
       <button class="wcard" id="wF" aria-pressed="false" type="button"><h3>NAVAURIC</h3><em>Intelligence for financial markets.</em><span>Applies quantitative analysis, mathematical models and optimisation to complex financial decisions, tested on paper first.</span></button>
     </div>
+    <aside class="explain " aria-label="How to read this animation: LetsNavi and NAVAURIC morph">
+      <div><b>What this shows</b><span>The same sixteen blocks rearrange from a city with a red route into a market chart with a red trend line. Same foundation, different world: physical movement on one side, financial signals on the other.</span></div>
+      <div><b>What to watch for</b><span>What stays constant while the blocks move — one core idea applied to different rules, data, and decisions.</span></div>
+      <div class="not"><b>What it does not prove</b><span>A rendered metaphor, not live LetsNavi or NAVAURIC data, not trading performance, and not proof the same model solves both domains equally.</span></div>
+    </aside>
     <p class="same">Different industries. Different problems. The same computational foundation.</p>
   </div></section>
 
@@ -446,9 +602,9 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
       <p class="lede">Scroll, and classical computing, quantum methods and a network of agents close in on the silver core QISC is being built to be: one place that picks the method and checks the answer.</p>
       <ol class="beats">
         <li><b>Classical computing</b><span>Proven solvers for routing, scheduling and planning.</span></li>
-        <li><b>Quantum computing</b><span>Quantum hardware, run automatically when a problem needs it; otherwise the classical answer is used.</span></li>
-        <li><b>Autonomous intelligence</b><span>Agents being built to plan and act, and to ask before anything that matters.</span></li>
-        <li><b>QISC</b><span>The core being built to bring them together and check every supported answer.</span></li>
+        <li><b>Quantum research</b><span>A research layer tested in Phase A simulation today. Classical solvers carry live work; no live quantum advantage is claimed.</span></li>
+        <li><b>Autonomous army</b><span>Software workers being built to plan and act by role — and to ask the seat before anything that matters.</span></li>
+        <li><b>QISC core</b><span>The core being built to bring them together, check every supported answer, and report back to one seat.</span></li>
       </ol>
     </div>
     <figure>
@@ -456,7 +612,11 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         <img src="/media/pitch/converge-poster.webp" alt="" width="1280" height="800" loading="lazy">
         <canvas width="1280" height="800" aria-hidden="true"></canvas>
       </div>
-      <figcaption>Illustration, rendered in Blender in a white studio. A picture of the design, not a photograph of hardware.</figcaption>
+      <figcaption>Illustration, rendered in Blender in a white studio. A picture of the design, not a photograph of hardware.</figcaption><aside class="explain " aria-label="How to read this animation: three kinds of computing, one core">
+      <div><b>What this shows</b><span>Classical cubes, quantum rings, and agent nodes drift in from three sides and settle around a silver core. That core is QISC: the coordinator that picks a method and checks the answer.</span></div>
+      <div><b>What to watch for</b><span>Nothing reaches the center unchecked. The red point is the objective/approval point — the seat stays in command.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Blender illustration of a design being built. Not a photograph, not shipping CORE hardware, and not a live quantum system.</span></div>
+    </aside>
     </figure>
   </div></section>
 
@@ -467,11 +627,15 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
         <div><b>QISCT-REF20</b><span>Our reference design for a superconducting quantum processor, modelled to learn what quantum hardware really asks of engineering.</span></div>
         <div><b>The computing behind QISCP</b><span>QISCT researches the methods QISCP is built on, and puts them in the product only once they work.</span></div>
       </div>
-      <div class="acts"><a class="btn w" href="/research">What we're working on<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com/quote/">See what QISCP does today</a></div>
+      <div class="acts"><a class="btn w" href="/research">What we're working on</a><a class="btn" href="https://qiscp.com/">See what QISCP does today</a></div>
     </div>
     <figure><div class="ref"><img class="ref-poster" src="/media/ref20-poster.jpg" alt="The QISCT-REF20 reference design: a chip with twenty qubit sites on a grid, joined to their neighbours" width="1200" height="900" loading="lazy">
       <video id="ref20" muted playsinline loop preload="none" poster="/media/ref20-poster.jpg" aria-hidden="true"><source src="/media/ref20.webm" type="video/webm"><source src="/media/ref20.mp4" type="video/mp4"></video></div>
-      <figcaption>QISCT-REF20, a reference design. Rendered in Blender.</figcaption></figure>
+      <figcaption>QISCT-REF20, a reference design. Rendered in Blender.</figcaption><aside class="explain " aria-label="How to read this animation: QISCT-REF20 reference design">
+      <div><b>What this shows</b><span>A modeled superconducting quantum processor layout: twenty qubit sites on a grid, joined to neighbors. It exists to learn what real quantum hardware demands from engineering.</span></div>
+      <div><b>What to watch for</b><span>The grid discipline — every site has neighbors, constraints, and failure modes. Research starts by respecting the hardware, not marketing around it.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Reference design and render only. Not a built processor, not available compute, and not evidence of quantum advantage.</span></div>
+    </aside></figure>
   </div>
   <div class="wrap">
     <div class="ladder" id="proof" role="img" aria-label="How a QISC result earns its place: six rungs, none marked achieved. 1 Run. 2 Reproduce known best. 3 Beat it. 4 Public library lists it. 5 Outsiders run it again. 6 Published here.">
@@ -492,21 +656,26 @@ footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6
 
   <section class="g sec close" id="qiscp"><div class="wrap">
     <img src="/brand/qiscp-white.svg" alt="QISCP" width="240" height="72">
-    <h2>The future of intelligence shouldn't belong to a select few.</h2>
-    <p class="lede">We're building the platform that puts it within everyone's reach. QISCT builds the future of intelligence. QISCP puts it in your hands.</p>
+    <h2>Claim your seat.</h2>
+    <p class="lede">Build your local HQ: an autonomous army, checked answers, and one seat that controls everything. QISCT builds the technology. QISCP puts it in your hands through the founding pilot.</p>
+    <p class="techline">Start with a free 15-minute replay on one real workflow. Pricing is private and quoted after a short scoping meeting — pick a meeting time and tell us when you want it done.</p>
     <figure class="flowclip"><video class="autoplay" muted playsinline loop preload="none" poster="/media/how/flow-poster.jpg" aria-label="An objective drops into the QISCP workforce, QISC routes the work to computing, and a checked answer comes back">
       <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4"></video>
-      <figcaption>One objective moving through QISCP's four layers. Rendered in Blender. <a href="https://qiscp.com/#flow">See it on qiscp.com</a>.</figcaption></figure>
+      <figcaption>One objective moving through QISCP's four layers. Rendered in Blender. <a href="https://qiscp.com/#flow">See it on qiscp.com</a>.</figcaption><aside class="explain " aria-label="How to read this animation: QISCP flow video">
+      <div><b>What this shows</b><span>One objective drops into QISCP, work is routed to the workforce and computing layers, and a checked answer returns to the owner seat for approval.</span></div>
+      <div><b>What to watch for</b><span>The loop back to the human. The system proposes and checks; the seat approves release. That approval gate is the product, not a footnote.</span></div>
+      <div class="not"><b>What it does not prove</b><span>Rendered illustration of the intended flow. It does not prove fully autonomous unsupervised operation or finished-platform status.</span></div>
+    </aside></figure>
     <p class="note">New in QISCP on 6 to 7 December: customer workspaces, one health view, approvals tied to each request, and multi-agent projects, built and available in the app. Downloads are not open yet. <a href="https://qiscp.com/#new">What was built</a>.</p>
-    <div class="acts"><a class="btn w" href="https://qiscp.com/pilot/">Founding pilot — request a quote<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
-    <p class="note">Apply directly at <a href="https://qiscp.com/pilot/#apply">qiscp.com/pilot</a>.</p>
+    <div class="acts"><a class="btn w" href="https://qiscp.com/">Enter QISCP</a><a class="btn" href="https://qiscp.com/quote/">Request a quote — pick your meeting time</a></div>
+    <p class="note">Founding pilot details: <a href="https://qiscp.com/pilot/">qiscp.com/pilot</a>. Sales meetings run through team@qiscp.com; Syed leads triage.</p>
   </div></section>
 </main>
 
 <footer class="g" id="company"><div class="wrap">
-  <img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
-  <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> · <a href="https://qiscp.com/privacy">Privacy</a></span>
-  <span>Connect your organization: <a href="https://qiscp.com/pilot/#apply">apply for pilot</a> · Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></span>
+  <a class="brand" href="#top" aria-label="QISCT home"><img src="/brand/mark-white.svg" alt="" width="34" height="34">QISC<span>T</span></a>
+  <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> · <a href="https://qiscp.com/privacy">Privacy</a> · <a href="/research">Research</a></span>
+  <span><a href="https://qiscp.com/">Enter QISCP</a> · <a href="https://qiscp.com/quote/">Request a quote</a> · <a href="mailto:team@qiscp.com">team@qiscp.com</a></span>
 </div></footer>
 
 <script type="module">
@@ -526,9 +695,9 @@ else {
 // The four parts of QISC (the tabs).
 const T = {
   c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules."],
-  q: ["A new frontier of computational possibilities.", "Quantum optimization is currently offline simulation / Phase A only; classical solvers run all live work."],
-  a: ["Intelligent workforces that can act, collaborate and adapt.", "Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve."],
-  x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
+  q: ["A research layer, tested honestly.", "Quantum optimization is currently offline simulation / Phase A only. It is not live quantum advantage; classical solvers run all live work."],
+  a: ["An autonomous army of software workers.", "Agents with roles plan and carry out work toward one objective. Anything that spends, sends, or commits waits for the person in the seat to approve."],
+  x: ["One core. One seat. Checked answers.", "QISC is designed to pick the right method for each problem, check the result against your rules, and keep working toward your objective — controlled from one seat in QISCP."],
 };
 const tabs = [...document.querySelectorAll(".tab")], tp = document.getElementById("tp");
 function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; document.dispatchEvent(new CustomEvent("qisc:tab", { detail: t.dataset.k })); }   // the 3D scene above follows the tab (/brand/three-tech.js)

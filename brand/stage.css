@@ -73,4 +73,4 @@ footer { position: relative; z-index: 3; background: #fff; color: var(--mute); p
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 @media (max-height: 740px) and (min-width: 701px) { #week .pin > .lede { display: none; } #week h2 { font-size: 30px; } }
-.solid { position: relative; z-index: 2; } .solid::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26vh; background: linear-gradient(#fff, #fff0); pointer-events: none; }
+.solid::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26vh; background: linear-gradient(#fff, #fff0); pointer-events: none; }

@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/stage.css?v=20261224a">
+<link rel="stylesheet" href="/brand/stage.css?v=20261225a">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<noscript><style>.step { position: static; opacity: 1; visibility: visible; transform: none; grid-area: auto; } .scene { height: auto !important; } .pin { position: static; height: auto; } .pbody { grid-template-rows: 1fr; } #stage { display: none; }</style></noscript>
+<noscript><style>.step { position: static; opacity: 1; visibility: visible; transform: none; grid-area: auto; } .scene { height: auto !important; } .pin { position: static; height: auto; } .pbody { grid-template-rows: 1fr; } #stage { display: none; } #town { height: auto !important; } .town .tale { position: static; width: auto; height: auto; clip-path: none; } .town .tale img { display: block; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#idea">Skip to content</a>
@@ -35,33 +35,26 @@
 
 <section class="scene hero" id="top" data-s="top"><div class="pin">
   <h1 class="up">Intelligence. Beyond limits.</h1>
-  <p class="lede up" style="--d:.12s">We unite classical computing, quantum research and teams of AI agents, so advanced intelligence is something anyone can use.</p>
-  <div class="acts up" style="--d:.24s"><a class="btn" href="#thinks">See how it works</a><a class="btn line" href="https://qiscp.com">Enter QISCP</a></div>
+  <p class="lede up" style="--d:.12s">We're building software that works out the best plan for real jobs, like today's deliveries. You approve it before anything happens.</p>
+  <div class="acts up" style="--d:.24s"><a class="btn" href="#idea">See how it works</a><a class="btn line" href="https://qiscp.com">Enter QISCP</a></div>
 </div></section>
 
-<section class="scene" id="idea" data-s="idea"><div class="pin" id="mission">
+<section class="scene town" id="town" data-s="town" aria-label="How it works, in one everyday job"><span id="idea"></span><span id="problem"></span><span id="qisc"></span><div class="pin">
+  <ol class="tale">
+    <li><img src="/media/town/job.webp" alt="A small bakery with a cake on its roof, a yellow van beside it, and houses with balloons." width="1300" height="925" loading="lazy"><p>Every cake, on time.</p><p>What's the best route?</p></li>
+    <li><img src="/media/town/many.webp" alt="The town from above. A blue line shows the van's route past all the party houses." width="1300" height="925" loading="lazy"><p>Ordinary computers try route after route, very fast.</p></li>
+    <li><img src="/media/town/maybe.webp" alt="The same town. Many faint violet routes lie over the roads together, and a few are brighter." width="1300" height="925" loading="lazy"><p>Quantum computers work with many possibilities together.</p><p>We are still researching this.</p></li>
+    <li><img src="/media/town/steps.webp" alt="Three small robots. One plans the route on a map, one carries a cake box to the van, one ticks off a list." width="1300" height="925" loading="lazy"><p>AI agents do the steps.</p></li>
+    <li><img src="/media/town/yes.webp" alt="The baker taps a green tick on a screen outside the bakery." width="1300" height="925" loading="lazy"><p>You say yes.</p></li>
+    <li><img src="/media/town/done.webp" alt="The van drives the finished route and the lights in the party houses come on." width="1300" height="925" loading="lazy"><p>One plan. Checked. Approved by you.</p></li>
+  </ol>
+  <p class="small real">Illustration, not a real run.</p>
+</div></section>
+
+<section class="scene" id="mission" data-s="idea"><div class="pin">
   <h2 class="lit">The world's most powerful computing technologies. Now within everyone's reach.</h2>
   <p class="lede">We are unifying classical computing, quantum technology and autonomous intelligence into one computational infrastructure, designed to continuously solve, optimize and advance the way the world works.</p>
   <p class="lede"><b>Intelligence without boundaries.</b></p>
-</div></section>
-
-<section class="scene" id="problem" data-s="problem" data-n="2" aria-label="The problem"><div class="pin"><div class="steps">
-  <article class="step on"><h2>The world's most powerful technology remains out of reach.</h2>
-    <p class="lede">The tools that run the biggest companies and research labs are hard to get, hard to connect and hard to run. Each one needs its own experts, so most people never use any of them.</p>
-    <dl class="rows"><div><dt>Computational power</dt><dd>Solves enormous problems, if you can write the maths.</dd></div><div><dt>Quantum technology</dt><dd>A new frontier, still hard to reach and easy to oversell.</dd></div><div><dt>Autonomous intelligence</dt><dd>AI that can act, but rarely checks its own work.</dd></div></dl></article>
-  <article class="step"><h2>What if they worked together?</h2></article>
-</div></div></section>
-
-<section class="scene" id="qisc" data-s="qisc"><span id="cored"></span><div class="pin"><div class="drag" aria-hidden="true"></div>
-  <h2>Three technologies. One intelligence.</h2>
-  <p class="lede">QISC is our engine: different forms of computing working together toward one goal you set. Open a part, or drag to turn it.</p>
-  <ul class="plist">
-    <li><button type="button"><i style="--c:#2f6bff"></i>Classical computing</button><div class="pbody"><div><p>The power to calculate, analyse and solve.</p><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></div></div></li>
-    <li><button type="button"><i style="--c:#8250f5"></i>Quantum computing</button><div class="pbody"><div><p>A new frontier of computational possibilities.</p><p>Quantum computing is research only; classical solvers run all live work.</p></div></div></li>
-    <li><button type="button"><i style="--c:#0fae78"></i>Autonomous intelligence</button><div class="pbody"><div><p>Intelligent workforces that can act, collaborate and adapt.</p><p>Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve.</p></div></div></li>
-    <li><button type="button"><i style="--c:#d51e29"></i>QISC</button><div class="pbody"><div><p>The infrastructure designed to bring them together.</p><p>The core is being built to pick the right method for each problem, check the result and keep working toward your objective as things change. It runs on your own computer.</p></div></div></li>
-  </ul>
-  <p class="small note">The 3D scene is an illustration of the idea, not a real run or a photograph of hardware.</p>
 </div></section>
 
 <section class="scene" id="thinks" data-s="thinks" data-n="4"><div class="pin has">
@@ -133,7 +126,7 @@
 <footer id="company"><img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
   <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> and <a href="https://qiscp.com/privacy">Privacy</a></span>
   <span>Connect your organization: <a href="https://qiscp.com/pilot/#apply">apply for the pilot</a>. Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></span></footer>
-<script type="module" src="/brand/stage.js?v=20261224a"></script>
+<script type="module" src="/brand/stage.js?v=20261225b"></script>
 <script type="module" src="/brand/nav.js?v=20261224c"></script>
 </body>
 </html>

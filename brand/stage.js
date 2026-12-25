@@ -27,6 +27,7 @@ function read() {
   by.methods.el.classList.toggle("won", by.methods.k === 4);
   const n = by.idea.p * 1.9 * words.children.length; [...words.children].forEach((x, i) => x.classList.toggle("on", calm || i <= n));
   const night = !!cur && (cur.id === "qiscp" || (cur.id === "worlds" && cur.k === 5)); root.classList.toggle("night", night); bar.classList.toggle("clear", !!cur);
+  if (!cur && $("#proof").getBoundingClientRect().top < vh * .12) return { id: "worlds", p: 0, k: 0, night };      // move to the next station while the white section hides the trip
   return { id: cur?.id || "", p, k: cur?.k || 0, night };
 }
 

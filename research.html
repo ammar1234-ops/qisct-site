@@ -71,8 +71,8 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="/" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
-<nav aria-label="Main"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#houston">Proof</a><a href="/#worlds">Our companies</a><a href="/research" aria-current=page>Research</a></nav><a class="btn w" href="https://qiscp.com">Enter QISCP</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
-<div class="sheet" id="sheet"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#houston">Proof</a><a href="/#worlds">Our companies</a><a href="/research" aria-current=page>Research</a><a href="https://qiscp.com/quote/">Request a quote</a></div>
+<nav aria-label="Main"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#worlds">Our companies</a><a href="/research" aria-current=page>Research</a></nav><a class="btn w" href="https://qiscp.com">Enter QISCP</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<div class="sheet" id="sheet"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#worlds">Our companies</a><a href="/research" aria-current=page>Research</a><a href="https://qiscp.com/quote/">Request a quote</a></div>
 
 <main id="main" style="padding-top:64px">
   <section class="first">
@@ -130,32 +130,7 @@ section.first { min-height: 64vh; align-items: center; padding-top: 140px; }
     <div class="ach">
       <div><h2>Achievements</h2></div>
       <div>
-        <article class="rec" id="houston-delivery">
-          <p class="rec-tag">Logistics · 7 December 2026 · Post-hoc</p>
-          <h3>One day of deliveries in Houston.</h3>
-          <p>We compared a simple dispatcher-style baseline we built (12 sectors around the depot, nearest-neighbour stops) with QISC on the same 1,000 stops over real
-            Houston roads: 12 vans, one working day, 08:00 to 18:00.</p>
-          <dl class="rec-nums">
-            <div><dt>Miles driven</dt><dd>1,148.3 → 850.6 <small>25.9% fewer</small></dd></div>
-            <div><dt>Late stops</dt><dd>16 → 0</dd></div>
-            <div><dt>Van-hours</dt><dd>114.5 → 101.5</dd></div>
-            <div><dt>Vans used</dt><dd>12 → 11</dd></div>
-          </dl>
-          <ul>
-            <li><b>Verified.</b> A separate checker we wrote walked every route road by road on the same network and confirmed each
-              plan's figures.</li>
-            <li><b>Post-hoc.</b> The pre-registered setup failed (it left 352 stops unserved). One fallback setting was changed and
-              the run repeated; these are that run's figures.</li>
-            <li><b>What was simulated.</b> Roads and addresses are real OpenStreetMap data. The orders, time windows and a 12:00
-              road closure were simulated, at free-flow speeds with no live traffic.</li>
-            <li><b>How.</b> OR-Tools, an open-source solver, run by QISC. Quantum was not used. A diagnostic that kept the
-              dispatcher's zones and only reordered stops drove 717.2 miles with 4 stops unserved, so most of the gain is better
-              stop ordering. A plain OR-Tools run per zone did better on miles than this QISC run, with 4 stops left unserved. No claim that 850.6 miles is the best possible.</li>
-            <li><b>Against what.</b> A baseline we built, not a public library record, and not yet reproduced
-              outside QISCT.</li>
-          </ul>
-          <a class="btn ghost small" href="/#houston">See the day play out<i class="arr" aria-hidden="true"></i></a>
-        </article>
+        <p class="rec-more">Nothing is listed here today. We tested delivery routing against a simple baseline we wrote, and we are rerunning it against a stronger one before we publish a result.</p>
         <p class="rec-more">When something else we build is validated in a specific industry, it appears here with its evidence.
           Our own companies, LetsNavi for city planning and NAVAURIC for financial research, are where we apply it first.</p>
       </div>

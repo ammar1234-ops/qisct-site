@@ -2,7 +2,7 @@
 // becomes the roads of a small town (town.js), its six corners are the six agents, it is the depot on the route board, the landmark in the city, and at the end
 // the QISCP assistant holds it. Scrolling is the only thing that drives it. Nothing here is needed to read the page.
 import { tick, mountToggles } from "./haptics.js?v=20261212d";
-import { buildTown, view } from "./town.js?v=20261225a";
+import { buildTown, view } from "./town.js?v=20261225b";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, seg = (x, a, b) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };

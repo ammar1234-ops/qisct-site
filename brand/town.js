@@ -12,7 +12,7 @@ let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
 
 /* ---------- the words, wide and tall ---------- */
 const WORDS = {
-  job: { wide: ["Every cake, on time.", "What's the best way round?"], tall: ["Every cake,", "on time.", "What's the best", "way round?"] },
+  job: { wide: ["Every cake, on time.", "What's the best route?"], tall: ["Every cake,", "on time.", "What's the", "best route?"] },
   many: { wide: ["Ordinary computers", "try route after route,", "very fast."], tall: ["Ordinary computers", "try route after route,", "very fast."] },
   maybe: { wide: ["Quantum computers", "work with many", "possibilities together.", "", "We are still", "researching this."], tall: ["Quantum computers", "work with many", "possibilities together.", "", "We are still", "researching this."] },
   steps: { wide: ["AI agents", "do the steps."], tall: ["AI agents", "do the steps."] },
@@ -68,7 +68,7 @@ const N = Object.fromEntries([["0", 80, 10], ["1", 146, 43], ["2", 146, 113], ["
 const LINKS = ["01", "12", "2X", "X3", "34", "45", "50", "H0", "H1", "H2", "H3", "H4", "H5", "HX", "XT"], next = {}; LINKS.forEach(([a, b]) => { (next[a] ??= []).push(b); (next[b] ??= []).push(a); });
 const TRIES = ["TXH01H54H3X2HXT", "TXH105H43X2HXT", "TXH2105" + "43XT", "TX210543XT"];      // each one visits all six houses, and each is shorter than the last
 const span = (a, b) => Math.hypot(N[a].x - N[b].x, N[a].z - N[b].z), length = (w) => [...w].reduce((n, c, i) => n + (i ? span(w[i - 1], c) : 0), 0);
-function wander() {      // other real ways round: start at the bakery, visit every house, come back, never turn on the spot
+function wander() {      // other real routes: start at the bakery, visit every house, come back, never turn on the spot
   const out = new Set(); for (let n = 0; n < 30000 && out.size < 60; n++) { let w = "TX"; while (w.length < 20) { const a = w.at(-1), b = w.at(-2), o = next[a].filter((c) => c !== b && (c !== "T" || "012345".split("").every((h) => w.includes(h)))); if (!o.length) break; w += o[Math.floor(rnd() * o.length)]; if (w.at(-1) === "T") { out.add(w); break; } } }
   const L = [...out].sort((a, b) => length(a) - length(b)); return Array.from({ length: 16 }, (_, i) => L[Math.floor(i * (L.length - 1) / 15)]);
 }

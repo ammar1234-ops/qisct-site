@@ -20,480 +20,120 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
-<style>
-/* qisct.com, chapter one (Ammar, 3 Dec 2026). An earlier preview is the base (its story, the week board, the worlds morph,
-   the QISC tabs), with the qiscp.com work built into it:
-   white, because QISCT is white and QISCP is black; the launch-kit mark; Blender renders in a white studio (the mark
-   forming, the three technologies converging, the REF20 reference design); drawn stencil arrows. Only what we work on, in
-   plain terms; research and proof only for achievements validated in an industry (Ammar, 4 Dec 2026).
-   The mark's red dot is the only red, and on this page red means a person is needed or the objective. */
-:root { --bg: #ffffff; --ink: #0b0b0c; --silver: #55585e; --mute: #6b6e74; --line: #e3e4e6; --panel: #f4f4f5; --red: #d51e29; color-scheme: light; }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--ink); font: 17px/1.6 Archivo, system-ui, sans-serif; overflow-x: clip; margin: 0; -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top, 0px); }
-body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 11; }
-h1, h2, h3 { font-family: "Chakra Petch", Archivo, sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(38px, 5.4vw, 76px); }
-h3 { font-size: 24px; line-height: 1.1; }
-p { margin: 0; text-wrap: pretty; }
-a { color: inherit; }
-img { max-width: 100%; }
-.g { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1240px; margin: 0 auto; }
-.lede { font-size: 19px; color: var(--silver); max-width: 32em; margin-top: 22px; }
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-block: 10px; }
-.top .wrap { display: flex; align-items: center; gap: 28px; }
-.mark { display: flex; align-items: center; text-decoration: none; }
-.top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
-.top nav a { text-decoration: none; color: var(--mute); padding-block: 10px; transition: color 0.15s ease; }
-.top nav a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; font: 600 16px Archivo, sans-serif; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease-out; cursor: pointer; }
-.btn:hover { background: var(--ink); color: var(--bg); }
-.btn:active { transform: scale(0.97); }
-.btn.w { background: var(--ink); color: var(--bg); }
-.btn.w:hover { background: transparent; color: var(--ink); }
-/* The call-to-action arrow: drawn square strokes in the button's own colour (iPhone turns a text arrow into an emoji). */
-.arr { display: inline-block; flex: none; width: 0.72em; height: 0.72em; margin-left: 0.55em; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 L18 6 M8 5 H19 V16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 L18 6 M8 5 H19 V16' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.top .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
-.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.note { font-size: 13px; color: var(--mute); margin-top: 14px; }
-.note span { color: var(--ink); user-select: all; }
-
-/* Opening: the Blender mark forms in a white studio, full bleed; the promise on the left. */
-.open { position: relative; min-height: calc(100svh - 62px); display: flex; align-items: flex-end; padding-bottom: clamp(48px, 9vh, 110px); overflow: hidden; }
-.open video, .open .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-/* Wide screens (QISCP Designer, 12 Dec 2026): the 16:9 render is cropped on screens taller than 16:9, and a
-   full-height crop made the mark so large it ran into "Intelligence." at 1440. On wide screens the render takes the right
-   70% at its own 16:9 shape; its white studio is the page's white, so only the mark's size and place change. */
-@media (min-width: 1101px) { .open video, .open .poster { left: auto; right: 0; width: 70%; object-fit: contain; object-position: 100% 55%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-  mask-composite: intersect; } }
-.open video { opacity: 0; transition: opacity 0.6s ease; }
-.open video.playing { opacity: 1; }
-.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.82) 36%, rgba(255, 255, 255, 0) 66%); }
-.open .wrap { position: relative; z-index: 1; width: 100%; }
-.kick { font: 600 15px "Chakra Petch", sans-serif; color: var(--silver); }
-.open h1 { font-size: clamp(50px, 8.4vw, 128px); line-height: 0.94; margin-top: 20px; max-width: 9ch; }
-.cue { margin-top: 44px; font-size: 14px; color: var(--mute); display: flex; gap: 10px; align-items: center; }
-.cue i { width: 1px; height: 28px; background: linear-gradient(var(--ink), transparent); display: block; }
-
-/* Mission. */
-.mission { text-align: center; }
-.mission h2 { font-size: clamp(40px, 6vw, 92px); max-width: 18ch; margin-inline: auto; }
-.mission .lede { margin-inline: auto; }
-.sign { font: 700 clamp(24px, 2.4vw, 34px)/1.15 "Chakra Petch", sans-serif; margin-top: 36px; }
-
-/* The convergence (the story layout, a live 3D scene pinned beside it). */
-.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); }
-.pin { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; place-items: center; }
-/* The three technologies as one 3D story (preview, /brand/three-tech.js): a dark stage like "How QISC thinks". */
-.tt { position: relative; margin: 0; width: 100%; }
-.tt-stage { position: relative; background: #f4f4f5; height: min(calc(100svh - 130px), 700px); min-height: 340px; overflow: hidden; }
-.tt-stage canvas, .tt-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tt-stage img { object-fit: cover; }
-.tt-ov { position: absolute; inset: 0; pointer-events: none; }
-.tt-ov span { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 600 12px Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #3f4247; will-change: transform, opacity; }
-.tt-ov .tt-core { font: 700 16px "Chakra Petch", sans-serif; letter-spacing: 0.06em; color: #0b0b0c; }
-.tt-ov .tt-ok { display: inline-flex; align-items: center; gap: 7px; font: 600 14px Archivo, sans-serif; letter-spacing: 0; text-transform: none; color: #0b0b0c; }
-.tt-ok::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #d51e29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23f4f4f4' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 14px no-repeat; }
-.tt-type { position: absolute; left: 16px; right: 16px; top: 14px; margin: 0; min-height: 1.3em; pointer-events: none; color: #0b0b0c; font: 700 clamp(17px, 1.75vw, 23px)/1.25 "Chakra Petch", sans-serif; }
-.tt-type i { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: #d51e29; }
-.tt-type.done i { animation: tt-blink 1.1s steps(1) infinite; }
-@keyframes tt-blink { 50% { opacity: 0; } }
-.tt-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
-.tt-play { position: absolute; left: 10px; bottom: 8px; min-height: 32px; padding: 4px 10px; background: transparent; border: 1px solid #3a3c42; color: #c9cbd3; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
-.tt-play:hover { border-color: #8d9097; color: #f4f4f4; }
-.tt-play:focus-visible { outline: 2px solid #f4f4f4; outline-offset: 2px; }
-.tt .tk-tag { position: absolute; right: 10px; bottom: 8px; }
-.beat { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 12vh; }
-.trio { display: grid; margin-top: 34px; border-top: 1.5px solid var(--ink); }
-.trio div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
-.trio b { font-weight: 600; }
-.trio span { color: var(--mute); }
-.whatif { font-size: clamp(44px, 6.4vw, 96px); }
-.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
-.tab { font: 600 15px Archivo, sans-serif; text-align: left; min-height: 52px; padding: 12px 16px; background: var(--bg); border: 1.5px solid var(--line); color: var(--silver); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }
-.tab i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); flex: none; margin-left: auto; }
-.tab[data-k=q] i { background: transparent; border: 2px solid var(--ink); }
-.tab[data-k=c] i { border-radius: 0; }
-.tab[data-k=x] i { background: var(--red); }
-.tab[aria-selected=true] { border-color: var(--ink); color: var(--bg); background: var(--ink); }
-.tab[aria-selected=true] i { background: var(--bg); border-color: var(--bg); }
-.tab[data-k=x][aria-selected=true] i { background: var(--red); }
-.panel { margin-top: 16px; min-height: 9.5em; }
-.panel p { font-size: 22px; font-weight: 500; line-height: 1.35; }
-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--mute); font-size: 15px; }
-summary { cursor: pointer; color: var(--ink); padding-block: 6px; font-weight: 600; }
-details p { margin-top: 6px; font-size: 15px !important; font-weight: 400 !important; }
-
-/* The week: the bakery board. */
-.sec { padding-block: clamp(72px, 11vw, 160px); }
-.week { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-top: 48px; align-items: start; }
-.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.day { font: 600 14px Archivo, sans-serif; min-height: 44px; border: 1.5px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
-.day[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.dtext { margin-top: 24px; min-height: 8.5em; }
-.dtext h3 { font-size: clamp(26px, 2.6vw, 34px); }
-.dtext p { color: var(--silver); margin-top: 12px; font-size: 18px; }
-.nav2 { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-/* Worlds: the city-to-market morph. */
-.worlds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: 52px; align-items: center; }
-.wcard { padding: 22px 0; border: 0; border-top: 2px solid var(--line); transition: border-color 0.3s ease, opacity 0.3s ease; opacity: 0.5; cursor: pointer; background: none; color: inherit; text-align: left; font: inherit; }
-.wcard[aria-pressed=true] { border-color: var(--ink); opacity: 1; }
-.wcard h3 { font-size: 30px; }
-.wcard em { display: block; font-style: normal; font-weight: 600; color: var(--ink); margin: 8px 0; }
-.wcard span { color: var(--mute); display: block; }
-#morph { position: relative; aspect-ratio: 1; }
-#morph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.same { margin-top: 48px; font: 600 clamp(24px, 2.8vw, 36px)/1.15 "Chakra Petch", sans-serif; max-width: 24ch; }
-
-/* The REF20 3D design, beside its Blender render. */
-.front { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
-.items { margin-top: 34px; border-top: 1.5px solid var(--ink); }
-.items div { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 16px; }
-.items span { color: var(--mute); }
-.front figure { margin: 0; }
-.front video, .front .ref-poster { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
-.front .ref { position: relative; }
-.front .ref video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
-.front .ref video.playing { opacity: 1; }
-.front figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
-
-/* Hand-over: chapter two begins in black. */
-.close { background: #000; color: #f5f5f5; --ink: #f5f5f5; --bg: #000; --silver: #b9bcc2; --mute: #9c9fa5; }
-.close h2 { font-size: clamp(42px, 6.6vw, 104px); max-width: 14ch; }
-.close img { display: block; margin-bottom: 36px; }
-footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 14px; color: var(--mute); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-footer span span { color: var(--ink); user-select: all; }
-/* Footer links: a 24px-tall tap target at least, without moving the text. */
-footer a:not(.btn) { display: inline-block; padding-block: 6px; margin-block: -6px; }
-
-@media (max-width: 900px) { .worlds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #morph { grid-column: 1 / -1; grid-row: 1; max-width: 480px; width: 100%; justify-self: center; } }
-@media (max-width: 800px) {
-  .top nav { display: none; } .top .btn { margin-left: auto; }
-  .open::after { background: linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, 0.84) 46%, rgba(255, 255, 255, 0.1) 100%); }
-  .open video, .open .poster { object-position: 80% 28%; }
-  .open h1 { font-size: clamp(44px, 13vw, 72px); }
-  .cue { display: none; }
-  .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .pin { top: 56px; height: 43svh; z-index: 1; background: var(--bg); align-items: start; padding-top: 6px; }
-  .tt-stage { height: calc(43svh - 14px); min-height: 250px; }
-  .tt-type { left: 12px; right: 12px; top: 10px; font-size: 17px; }
-  .tt-ov span { font-size: 10.5px; }
-  .tt-play { min-height: 40px; }
-  .beat { min-height: auto; padding-block: 48px 64px; }
-  .week, .front { grid-template-columns: minmax(0, 1fr); }
-  .trio div, .items div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-}
-@media (max-width: 560px) { .tabs { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: minmax(0, 1fr); } .days { gap: 4px; } .day { font-size: 13px; } .acts .btn { flex: 1 1 100%; justify-content: center; } .top .btn { padding: 0 12px; font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { .tt-play { display: none; } .tt-type i { display: none; } html { scroll-behavior: auto; } .btn, .tab, .day, .wcard, .open video { transition: none; } .btn:active { transform: none; } .cue i { display: none; } }
-
-/* One reveal (Ammar, 4 Dec 2026, more animation): headings rise into place once, as they arrive. */
-.rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-.rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
-.flowclip { margin: 44px 0 36px; width: min(900px, 100%); }
-.flowclip video { display: block; width: 100%; height: auto; background: #000; }
-.flowclip figcaption { color: var(--mute); font-size: 14px; margin-top: 10px; }
-.race-sample { font: 600 13px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 10px 0 0; }
-.race-out .smp { font: 600 11px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--mute); padding: 1px 6px; color: var(--ink); }
-#hero, #ref20 { mix-blend-mode: multiply; }  /* white-studio renders melt into the white page */
-
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
-.skip:focus { top: 12px; }
-/* Phones (the qiscp.com compaction of brought here): the controls and what they change share one
-   screen, and the type scale matches qiscp.com on a phone (h2 42px, lede 18px/1.55). The week: day tabs, the scene, then
-   Previous / Next day as a compact row right under it, then the words. The race: tighter lanes so the lanes and their
-   results fit together. Desktop and tablet are unchanged. */
-@media (max-width: 600px) {
-  h2 { font-size: 42px; }
-  .lede { font-size: 18px; line-height: 1.55; }
-  #wk .wk-stage { order: 2; } #wk .nav2 { order: 3; } #wk .wk-ty { order: 4; } #wk .dtext { order: 5; } #wk .note { order: 6; }
-  .week#wk { gap: 10px; }
-  #wk .nav2 { gap: 6px; }
-  #wk .nav2 .btn { min-height: 42px; padding: 0 6px; font-size: 14px; }
-  #wk .dtext h3 { font-size: 24px; }
-  #wk .dtext p { font-size: 16px; margin-top: 8px; }
-  .wk-kind { margin-bottom: 10px; }
-  .race { margin-top: 28px; gap: 16px; }
-  .race-lanes li { padding: 10px 0; gap: 4px 12px; }
-  .race-out { min-height: 24px; }
-}
-</style>
-<style>html{scroll-padding-top:84px}</style>
-<link rel="stylesheet" href="/brand/t.css?v=20261224c">
+<link rel="stylesheet" href="/brand/stage.css?v=20261224a">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<noscript><style>.step { position: static; opacity: 1; visibility: visible; transform: none; grid-area: auto; } .scene { height: auto !important; } .pin { position: static; height: auto; } .pbody { grid-template-rows: 1fr; } #stage { display: none; }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
-<header class="top"><a class="mark" href="/" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="120" height="36"></a>
-<nav aria-label="Main"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#worlds">Our companies</a><a href="/research">Research</a></nav><a class="btn w" href="https://qiscp.com">Enter QISCP</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<a class="skip" href="#idea">Skip to content</a>
+<header class="top clear"><a class="mark" href="/" aria-label="QISCT home"><img src="/brand/qisct.svg" alt="QISCT" width="116" height="35"></a>
+<nav aria-label="Main"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#worlds">Our companies</a><a href="/research">Research</a></nav><a class="btn" href="https://qiscp.com">Enter QISCP</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
 <div class="sheet" id="sheet"><a href="/#idea">The idea</a><a href="/#thinks">How it works</a><a href="/#worlds">Our companies</a><a href="/research">Research</a><a href="https://qiscp.com/quote/">Request a quote</a></div>
 
-<canvas id="studio" aria-hidden="true"></canvas>
-<main id="top">
-  <section class="film g" id="top-film"><div class="pinned wrap" style="width:100%">
-    <h1>Intelligence. Beyond limits.</h1>
-    <p class="lede">We unite classical computing, quantum research and teams of AI agents, so advanced intelligence is something anyone can use.</p>
-    <div class="acts"><a class="btn w" href="#idea">See how it works</a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
-  </div></section>
+<main class="film">
+<canvas id="stage" aria-hidden="true"></canvas>
 
-  <section class="g sec mission" id="idea"><div class="wrap" id="mission">
-    <h2>The world's most powerful computing technologies. Now within everyone's reach.</h2>
-    <p class="lede">We are unifying classical computing, quantum technology and autonomous intelligence into one computational infrastructure, designed to continuously solve, optimize and advance the way the world works.</p>
-    <p class="sign">Intelligence without boundaries.</p>
-  </div></section>
+<section class="scene hero" id="top" data-s="top"><div class="pin">
+  <h1 class="up">Intelligence. Beyond limits.</h1>
+  <p class="lede up" style="--d:.12s">We unite classical computing, quantum research and teams of AI agents, so advanced intelligence is something anyone can use.</p>
+  <div class="acts up" style="--d:.24s"><a class="btn" href="#thinks">See how it works</a><a class="btn line" href="https://qiscp.com">Enter QISCP</a></div>
+</div></section>
 
-  <section class="g" id="problem"><div class="wrap story" id="storyC">
-    <div class="pin">
-      <figure class="tt" id="tt">
-        <div class="tt-stage" role="img" aria-label="Illustration: three technologies, each labelled. Quantum is a ring of qubits pulsing between two states, Classical is a grid of cubes computing, and Agents is a white board with lights running along its rows. Each moves toward a shared goal, hits a glass wall around it and stalls. The wall sinks, red pathways connect the three, and they travel along them and merge into one QISC core: the cubes pack into one cube, the qubits become a ring around it and the board its base. The core's check ring turns red: verified.">
-          <canvas aria-hidden="true"></canvas>
-          <div class="tt-ov" aria-hidden="true"><span data-k="q">Quantum</span><span data-k="c">Classical</span><span data-k="a">Agents</span><span data-k="x" class="tt-core">QISC</span><span data-k="ok" class="tt-ok">Verified</span></div>
-        </div>
-        <p class="tt-type" aria-hidden="true"><span></span><i></i></p>
-        <p class="tt-live" aria-live="polite"></p>
-      </figure>
-    </div>
-    <div>
-      <div class="beat">
-        <h2>The world's most powerful technology remains out of reach.</h2>
-        <p class="lede">The tools that run the biggest companies and research labs are hard to get, hard to connect and hard to run. Each one needs its own experts, so most people never use any of them.</p>
-        <div class="trio">
-          <div><b>Computational power</b><span>Solves enormous problems, if you can write the maths.</span></div>
-          <div><b>Quantum technology</b><span>A new frontier, still hard to reach and easy to oversell.</span></div>
-          <div><b>Autonomous intelligence</b><span>AI that can act, but rarely checks its own work.</span></div>
-        </div>
-      </div>
-      <div class="beat"><h2 class="whatif">What if they worked together?</h2></div>
-      <div class="beat" id="qisc">
-        <h2>Three technologies. One intelligence.</h2>
-        <p class="lede">QISC is our engine: different forms of computing working together toward one goal you set.</p>
-        <div class="tabs" role="tablist" aria-label="The parts of QISC">
-          <button class="tab" role="tab" data-k="c" aria-selected="true" aria-controls="tp">Classical computing<i></i></button>
-          <button class="tab" role="tab" data-k="q" aria-selected="false" aria-controls="tp">Quantum computing<i></i></button>
-          <button class="tab" role="tab" data-k="a" aria-selected="false" aria-controls="tp">Autonomous intelligence<i></i></button>
-          <button class="tab" role="tab" data-k="x" aria-selected="false" aria-controls="tp">QISC<i></i></button>
-        </div>
-        <div class="panel" id="tp" role="tabpanel"><p>The power to calculate, analyse and solve.</p><details><summary>How QISC uses it</summary><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></details></div>
-        <p class="pv-note">The 3D scene is an illustration of the idea, not a real run. Quantum computing is research only; classical solvers run all live work.</p>
-      </div>
-    </div>
-  </div></section>
+<section class="scene" id="idea" data-s="idea"><div class="pin" id="mission">
+  <h2 class="lit">The world's most powerful computing technologies. Now within everyone's reach.</h2>
+  <p class="lede">We are unifying classical computing, quantum technology and autonomous intelligence into one computational infrastructure, designed to continuously solve, optimize and advance the way the world works.</p>
+  <p class="lede"><b>Intelligence without boundaries.</b></p>
+</div></section>
 
-  <section class="g sec" id="thinks" style="border-top: 1px solid var(--line)"><div class="wrap">
-    <p class="pv-label">Illustration of how QISC works</p>
-    <h2 style="max-width: 14ch">How QISC thinks.</h2>
-    <p class="lede">You ask once. The QISC brain plans the work and splits it across agents using classical solvers today (quantum computing is research only). Every supported answer is checked before you see it.</p>
-    <div class="tk-scroll">
-      <figure class="tk" id="think" data-run="/brand/thinks/sample-run.json">
-        <div class="tk-stick">
-          <ol class="tk-caps">
-            <li class="on"><b>You ask.</b></li>
-            <li><b>The brain plans and splits the work.</b></li>
-            <li><b>Agents and the quantum layer work in parallel.</b></li>
-            <li><b>Every answer is checked before you see it.</b></li>
-          </ol>
-          <div class="tk-col">
-          <div class="tk-stage">
-            <canvas role="img" aria-label="Illustration: you ask a question at the top. The QISC brain in the centre plans and sends the work along pathways to rings of agents around it, each with a role (planner, researcher, data, solver, scheduler, writer), and down to a quantum layer below. Results flow back, each is checked at the brain's check ring, and a verified answer returns to you."></canvas>
-            <p class="tk-tag">Illustration</p>
-          </div>
-          <p class="ty tk-ty"></p>
-          </div>
-        </div>
-      </figure>
-    </div>
-    <p class="pv-note">Illustration of how QISC works, played from a sample run made up to show the process; it is not a real run or a measurement. Agents shown by role: planner, researcher, data, solver, scheduler and writer, each lead with its helpers. Quantum computing is research only.</p>
-  </div></section>
+<section class="scene" id="problem" data-s="problem" data-n="2" aria-label="The problem"><div class="pin"><div class="steps">
+  <article class="step on"><h2>The world's most powerful technology remains out of reach.</h2>
+    <p class="lede">The tools that run the biggest companies and research labs are hard to get, hard to connect and hard to run. Each one needs its own experts, so most people never use any of them.</p>
+    <dl class="rows"><div><dt>Computational power</dt><dd>Solves enormous problems, if you can write the maths.</dd></div><div><dt>Quantum technology</dt><dd>A new frontier, still hard to reach and easy to oversell.</dd></div><div><dt>Autonomous intelligence</dt><dd>AI that can act, but rarely checks its own work.</dd></div></dl></article>
+  <article class="step"><h2>What if they worked together?</h2></article>
+</div></div></section>
 
-  <section class="g sec" id="methods"><div class="wrap">
-    <p class="pv-labels"><span class="pv-label">Illustration</span><span class="pv-label">How QISC is designed. Being built now.</span></p>
-    <h2 style="max-width: 16ch">One problem, many methods.</h2>
-    <p class="lede">QISC is designed to hand the same problem to several methods at once. Every supported answer is checked against your rules, and the best checked answer wins, whichever method found it. Quantum methods are designed to race on the same terms as classical ones.</p>
-    <figure class="race" id="race" role="img" aria-label="Illustration: sample figures, not measurements. One sample delivery problem, a van with eight stops, is raced by four methods. Heuristic: 40.2 km, checked, meets every rule. Classical solver: 38.6 km, checked, meets every rule. Quantum-inspired method: fails the check because it misses a delivery window. Simulated quantum method: checked, meets every rule. The best checked answer, the classical solver's 38.6 km, wins and its route is drawn on the map.">
-      <div class="race-map">
-        <svg viewBox="0 0 320 220" aria-hidden="true">
-          <g stroke="var(--line)" stroke-width="1.5"><path d="M0 20H320M0 60H320M0 100H320M0 140H320M0 180H320M20 0V220M80 0V220M140 0V220M200 0V220M260 0V220M300 0V220"/></g>
-          <polyline class="race-route" pathLength="1" points="160,110 120,30 240,50 290,100 260,180 180,190 80,170 40,110 60,40 160,110"/>
-          <g fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"><circle cx="60" cy="40" r="7"/><circle cx="120" cy="30" r="7"/><circle cx="240" cy="50" r="7"/><circle cx="290" cy="100" r="7"/><circle cx="260" cy="180" r="7"/><circle cx="180" cy="190" r="7"/><circle cx="80" cy="170" r="7"/><circle cx="40" cy="110" r="7"/></g>
-          <g fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"><circle cx="240" cy="50" r="13"/><circle cx="80" cy="170" r="13"/></g>
-          <rect x="151" y="101" width="18" height="18" fill="var(--ink)"/>
-        </svg>
-        <p><b>Sample problem.</b> One van leaves the depot (the square), visits eight stops and comes back. Two stops (dashed rings) only accept deliveries in a time window. Shortest route that keeps every window.</p>
-        <p class="race-sample">Illustration: sample figures, not measurements.</p>
-      </div>
-      <ol class="race-lanes">
-        <li style="--t: 1.1s"><div><b>Heuristic</b><small>Fast rules of thumb</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">40.2 km</span><span class="smp">Sample</span><span class="ok">Checked: meets every rule</span></p></li>
-        <li class="best" style="--t: 2.2s"><div><b>Classical solver</b><small>Exact optimisation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="km">38.6 km</span><span class="smp">Sample</span><span class="ok">Checked: meets every rule</span><span class="race-win">Best checked answer</span></p></li>
-        <li class="fail" style="--t: 2.8s"><div><b>Quantum-inspired method</b><small>Classical hardware, quantum ideas</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="no">Fails the check: misses a window</span></p></li>
-        <li style="--t: 3.4s"><div><b>Simulated quantum method</b><small>A quantum algorithm, run in simulation</small></div><div class="race-track"><i></i></div><p class="race-out"><span class="ok">Checked: meets every rule</span></p></li>
-      </ol>
-    </figure>
-    <p class="pv-note">Illustration with a sample problem and invented figures, to show the process. It is not a measurement, and on another problem a different method can win.</p>
-  </div></section>
+<section class="scene" id="qisc" data-s="qisc"><span id="cored"></span><div class="pin"><div class="drag" aria-hidden="true"></div>
+  <h2>Three technologies. One intelligence.</h2>
+  <p class="lede">QISC is our engine: different forms of computing working together toward one goal you set. Open a part, or drag to turn it.</p>
+  <ul class="plist">
+    <li><button type="button"><i style="--c:#2f6bff"></i>Classical computing</button><div class="pbody"><div><p>The power to calculate, analyse and solve.</p><p>Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules.</p></div></div></li>
+    <li><button type="button"><i style="--c:#8250f5"></i>Quantum computing</button><div class="pbody"><div><p>A new frontier of computational possibilities.</p><p>Quantum computing is research only; classical solvers run all live work.</p></div></div></li>
+    <li><button type="button"><i style="--c:#0fae78"></i>Autonomous intelligence</button><div class="pbody"><div><p>Intelligent workforces that can act, collaborate and adapt.</p><p>Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve.</p></div></div></li>
+    <li><button type="button"><i style="--c:#d51e29"></i>QISC</button><div class="pbody"><div><p>The infrastructure designed to bring them together.</p><p>The core is being built to pick the right method for each problem, check the result and keep working toward your objective as things change. It runs on your own computer.</p></div></div></li>
+  </ul>
+  <p class="small note">The 3D scene is an illustration of the idea, not a real run or a photograph of hardware.</p>
+</div></section>
 
-  <section class="g sec" id="week" style="background: linear-gradient(var(--bg), var(--panel) 30%, var(--bg))"><div class="wrap">
-    <h2 style="max-width: 16ch">The world never stops changing. Neither should intelligence.</h2>
-    <p class="lede">A chatbot answers and waits. QISC keeps your objective and works toward it every day. Follow one small business through a week.</p>
-    <p class="pv-label">Illustration with a sample business</p>
-    <div class="week" id="wk">
-      <div>
-        <div class="wk-ctl">
-          <div class="days" role="tablist" aria-label="Day of the week, plays automatically" id="days"></div>
-        </div>
-        <div class="dtext" id="wk-panel" role="tabpanel" aria-live="off">
-          <p class="wk-kind" id="wk-kind"></p>
-          <h3 id="dh">A new week begins.</h3><p id="dp">QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.</p>
-          <dl class="wk-ba"><div><dt>Before</dt><dd id="wk-before"></dd></div><div><dt>After</dt><dd id="wk-after"></dd></div></dl>
-        </div>
-        <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn w" id="next" type="button">Next day</button><button class="btn" type="button" data-haptics-toggle hidden>Haptics on</button></div>
-      </div>
-      <div>
-        <div class="wk-stage">
-          <canvas role="img" aria-label="Illustration of one day for a sample bakery with three delivery vans: the plan before, the change happening, QISC replanning and re-checking, and the verified plan after. The day's words are beside it."></canvas>
-          <p class="tk-tag">Illustration · <span id="dlabel">Monday</span></p>
-        </div>
-        <p class="ty wk-ty"></p>
-        <p class="note">Plays a day at a time; hover, focus or tap to hold it. Sample bakery, three vans; a proposed QISC capability, not a live product.</p>
-      </div>
-      <ol class="wk-list" aria-label="The week, day by day"></ol>
-    </div>
-    <div class="acts"><a class="btn w" href="https://qiscp.com">Experience continuous intelligence at QISCP<i class="arr" aria-hidden="true"></i></a></div>
-  </div></section>
-
-  <section class="g cored" id="cored"><div class="wrap stick">
-    <div>
-      <p class="pv-label">Illustration, rendered in Blender</p>
-      <h2 style="max-width: 13ch">Three kinds of computing. One core.</h2>
-      <p class="lede">Scroll, and classical computing, quantum methods and a network of agents close in on the silver core QISC is being built to be: one place that picks the method and checks the answer.</p>
-      <ol class="beats">
-        <li><b>Classical computing</b><span>Proven solvers for routing, scheduling and planning.</span></li>
-        <li><b>Quantum computing</b><span>Research only today. Classical solvers run all live work.</span></li>
-        <li><b>Autonomous intelligence</b><span>Agents being built to plan and act, and to ask before anything that matters.</span></li>
-        <li><b>QISC</b><span>The core being built to bring them together and check every supported answer.</span></li>
-      </ol>
-    </div>
-    <figure>
-      <div class="frame" data-frames="/media/pitch/" role="img" aria-label="A white-studio render: graphite cubes for classical computing, the rings of a Bloch sphere for quantum computing and a network of agent nodes drift in from three sides and settle around a polished silver core with a red point at its heart">
-        <img src="/media/pitch/converge-poster.webp" alt="" width="1280" height="800" loading="lazy">
-        <canvas width="1280" height="800" aria-hidden="true"></canvas>
-      </div>
-      <figcaption>Illustration, rendered in Blender in a white studio. A picture of the design, not a photograph of hardware.</figcaption>
-    </figure>
-  </div></section>
-
-  <section class="g sec" id="design" style="border-top: 1px solid var(--line)"><div class="wrap front">
-    <div>
-      <h2 style="max-width: 15ch">Understanding the technology. Advancing its possibilities.</h2>
-      <div class="items">
-        <div><b>QISCT-REF20</b><span>Our reference design for a superconducting quantum processor, modelled to learn what quantum hardware really asks of engineering.</span></div>
-        <div><b>The computing behind QISCP</b><span>QISCT researches the methods QISCP is built on, and puts them in the product only once they work.</span></div>
-      </div>
-      <div class="acts"><a class="btn w" href="/research">What we're working on<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com/quote/">See what QISCP does today</a></div>
-    </div>
-    <figure><div class="ref"><img class="ref-poster" src="/media/ref20-poster.jpg" alt="The QISCT-REF20 reference design: a chip with twenty qubit sites on a grid, joined to their neighbours" width="1200" height="900" loading="lazy">
-      <video id="ref20" muted playsinline loop preload="none" poster="/media/ref20-poster.jpg" aria-hidden="true"><source src="/media/ref20.webm" type="video/webm"><source src="/media/ref20.mp4" type="video/mp4"></video></div>
-      <figcaption>QISCT-REF20, a reference design. Rendered in Blender.</figcaption></figure>
+<section class="scene" id="thinks" data-s="thinks" data-n="4"><div class="pin has">
+  <h2>How QISC thinks.</h2>
+  <div class="steps after">
+    <article class="step on"><h3>You ask.</h3><p class="lede">You ask once. Here, a sample question: plan tomorrow's deliveries.</p></article>
+    <article class="step"><h3>The brain plans and splits the work.</h3><p class="lede">The QISC brain plans the work and splits it across agents, each with a role: planner, researcher, data, solver, scheduler and writer.</p></article>
+    <article class="step"><h3>Agents and the quantum layer work in parallel.</h3><p class="lede">Each lead works with its helpers, using classical solvers today. Quantum computing is research only.</p></article>
+    <article class="step"><h3>Every answer is checked before you see it.</h3><p class="lede">Results flow back to the centre. Every supported answer passes a check, and only then returns to you.</p></article>
   </div>
-  <div class="wrap">
-    <div class="ladder" id="proof" role="img" aria-label="How a QISC result earns its place: six rungs, none marked achieved. 1 Run. 2 Reproduce known best. 3 Beat it. 4 Public library lists it. 5 Outsiders run it again. 6 Published here.">
-      <p class="pv-label">How a QISC result earns its place</p>
-      <h3>Six rungs before anything is published here.</h3>
-      <p>The standard we hold our own work to. It describes the process, not a result: no rung is marked as reached.</p>
-      <ol class="rungs">
-        <li><i></i><b>Run</b><span>QISC solves the problem and checks its own answer.</span></li>
-        <li><i></i><b>Reproduce known best</b><span>It matches the best answer already known.</span></li>
-        <li><i></i><b>Beat it</b><span>It finds a better answer that still keeps every rule.</span></li>
-        <li><i></i><b>Public library lists it</b><span>The keepers of the problem's public library record it.</span></li>
-        <li><i></i><b>Outsiders run it again</b><span>People outside QISCT reproduce it on their own machines.</span></li>
-        <li><i></i><b>Published here</b><span>Only then does it appear on this site, with its evidence.</span></li>
-      </ol>
-      <p class="pv-open">Open circles: a standard, not a status.</p>
-    </div>
-  </div></section>
+  <p class="small note">Illustration of how QISC works, played from a sample made up to show the process. It is not a real run or a measurement.</p>
+  <nav class="ticks" aria-label="Steps"><a href="#thinks" data-i="0">Ask</a><a href="#thinks" data-i="1">Plan</a><a href="#thinks" data-i="2">Work</a><a href="#thinks" data-i="3">Check</a></nav>
+</div></section>
 
-  <section class="film" id="worlds" aria-label="Our companies"><div class="pinned">
-    <div class="room first on"><h2>One intelligence. Different worlds.</h2><p>Two companies of our own are where we test QISC on real problems first. Walk through.</p></div>
-    <div class="room" id="wN"><h3>LetsNavi</h3><p><b>Intelligence for the physical world.</b> Turns places, transport, time and what you like into a day that works.</p></div>
-    <div class="room" id="wF"><h3>NAVAURIC</h3><p><b>Intelligence for financial markets.</b> Applies quantitative analysis, mathematical models and optimisation to complex financial decisions, tested on paper first.</p></div>
-    <div class="room last"><h3>QISCP</h3><p>The platform that puts the same foundation on a computer you own.</p><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
-    <nav class="rticks" aria-label="Rooms"><a href="#worlds">LetsNavi</a><a href="#worlds">NAVAURIC</a><a href="#worlds">QISCP</a></nav>
-  </div></section>
+<section class="scene" id="methods" data-s="methods" data-n="5"><div class="pin">
+  <h2 class="mid">One problem, many methods.</h2>
+  <p class="lede">QISC is designed to hand the same problem to several methods at once, and it is being built now. The best checked answer wins, whichever method found it. Quantum methods are designed to race on the same terms as classical ones.</p>
+  <ol class="lanes">
+    <li><button type="button" data-i="0"><b><i style="--c:#f5a30b"></i>Heuristic</b><span class="km">40.2 km</span><span class="res">Fast rules of thumb. Checked: meets every rule.</span></button></li>
+    <li><button type="button" data-i="1"><b><i style="--c:#2f6bff"></i>Classical solver</b><span class="km">38.6 km</span><span class="res">Exact optimisation. Checked: meets every rule. <span class="win">Best checked answer</span></span></button></li>
+    <li><button type="button" data-i="2"><b><i style="--c:#9a9ea6"></i>Quantum-inspired method</b><span class="km"></span><span class="res">Classical hardware, quantum ideas. Fails the check: misses a window.</span></button></li>
+    <li><button type="button" data-i="3"><b><i style="--c:#8250f5"></i>Simulated quantum method</b><span class="km"></span><span class="res">A quantum algorithm, run in simulation. Checked: meets every rule.</span></button></li>
+  </ol>
+  <p class="small note">Sample problem: one van leaves the depot, visits eight stops and comes back. The two ringed stops only accept deliveries in a time window. Illustration with invented figures, not a measurement; on another problem a different method can win.</p>
+</div></section>
 
-  <section class="g sec close" id="qiscp"><div class="wrap">
-    <img src="/brand/qiscp-white.svg" alt="QISCP" width="240" height="72">
-    <h2>The future of intelligence shouldn't belong to a select few.</h2>
-    <p class="lede">We're building the platform that puts it within everyone's reach. QISCT builds the future of intelligence. QISCP puts it in your hands.</p>
-    <figure class="flowclip"><video class="autoplay" muted playsinline loop preload="none" poster="/media/how/flow-poster.jpg" aria-label="An objective drops into the QISCP workforce, QISC routes the work to computing, and a checked answer comes back">
-      <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4"></video>
-      <figcaption>One objective moving through QISCP's four layers. Rendered in Blender. <a href="https://qiscp.com/#how">See it on qiscp.com</a>.</figcaption></figure>
-    <p class="note">New in QISCP on 6 to 7 December: customer workspaces, one health view, approvals tied to each request, and multi-agent projects, in preview in the app. Downloads are not open yet. <a href="https://qiscp.com/#new">What was built</a>.</p>
-    <div class="acts"><a class="btn w" href="https://qiscp.com/pilot/">See the founding pilot<i class="arr" aria-hidden="true"></i></a><a class="btn" href="https://qiscp.com">Enter QISCP</a></div>
-    <p class="note">Apply directly at <a href="https://qiscp.com/pilot/#apply">qiscp.com/pilot</a>.</p>
-  </div></section>
+<section class="scene week" id="week" data-s="week" data-n="7"><div class="pin has">
+  <h2 class="mid">The world never stops changing. Neither should intelligence.</h2>
+  <p class="lede">A chatbot answers and waits. QISC keeps your objective and works toward it every day. Follow one small business through a week.</p>
+  <div class="steps after">
+    <article class="step on"><p class="kind">Mon: New week</p><h3>A new week begins.</h3><p>QISC reads the orders, the team's hours and the deadlines, and sets an optimised plan for the week.</p><dl class="rows"><div><dt>Before</dt><dd>Nine orders, three vans, nothing planned yet.</dd></div><div><dt>After</dt><dd>A plan for the week: every order on a van.</dd></div></dl></article>
+    <article class="step"><p class="kind">Tue: Driver off sick</p><h3>A driver calls in sick.</h3><p>Before the first van leaves, QISC moves the second route onto the other two vans. Every delivery still lands on time.</p><dl class="rows"><div><dt>Before</dt><dd>Three vans, three drivers.</dd></div><div><dt>After</dt><dd>Van 2's stops moved to vans 1 and 3, every delivery still on time.</dd></div></dl></article>
+    <article class="step"><p class="kind">Wed: New order</p><h3>A large order arrives for Friday.</h3><p>QISC moves baking earlier in the week and saves room on a van, without breaking a single promise.</p><dl class="rows"><div><dt>Before</dt><dd>Nine deliveries planned.</dd></div><div><dt>After</dt><dd>Ten: the Friday order fits on van 2.</dd></div></dl></article>
+    <article class="step"><p class="kind"><i aria-hidden=true></i>Thu: Price rises</p><h3>Flour prices rise.</h3><p>QISC finds a cheaper supplier that still delivers on time, and stops to ask before it changes anything.</p><dl class="rows"><div><dt>Before</dt><dd>Flour from the usual supplier.</dd></div><div><dt>After</dt><dd>A cheaper supplier that still delivers on time, waiting for your OK.</dd></div></dl></article>
+    <article class="step"><p class="kind">Fri: Deliveries</p><h3>The big order goes out.</h3><p>Every delivery is checked against the plan as it lands.</p><dl class="rows"><div><dt>Before</dt><dd>Ten deliveries planned.</dd></div><div><dt>After</dt><dd>All ten made and checked.</dd></div></dl></article>
+    <article class="step"><p class="kind">Sat: Review</p><h3>A quiet day.</h3><p>QISC reviews the week: what worked, what slipped and which plans to trust next time.</p><dl class="rows"><div><dt>Before</dt><dd>A week of results.</dd></div><div><dt>After</dt><dd>Lessons kept for next week.</dd></div></dl></article>
+    <article class="step"><p class="kind">Sun: Next week</p><h3>Next week is ready.</h3><p>A better plan, built from everything this week taught it. The objective never stopped being worked on.</p><dl class="rows"><div><dt>Before</dt><dd>This week's routes.</dd></div><div><dt>After</dt><dd>Next week's plan, with shorter routes.</dd></div></dl></article>
+  </div>
+  <div class="nav2"><button class="btn line" type="button" data-by="-1">Previous</button><button class="btn" type="button" data-by="1">Next day</button><button class="btn line" type="button" data-haptics-toggle hidden>Haptics on</button></div>
+  <p class="small note">Illustration. Sample bakery, three vans; a proposed QISC capability, not a live product. <a href="https://qiscp.com">Experience continuous intelligence at QISCP</a></p>
+  <nav class="ticks" aria-label="Day of the week"><a href="#week" data-i="0" aria-label="Mon: New week">Mon</a><a href="#week" data-i="1" aria-label="Tue: Driver off sick">Tue</a><a href="#week" data-i="2" aria-label="Wed: New order">Wed</a><a href="#week" data-i="3" aria-label="Thu: Price rises">Thu</a><a href="#week" data-i="4" aria-label="Fri: Deliveries">Fri</a><a href="#week" data-i="5" aria-label="Sat: Review">Sat</a><a href="#week" data-i="6" aria-label="Sun: Next week">Sun</a></nav>
+</div></section>
+
+<section class="solid" id="proof"><div class="in">
+  <h2 style="max-width:14ch">Six rungs before anything is published here.</h2>
+  <p class="lede">How a QISC result earns its place. This is the standard we hold our own work to, not a result: no rung is marked as reached.</p>
+  <ol class="rungs"><li><b>Run</b><span>QISC solves the problem and checks its own answer.</span></li><li><b>Reproduce known best</b><span>It matches the best answer already known.</span></li><li><b>Beat it</b><span>It finds a better answer that still keeps every rule.</span></li><li><b>Public library lists it</b><span>The keepers of the problem's public library record it.</span></li><li><b>Outsiders run it again</b><span>People outside QISCT reproduce it on their own machines.</span></li><li><b>Published here</b><span>Only then does it appear on this site, with its evidence.</span></li></ol>
+  <p class="lede" id="design">QISCT researches the methods QISCP is built on, and puts them in the product only once they work.</p>
+  <div class="acts"><a class="btn" href="/research">What we're working on</a><a class="btn line" href="https://qiscp.com/quote/">See what QISCP does today</a></div>
+</div></section>
+
+<section class="scene" id="worlds" data-s="worlds" data-n="6" aria-label="Our companies"><div class="pin has"><div class="steps">
+  <article class="step on"><h2>One intelligence. Different worlds.</h2><p class="lede">Two companies of our own are where we test QISC on real problems first. Walk through.</p></article>
+  <article class="step" id="wN"><p class="kind"><img src="/media/worlds2/letsnavi.png" alt="" width="34" height="34">For your city</p><h2>LetsNavi</h2><p class="lede"><b>Tell it what you feel like doing.</b> LetsNavi is an app that plans your day or night out. Ask for a date night under $100, and it finds the places for you.</p><div class="acts"><a class="btn" href="https://letsnavi.com">See LetsNavi</a></div><p class="small note">A real screen from the LetsNavi app.</p></article>
+  <article class="step"><p class="kind"><img src="/media/worlds2/letsnavi.png" alt="" width="34" height="34">LetsNavi</p><h2>Then it maps the whole night.</h2><p class="lede">Dinner, live jazz, dessert, in the right order, with the way to get there. It turns places, transport, time and what you like into a day that works.</p><p class="small note">Illustration. The city and the stops are made up.</p></article>
+  <article class="step" id="wF"><p class="kind"><img src="/media/worlds2/navauric.png" alt="" width="34" height="34">For the markets</p><h2>NAVAURIC</h2><p class="lede"><b>Ask a question about a market.</b> NAVAURIC reads the prices and answers in plain words, with the chart and the data it used, so you can check it yourself.</p><p class="small note">Illustration with made-up prices. In private testing.</p></article>
+  <article class="step"><p class="kind"><img src="/media/worlds2/navauric.png" alt="" width="34" height="34">NAVAURIC</p><h2>See what could happen next.</h2><p class="lede">Nobody knows the future, so it draws many possible ones. Green lines end higher, red lines end lower. Ideas are tested on paper first, with pretend money.</p><p class="small note">Illustration with made-up paths, not a forecast or financial advice.</p></article>
+  <article class="step"><h2>QISCP</h2><p class="lede">The platform that puts the same foundation on a computer you own.</p><div class="acts"><a class="btn" href="https://qiscp.com">Enter QISCP</a></div></article>
+</div><nav class="ticks" aria-label="Our companies"><a href="#worlds" data-i="1">LetsNavi</a><a href="#worlds" data-i="3">NAVAURIC</a><a href="#worlds" data-i="5">QISCP</a></nav></div></section>
+
+<section class="scene" id="qiscp" data-s="qiscp"><div class="pin">
+  <h2>The future of intelligence shouldn't belong to a select few.</h2>
+  <p class="lede">We're building the platform that puts it within everyone's reach. QISCT builds the future of intelligence. QISCP puts it in your hands.</p>
+  <div class="acts"><a class="btn" href="https://qiscp.com/pilot/">See the founding pilot</a><a class="btn line" href="https://qiscp.com">Enter QISCP</a></div>
+  <p class="small note">New in QISCP on 6 to 7 December: customer workspaces, one health view, approvals tied to each request, and multi-agent projects, in preview in the app. Downloads are not open yet. <a href="https://qiscp.com/#new">What works today</a>. The assistant is an illustration.</p>
+</div></section>
 </main>
 
-<footer class="g" style="position:relative;z-index:1;background:#fff" id="company"><div class="wrap">
-  <img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
-  <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> · <a href="https://qiscp.com/privacy">Privacy</a></span>
-  <span>Connect your organization: <a href="https://qiscp.com/pilot/#apply">apply for pilot</a> · Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></span>
-</div></footer>
-
-<script type="module">
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// The convergence is now a live 3D scene of its own, /brand/three-tech.js (preview).
-
-// The four parts of QISC (the tabs).
-const T = {
-  c: ["The power to calculate, analyse and solve.", "Proven solvers for routing, scheduling and planning do most of the work, and every supported answer is checked against your rules."],
-  q: ["A new frontier of computational possibilities.", "Quantum computing is research only; classical solvers run all live work."],
-  a: ["Intelligent workforces that can act, collaborate and adapt.", "Teams of AI agents plan and carry out work, and anything that spends, sends or commits waits for a person to approve."],
-  x: ["The infrastructure designed to bring them together.", "QISC picks the right method for each problem, checks the result and keeps working toward your objective as things change. It runs on your own computer."],
-};
-const tabs = [...document.querySelectorAll(".tab")], tp = document.getElementById("tp");
-function pick(t) { tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t))); const v = T[t.dataset.k]; tp.innerHTML = `<p>${v[0]}</p><details><summary>How QISC uses it</summary><p>${v[1]}</p></details>`; document.dispatchEvent(new CustomEvent("qisc:tab", { detail: t.dataset.k })); }   // the 3D scene above follows the tab (/brand/three-tech.js)
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pick(t));
-  t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n); } });
-});
-
-// The week: now a live canvas scene of its own, /brand/week.js (preview).
-
-// REF20, turning slowly: the poster shows until the video plays; under reduced motion only the still remains.
-const ref = document.getElementById("ref20");
-if (reduce) ref.remove();
-else {
-  ref.addEventListener("playing", () => ref.classList.add("playing"), { once: true });
-  new IntersectionObserver((e) => { if (e[0].isIntersecting) ref.play().catch(() => {}); else ref.pause(); }, { rootMargin: "20% 0px" }).observe(ref);
-}
-
-// One reveal: headings (and the research areas, one after another) rise into place once as they come on screen.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const els = [...document.querySelectorAll("main section:not(.film) h2, .areas > div")];
-  els.forEach((el) => { el.classList.add("rv"); if (el.parentElement.classList.contains("areas")) el.style.setProperty("--d", `${[...el.parentElement.children].indexOf(el) * 0.08}s`); });
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
-  els.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
-}
-// Videos marked autoplay play only while on screen.
-document.querySelectorAll("video.autoplay").forEach((v) => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  new IntersectionObserver((es) => {
-    if (es[0].isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); } else v.pause();
-  }, { threshold: 0.3 }).observe(v);
-});
-</script>
-<script type="module" src="/brand/pitch.js?v=20261212d"></script>
-<script type="module" src="/brand/three-tech.js?v=20261212e"></script>
-<script type="module" src="/brand/thinks.js?v=20261212d"></script>
-<script type="module" src="/brand/week.js?v=20261212d"></script>
-<script type="module" src="/brand/studio.js?v=20261224c"></script>
+<footer id="company"><img src="/brand/qisct.svg" alt="QISCT" width="150" height="45">
+  <span>Parent of QISCP, LetsNavi and NAVAURIC. © 2026 QISCT. <a href="https://qiscp.com/terms">Terms</a> and <a href="https://qiscp.com/privacy">Privacy</a></span>
+  <span>Connect your organization: <a href="https://qiscp.com/pilot/#apply">apply for the pilot</a>. Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></span></footer>
+<script type="module" src="/brand/stage.js?v=20261224a"></script>
 <script type="module" src="/brand/nav.js?v=20261224c"></script>
 </body>
 </html>
